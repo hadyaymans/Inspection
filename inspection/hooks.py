@@ -140,21 +140,21 @@ candidate_doc_events = {
 
 # Scheduled Tasks
 # ---------------
-candidate_scheduler_events = {
-	"daily": [
-		"inspection.inspection.tasks.daily.send_calibration_expiry_alerts",
-		"inspection.inspection.tasks.daily.send_certificate_expiry_alerts",
-		"inspection.inspection.tasks.daily.send_pending_approval_reminders",
-	],
-	"weekly": [
-		"inspection.inspection.tasks.weekly.generate_resource_verification_reminder",
-		"inspection.inspection.tasks.weekly.update_supplier_certification_status",
-	],
-	"monthly": [
-		"inspection.inspection.tasks.monthly.generate_monthly_performance_reports",
-		"inspection.inspection.tasks.monthly.backup_quality_records",
-	],
-}
+# candidate_scheduler_events = {
+# 	"daily": [
+# 		"inspection.inspection.tasks.daily.send_calibration_expiry_alerts",
+# 		"inspection.inspection.tasks.daily.send_certificate_expiry_alerts",
+# 		"inspection.inspection.tasks.daily.send_pending_approval_reminders",
+# 	],
+# 	"weekly": [
+# 		"inspection.inspection.tasks.weekly.generate_resource_verification_reminder",
+# 		"inspection.inspection.tasks.weekly.update_supplier_certification_status",
+# 	],
+# 	"monthly": [
+# 		"inspection.inspection.tasks.monthly.generate_monthly_performance_reports",
+# 		"inspection.inspection.tasks.monthly.backup_quality_records",
+# 	],
+# }
 
 # Testing
 # -------
