@@ -1,0 +1,279 @@
+{
+ "app": "inspection",
+ "charts": [],
+ "content": "[{\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Order\", \"col\": 4}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Approvals\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"p1c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"p1c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Inspection Setup\", \"col\": 4}}, {\"id\": \"p1c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Inspectors\", \"col\": 4}}]",
+ "creation": "2026-12-08 00:00:00.000000",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "icon": "shield-check",
+ "is_hidden": 0,
+ "label": "Inspection",
+ "links": [
+  {
+   "hidden": 0,
+   "label": "Operations",
+   "link_count": 2,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Request",
+   "link_count": 0,
+   "link_to": "Inspection Request",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Job Order",
+   "link_count": 0,
+   "link_to": "Inspection Work Order",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Approvals",
+   "link_count": 3,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "My Approvals",
+   "link_count": 0,
+   "link_to": "Workflow Action",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Approval Delegation",
+   "link_count": 0,
+   "link_to": "Approval Delegation",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Approval Sample",
+   "link_count": 0,
+   "link_to": "Approval Sample",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Settings",
+   "link_count": 0,
+   "link_to": "Inspection Settings",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Standard",
+   "link_count": 0,
+   "link_to": "ISO Standard",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Clause",
+   "link_count": 0,
+   "link_to": "ISO Clause",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Customers and Equipment",
+   "link_count": 4,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Customer Site",
+   "link_count": 0,
+   "link_to": "Customer Site",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Client Equipment",
+   "link_count": 0,
+   "link_to": "Client Equipment",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Asset",
+   "link_count": 0,
+   "link_to": "Asset",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Setup",
+   "link_count": 8,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Equipment Category",
+   "link_count": 0,
+   "link_to": "Equipment Category",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Equipment Type",
+   "link_count": 0,
+   "link_to": "Equipment Type",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Type",
+   "link_count": 0,
+   "link_to": "Inspection Type",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Method",
+   "link_count": 0,
+   "link_to": "Inspection Method",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Reference Standard",
+   "link_count": 0,
+   "link_to": "Reference Standard",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Procedure",
+   "link_count": 0,
+   "link_to": "Inspection Procedure",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Checklist Template",
+   "link_count": 0,
+   "link_to": "Inspection Checklist Template",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Activity",
+   "link_count": 0,
+   "link_to": "Inspection Activity",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspectors",
+   "link_count": 5,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Employee",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Category",
+   "link_count": 0,
+   "link_to": "Inspector Category",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Competency",
+   "link_count": 0,
+   "link_to": "Inspector Competency",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Authorization",
+   "link_count": 0,
+   "link_to": "Inspector Authorization",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Accreditation Body",
+   "link_count": 0,
+   "link_to": "Accreditation Body",
+   "link_type": "DocType",
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "label": "My Approvals",
+   "link_to": "Workflow Action",
+   "stats_filter": "{\"status\": \"Open\"}",
+   "type": "DocType"
+  },
+  {
+   "label": "Inspection Request",
+   "link_to": "Inspection Request",
+   "type": "DocType"
+  },
+  {
+   "label": "Job Order",
+   "link_to": "Inspection Work Order",
+   "type": "DocType"
+  }
+ ],
+ "title": "Inspection",
+ "type": "Workspace"
+}

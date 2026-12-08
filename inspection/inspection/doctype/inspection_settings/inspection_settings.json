@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "documents_section",
+  "document_code_prefix",
+  "commercial_section",
+  "quotation_validity_days",
+  "vat_template",
+  "operations_section",
+  "min_scheduling_lead_days",
+  "report_sla_hours",
+  "default_certificate_period",
+  "reminders_section",
+  "first_reminder_days",
+  "second_reminder_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "default": "UTI",
+   "fieldname": "document_code_prefix",
+   "fieldtype": "Data",
+   "label": "Document Code Prefix"
+  },
+  {
+   "fieldname": "commercial_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial"
+  },
+  {
+   "default": "30",
+   "fieldname": "quotation_validity_days",
+   "fieldtype": "Int",
+   "label": "Quotation Validity (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "vat_template",
+   "fieldtype": "Link",
+   "label": "VAT Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "operations_section",
+   "fieldtype": "Section Break",
+   "label": "Operations"
+  },
+  {
+   "default": "1",
+   "fieldname": "min_scheduling_lead_days",
+   "fieldtype": "Int",
+   "label": "Minimum Scheduling Lead Time (Days)",
+   "non_negative": 1
+  },
+  {
+   "default": "48",
+   "fieldname": "report_sla_hours",
+   "fieldtype": "Int",
+   "label": "Final Report Due Within (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "12",
+   "fieldname": "default_certificate_period",
+   "fieldtype": "Select",
+   "label": "Default Certificate Period (Months)",
+   "options": "1\n3\n6\n12"
+  },
+  {
+   "fieldname": "reminders_section",
+   "fieldtype": "Section Break",
+   "label": "Expiry Reminders"
+  },
+  {
+   "default": "60",
+   "fieldname": "first_reminder_days",
+   "fieldtype": "Int",
+   "label": "First Reminder (Days Before Expiry)",
+   "non_negative": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "second_reminder_days",
+   "fieldtype": "Int",
+   "label": "Second Reminder (Days Before Expiry)",
+   "non_negative": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:01.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "General Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Technical Manager"
+  },
+  {
+   "read": 1,
+   "role": "Quality Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

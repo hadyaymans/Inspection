@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_standard",
+  "clause"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_standard",
+   "fieldtype": "Link",
+   "label": "Reference Standard",
+   "options": "Reference Standard",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "clause",
+   "fieldtype": "Data",
+   "label": "Clause",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection Procedure Reference",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

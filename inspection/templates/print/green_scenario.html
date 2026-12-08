@@ -1,0 +1,55 @@
+{% from "inspection/templates/print/control_box.html" import control_box %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+	body { font-family: Arial, "Noto Naskh Arabic", sans-serif; font-size: 11px; }
+	h2 { font-size: 13px; margin: 14px 0 6px; }
+	table.grid { width: 100%; border-collapse: collapse; }
+	table.grid th, table.grid td { border: 1px solid #333; padding: 5px; text-align: left; vertical-align: top; }
+	table.grid th { background: #e8f3ea; }
+	.pass { color: #12662a; font-weight: bold; }
+	.fail { color: #a11212; font-weight: bold; }
+	ol.story { padding-left: 18px; }
+	ol.story li { margin-bottom: 12px; page-break-inside: avoid; }
+	ol.story p { margin: 4px 0; line-height: 1.5; }
+	.role { color: #555; }
+	ol.story p.ar { direction: rtl; text-align: right; }
+</style>
+</head>
+<body>
+<div class="print-format">
+{{ control_box("Green Scenario - " ~ scenario.TITLE, scenario.TITLE_AR, scenario.DOC_CODE, revision_date=run_date) }}
+<h2>Scope</h2>
+<p>{{ scenario.SCOPE }}</p>
+<p>Run on site <b>{{ site }}</b> on {{ run_date }} at {{ run_time }}.</p>
+<h2>Roles and test users</h2>
+<table class="grid">
+	<tr><th>Role</th><th>User</th></tr>
+	{% for role, email in scenario.USERS.items() %}<tr><td>{{ role }}</td><td>{{ email }}</td></tr>{% endfor %}
+</table>
+<h2>The story, step by step</h2>
+<ol class="story">
+	{% for step in steps %}
+	<li>
+		<b>{{ step.action }}</b> <span class="role">({{ step.role }})</span>
+		<p>{{ step.story }}</p>
+		<p class="ar" lang="ar">{{ step.story_ar }}</p>
+		<div><b>Expected result:</b> {{ step.expected }}</div>
+		<div><b>Actual result:</b> {{ step.actual }} &nbsp;
+			<span class="{{ 'pass' if step.passed else 'fail' }}">{{ "PASS" if step.passed else "FAIL" }}</span></div>
+	</li>
+	{% endfor %}
+</ol>
+<h2>Result: {{ passed }} of {{ steps|length }} steps passed</h2>
+<h2>Acceptance sign-off</h2>
+<table class="grid">
+	<tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+	{% for role in ("Technical Manager", "Quality Manager") %}
+	<tr style="height: 36px;"><td>{{ role }}</td><td></td><td></td><td></td></tr>
+	{% endfor %}
+</table>
+</div>
+</body>
+</html>

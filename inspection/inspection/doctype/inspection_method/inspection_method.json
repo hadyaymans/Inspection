@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "method_code",
+  "method_name",
+  "reference_standard",
+  "equipment_types",
+  "test_equipment_categories",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "method_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "method_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_standard",
+   "fieldtype": "Link",
+   "label": "Reference Standard",
+   "options": "Reference Standard",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "equipment_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Equipment Types",
+   "options": "Inspection Method Equipment Type"
+  },
+  {
+   "fieldname": "test_equipment_categories",
+   "fieldtype": "Table MultiSelect",
+   "label": "Required Test Equipment",
+   "options": "Inspection Method Asset Category"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection Method",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:method_code",
+ "title_field": "method_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "method_name"
+}

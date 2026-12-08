@@ -1,0 +1,59 @@
+{% from "inspection/templates/print/control_box.html" import control_box %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+	body { font-family: Arial, "Noto Naskh Arabic", sans-serif; font-size: 11px; }
+	h2 { font-size: 13px; margin: 14px 0 6px; }
+	table.grid { width: 100%; border-collapse: collapse; }
+	table.grid th, table.grid td { border: 1px solid #333; padding: 5px; text-align: left; vertical-align: top; }
+	table.grid th { background: #eee; }
+	tr { page-break-inside: avoid; }
+	.status { border: 2px solid #9a6700; color: #9a6700; font-weight: bold; padding: 7px; margin: 10px 0; }
+	ol.story { padding-left: 18px; }
+	ol.story li { margin-bottom: 12px; page-break-inside: avoid; }
+	ol.story p { margin: 4px 0; line-height: 1.5; }
+	.role { color: #555; }
+	.fill { margin-top: 6px; }
+	ol.story p.ar { direction: rtl; text-align: right; }
+</style>
+</head>
+<body>
+<div class="print-format">
+{{ control_box("Green Scenario - " ~ scenario.title, scenario.title_ar, "QF-GS-" ~ scenario.code, revision_date=issued) }}
+<div class="status">PLANNED TEST SCRIPT - NOT YET EXECUTED. This is not an acceptance record.
+	<bdi dir="rtl">خطة اختبار - لم تُنفَّذ بعد</bdi></div>
+<h2>Scope</h2>
+<p>{{ scenario.scope }}</p>
+<h2>Preconditions</h2>
+<p>{{ scenario.preconditions }}</p>
+<h2>The story, step by step</h2>
+<ol class="story">
+	{% for (role, action, expected), story, story_ar in steps %}
+	<li>
+		<b>{{ action }}</b> <span class="role">({{ role }})</span>
+		<p>{{ story }}</p>
+		<p class="ar" lang="ar">{{ story_ar }}</p>
+		<div><b>Expected result:</b> {{ expected }}</div>
+		<div class="fill">Actual result: ______________________________________ &nbsp; &#9744; Pass &nbsp; &#9744; Fail</div>
+	</li>
+	{% endfor %}
+</ol>
+{% if scenario.coverage %}
+<h2>Planned BRD coverage</h2>
+<table class="grid">
+	<tr><th>BRD section</th><th>Phases</th></tr>
+	{% for section, phases in scenario.coverage %}<tr><td>{{ section }}</td><td>{{ phases }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+<h2>Acceptance sign-off (after execution)</h2>
+<table class="grid">
+	<tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+	{% for role in (("General Manager", "Technical Manager", "Quality Manager") if scenario.code == "ALL" else ("Technical Manager", "Quality Manager")) %}
+	<tr style="height: 36px;"><td>{{ role }}</td><td></td><td></td><td></td></tr>
+	{% endfor %}
+</table>
+</div>
+</body>
+</html>

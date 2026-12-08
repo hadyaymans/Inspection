@@ -1,0 +1,71 @@
+Approval Signature,توقيع الاعتماد
+Approval Signatures,توقيعات الاعتماد
+Approval Delegation,تفويض الاعتماد
+Approval Sample,نموذج اعتماد تجريبي
+My Approvals,اعتماداتي
+Inspection,الفحص
+Inspection Request,طلب فحص
+Inspection Work Order,أمر عمل الفحص
+Job Order,أمر العمل
+Inspection Settings,إعدادات الفحص
+ISO Clause,بند ISO
+ISO Standard,معيار ISO
+Draft,مسودة
+Prepared,تم الإعداد
+Reviewed,تمت المراجعة
+Approved,معتمد
+Cancelled,ملغي
+Prepare,إعداد
+Review,مراجعة
+Approve,اعتماد
+Send Back,إرجاع
+General Manager,المدير العام
+Technical Manager,المدير الفني
+Quality Manager,مدير الجودة
+Senior Inspection Engineer,كبير مهندسي الفحص
+Inspector,مفتش
+Admin Officer,الموظف الإداري
+Internal Auditor,المدقق الداخلي
+Inspection Client,عميل الفحص
+Subcontractor,مقاول من الباطن
+Delegator,المفوِّض
+Delegate,المفوَّض إليه
+Delegated Role,الدور المفوض
+From Date,من تاريخ
+To Date,إلى تاريخ
+Reason,السبب
+Signature Image,صورة التوقيع
+Commercial Registration No.,رقم السجل التجاري
+Short Code,الرمز المختصر
+Self approval is not allowed,لا يسمح بالاعتماد الذاتي
+This document is signed. Send it back to {0} before changing it.,هذا المستند موقّع. أرجعه إلى {0} قبل تعديله.
+Use the workflow actions to submit or cancel this document.,استخدم إجراءات سير العمل لاعتماد هذا المستند أو إلغائه.
+Your delegation for {0} does not cover this document today.,تفويضك لدور {0} لا يشمل هذا المستند اليوم.
+Inspection Type,نوع الفحص
+Equipment Category,فئة المعدات
+Equipment Type,نوع المعدة
+Equipment Type Attribute,خاصية نوع المعدة
+Reference Standard,المعيار المرجعي
+Acceptance Criterion,معيار القبول
+Inspection Method,طريقة الفحص
+Accreditation Body,جهة الاعتماد
+Inspection Activity,نشاط الفحص
+Inspection Procedure,إجراء الفحص
+Inspection Checklist Template,نموذج قائمة الفحص
+Checklist Template Item,بند قائمة الفحص
+Customer Site,موقع العميل
+Client Equipment,معدات العميل
+Inspector Category,فئة المفتش
+Inspector Competency,كفاءة المفتش
+Inspector Authorization,تفويض المفتش
+Is Inspector,مفتش
+Calibration Expiry,انتهاء المعايرة
+Calibration Status,حالة المعايرة
+Service Status,حالة الخدمة
+Current Version,الإصدار الحالي
+Measured Value,قيمة مقاسة
+Serial No.,الرقم التسلسلي
+Next Inspection Date,تاريخ الفحص القادم
+Customers and Equipment,العملاء والمعدات
+Inspection Setup,إعدادات الفحص
+Inspectors,المفتشون

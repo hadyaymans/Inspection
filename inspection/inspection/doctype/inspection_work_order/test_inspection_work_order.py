@@ -1,18 +1,18 @@
-"""Tests for Inspection Job validation."""
+"""Tests for Inspection Work Order validation."""
 
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import UnitTestCase
 
-from inspection.inspection.doctype.inspection_job.inspection_job import InspectionJob
+from inspection.inspection.doctype.inspection_work_order.inspection_work_order import InspectionWorkOrder
 
 
-class TestInspectionJob(FrappeTestCase):
+class TestInspectionWorkOrder(UnitTestCase):
 	def test_rejects_end_before_start(self):
-		doc = InspectionJob(
+		doc = InspectionWorkOrder(
 			{
-				"doctype": "Inspection Job",
+				"doctype": "Inspection Work Order",
 				"scheduled_start": "2026-12-10 10:00:00",
 				"scheduled_end": "2026-12-10 09:59:00",
 			}
@@ -22,9 +22,9 @@ class TestInspectionJob(FrappeTestCase):
 			doc.validate_schedule()
 
 	def test_accepts_end_equal_to_start(self):
-		doc = InspectionJob(
+		doc = InspectionWorkOrder(
 			{
-				"doctype": "Inspection Job",
+				"doctype": "Inspection Work Order",
 				"scheduled_start": "2026-12-10 10:00:00",
 				"scheduled_end": "2026-12-10 10:00:00",
 			}
@@ -37,9 +37,9 @@ class TestInspectionJob(FrappeTestCase):
 		get_value.return_value = frappe._dict(
 			customer="CUST-0001", equipment_description="Mobile crane"
 		)
-		doc = InspectionJob(
+		doc = InspectionWorkOrder(
 			{
-				"doctype": "Inspection Job",
+				"doctype": "Inspection Work Order",
 				"inspection_request": "IR-0001",
 			}
 		)
@@ -51,9 +51,9 @@ class TestInspectionJob(FrappeTestCase):
 
 	@patch.object(frappe.db, "get_value", return_value=None)
 	def test_rejects_missing_request(self, _get_value):
-		doc = InspectionJob(
+		doc = InspectionWorkOrder(
 			{
-				"doctype": "Inspection Job",
+				"doctype": "Inspection Work Order",
 				"inspection_request": "IR-MISSING",
 			}
 		)

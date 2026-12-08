@@ -5,7 +5,7 @@ from frappe.model.document import Document
 from frappe.utils import get_datetime
 
 
-class InspectionJob(Document):
+class InspectionWorkOrder(Document):
 	def validate(self):
 		self.validate_request()
 		self.validate_schedule()
@@ -24,7 +24,7 @@ class InspectionJob(Document):
 			frappe.throw(frappe._("Inspection Request {0} does not exist.").format(self.inspection_request))
 
 		if self.customer and self.customer != request.customer:
-			frappe.throw(frappe._("The job customer must match its Inspection Request."))
+			frappe.throw(frappe._("The job order customer must match its Inspection Request."))
 		if self.equipment_description and self.equipment_description != request.equipment_description:
 			frappe.throw(frappe._("Equipment description must match its Inspection Request."))
 

@@ -1,12 +1,12 @@
 """Tests for Inspection Request validation."""
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import UnitTestCase
 
 from inspection.inspection.doctype.inspection_request.inspection_request import InspectionRequest
 
 
-class TestInspectionRequest(FrappeTestCase):
+class TestInspectionRequest(UnitTestCase):
 	def test_rejects_due_date_before_requested_start(self):
 		doc = InspectionRequest(
 			{

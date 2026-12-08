@@ -1,7 +1,7 @@
 {
  "actions": [],
- "autoname": "hash",
- "creation": "2026-12-07 00:00:00.000000",
+ "autoname": "IR-.YYYY.-.#####",
+ "creation": "2026-12-08 00:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -108,7 +108,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-07 00:00:00.000000",
+ "modified": "2026-12-08 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Request",
