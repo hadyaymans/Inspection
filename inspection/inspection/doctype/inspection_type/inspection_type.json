@@ -32,7 +32,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-09 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Type",
@@ -100,5 +100,6 @@
  "autoname": "field:type_code",
  "title_field": "type_name",
  "show_title_field_in_link": 1,
- "search_fields": "type_name"
+ "search_fields": "type_name",
+ "allow_rename": 1
 }

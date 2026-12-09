@@ -56,7 +56,7 @@
   {
    "hidden": 0,
    "label": "Setup",
-   "link_count": 3,
+   "link_count": 4,
    "type": "Card Break"
   },
   {
@@ -81,6 +81,16 @@
    "link_count": 0,
    "link_to": "ISO Clause",
    "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Department",
+   "link_count": 0,
+   "link_to": "Department",
+   "link_type": "DocType",
+   "onboard": 0,
    "type": "Link"
   },
   {
@@ -240,7 +250,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-09 16:30:00.000000",
+ "modified": "2026-12-09 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

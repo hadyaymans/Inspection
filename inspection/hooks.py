@@ -21,6 +21,7 @@ after_migrate = "inspection.install.after_migrate"
 
 # Sign-off applies to every DocType that carries an "Approval Signature" table.
 doc_events = {
+	"User": {"validate": "inspection.doctype_triggers.core.user.clear_signature_background"},
 	"Asset": {"validate": "inspection.doctype_triggers.assets.asset.set_calibration_status"},
 	"Address": {"validate": "inspection.doctype_triggers.contacts.address.set_project_code"},
 	"Customer": {"on_update": "inspection.doctype_triggers.selling.customer.push_project_code"},

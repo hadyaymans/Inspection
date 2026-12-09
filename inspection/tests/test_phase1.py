@@ -165,6 +165,14 @@ class TestPhase1(IntegrationTestCase):
 		customer.save(ignore_permissions=True)
 		self.assertEqual(frappe.db.get_value("Address", site.name, "project_code"), "PRJ-P1-NEW")
 
+	def test_rename_keeps_code_and_links(self):
+		eq = insert({"doctype": "Client Equipment", "customer": self.customer, "equipment_type": "P1-OHC",
+					 "serial_no": "P1-SN-R", "attributes": [{"attribute_key": "capacity_t", "value": "5"}]})
+		frappe.rename_doc("Equipment Type", "P1-OHC", "P1-OHC2")
+		self.assertEqual(frappe.db.get_value("Equipment Type", "P1-OHC2", "type_code"), "P1-OHC2")
+		self.assertEqual(frappe.db.get_value("Client Equipment", eq.name, "equipment_type"), "P1-OHC2")
+		frappe.rename_doc("Equipment Type", "P1-OHC2", "P1-OHC")
+
 	def test_equipment_type_keys_are_checked(self):
 		doc = frappe.get_doc("Equipment Type", "P1-OHC")
 		doc.append("attributes", {"attribute_key": "Capacity T", "label": "Dup"})

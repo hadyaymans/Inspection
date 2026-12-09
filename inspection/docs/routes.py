@@ -20,11 +20,12 @@ ROUTES = {
 	"1": [
 		f"{W} › Inspection Setup › Equipment Category › + Add, then Equipment Type › + Add — /app/equipment-type/new",
 		f"{W} › Inspection Setup › Reference Standard › + Add — /app/reference-standard/new",
-		f"{W} › Inspection Setup › Inspection Method › + Add; Inspection Type list — /app/inspection-method/new",
+		f"{W} › Inspection Setup › Inspection Method › + Add › Required Test Equipment table (Asset Category); Inspection Type list — /app/inspection-method/new",
 		f"{W} › Inspection Setup › Inspection Checklist Template › + Add › Actions (Prepare / Review / Approve) — /app/inspection-checklist-template/new",
 		f"{W} › Customers and Equipment › Site Addresses › + Add, then Client Equipment › + Add — /app/client-equipment/new",
 		f"{W} › Customers and Equipment › Asset › + Add › calibration section — /app/asset/new",
 		f"{W} › Inspectors › Inspector Competency › + Add, then Inspector Authorization › + Add › Actions — /app/inspector-authorization/new",
+		f"{W} › Inspection Setup › Equipment Type › open the record › click its title (or ⋯ › Rename) — /app/equipment-type/<code>",
 	],
 	"2": [
 		f"{W} › Operations › Inspection Request › + Add — /app/inspection-request/new",

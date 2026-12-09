@@ -9,6 +9,7 @@ STORIES = {
 		"A client has a crane at one of their sites. The administrator records the site and the crane with its serial number, so its history has a home.",
 		"The inspector will carry a measuring instrument to site. The administrator registers it and its calibration, so everyone can see until when its readings can be trusted.",
 		"Finally, the Technical Manager records what the inspector is competent to do and authorizes them to inspect cranes. The stage is set for the first job.",
+		"Someone notices the crane type was saved with the wrong code. Codes cannot be typed over, so the administrator renames the record instead, and the client crane that uses it follows the new code.",
 	],
 	"2": [
 		"One morning a client calls: their crane is due for inspection. A sales officer writes the call down as an Inspection Request, so it cannot be forgotten.",
@@ -107,7 +108,8 @@ STORIES_AR = {
 		"ثم يكتب المدير الفني الأسئلة التي سيجيب عنها المفتش في الموقع. بعد اعتمادها يصبح الإصدار 1 هو النموذج الوحيد المسموح باستخدامه.",
 		"لدى أحد العملاء رافعة في أحد مواقعه. يسجل مدير النظام الموقع والرافعة برقمها التسلسلي ليكون لتاريخها مكان.",
 		"سيحمل المفتش جهاز قياس إلى الموقع. يسجله مدير النظام مع معايرته ليعرف الجميع إلى متى يمكن الوثوق بقراءاته.",
-		"أخيرًا يسجل المدير الفني كفاءة المفتش ويفوضه بفحص الرافعات. أصبح كل شيء جاهزًا لأول مهمة."
+		"أخيرًا يسجل المدير الفني كفاءة المفتش ويفوضه بفحص الرافعات. أصبح كل شيء جاهزًا لأول مهمة.",
+		"يلاحظ أحدهم أن نوع الرافعة حُفظ برمز خاطئ. لا يمكن الكتابة فوق الرمز، فيعيد مدير النظام تسمية السجل، وتتبع رافعة العميل التي تستخدمه الرمز الجديد.",
 	],
 	"2": [
 		"ذات صباح يتصل عميل: حان موعد فحص رافعته. يدوّن موظف المبيعات المكالمة كطلب فحص حتى لا تُنسى.",

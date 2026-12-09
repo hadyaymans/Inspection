@@ -153,6 +153,8 @@ class TestPhase0(IntegrationTestCase):
 		self.assertEqual(doc.approval_signatures[-1].on_behalf_of, REVIEWER)
 
 		frappe.set_user("Administrator")
+		html = frappe.get_print(doc.doctype, doc.name, "Inspection Procedure")
+		self.assertIn("نيابة عن", html)  # the delegated signature prints with the delegator's name
 		frappe.get_doc("Approval Delegation", delegation.name).cancel()
 		self.assertNotIn("Technical Manager", frappe.get_roles(DEPUTY))
 

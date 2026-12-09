@@ -175,7 +175,8 @@ VERSIONED_SIGN_OFF = {
 
 def make_phase1_records():
 	for code, name in INSPECTION_TYPES.items():
-		if not frappe.db.exists("Inspection Type", code):
+		# a type renamed from the desk keeps its name, so it is not seeded again under the old code
+		if not frappe.db.exists("Inspection Type", code) and not frappe.db.exists("Inspection Type", {"type_name": name}):
 			frappe.get_doc({"doctype": "Inspection Type", "type_code": code, "type_name": name}).insert(
 				ignore_permissions=True
 			)

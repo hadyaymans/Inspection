@@ -88,11 +88,20 @@ def run():
 	step("Technical Manager", "Create a reference standard with a measurable limit", "Standard saved with its acceptance criterion", standard)
 
 	def method():
+		if not frappe.db.exists("Asset Category", "GS Load Cell"):
+			frappe.set_user("Administrator")
+			cat = frappe.get_doc({"doctype": "Asset Category", "asset_category_name": "GS Load Cell"})
+			cat.flags.ignore_mandatory = True
+			cat.insert()
 		doc = as_user(TM, {"doctype": "Inspection Method", "method_code": "GS-VLT", "method_name": "Visual and load test",
-						   "reference_standard": "GS-ASME-B30.2", "equipment_types": [{"equipment_type": "GS-OHC"}]})
-		return f"{doc.method_name}; inspection type PER (periodic) available", bool(frappe.db.exists("Inspection Type", "PER"))
+						   "reference_standard": "GS-ASME-B30.2", "equipment_types": [{"equipment_type": "GS-OHC"}],
+						   "test_equipment_categories": [{"asset_category": "GS Load Cell"}]})
+		cats = [r.asset_category for r in doc.test_equipment_categories]
+		ok = cats == ["GS Load Cell"] and bool(frappe.db.exists("Inspection Type", "PER"))
+		return f"{doc.method_name}; required test equipment: {', '.join(cats)}; inspection type PER available", ok
 
-	step("Technical Manager", "Create the inspection method; pick the inspection type", "Both selectable; method linked to the standard", method)
+	step("Technical Manager", "Create the inspection method with its required test equipment category; pick the inspection type",
+		 "Method linked to the standard and asks for a Load Cell category; type selectable", method)
 
 	def template():
 		doc = as_user(SENIOR, {
@@ -133,11 +142,11 @@ def run():
 	def instrument():
 		frappe.set_user(ADMIN)
 		asset = frappe.new_doc("Asset")
-		asset.update({"requires_calibration": 1, "calibration_certificate_no": "GS-CAL-778",
+		asset.update({"asset_category": "GS Load Cell", "requires_calibration": 1, "calibration_certificate_no": "GS-CAL-778",
 					  "calibration_date": add_days(today(), -10), "calibration_expiry": add_months(today(), 11)})
 		set_calibration_status(asset)
 		usable_rule = asset.calibration_status == "Valid"
-		return (f"Calibration GS-CAL-778, expires {asset.calibration_expiry}, status {asset.calibration_status}",
+		return (f"Load cell (category {asset.asset_category}), calibration GS-CAL-778, expires {asset.calibration_expiry}, status {asset.calibration_status}",
 				usable_rule)
 
 	step("Admin", "Register a test instrument with a valid calibration", "Calibration number, expiry and status Valid", instrument)
@@ -162,5 +171,15 @@ def run():
 		return f"{auth.name} approved; {emp.employee_name} may inspect overhead cranes until {auth.valid_to}", ok
 
 	step("Technical Manager, GM", "Record competency and authorize the inspector", "Authorization active with its validity dates", inspector)
+
+	def rename_code():
+		frappe.set_user(ADMIN)
+		crane = frappe.db.get_value("Client Equipment", {"serial_no": "GS-CR-0001"}, "name")
+		frappe.rename_doc("Equipment Type", "GS-OHC", "GS-OHC-01")
+		code = frappe.db.get_value("Equipment Type", "GS-OHC-01", "type_code")
+		linked = frappe.db.get_value("Client Equipment", crane, "equipment_type")
+		return f"Renamed GS-OHC to GS-OHC-01; Type Code {code}; crane {crane} now points to {linked}", code == linked == "GS-OHC-01"
+
+	step("Admin", "Correct a wrong equipment type code with Rename", "Code field and every linked document follow the new code", rename_code)
 
 	return steps, []

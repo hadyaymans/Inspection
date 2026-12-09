@@ -11,7 +11,7 @@
 	.control-box img { max-height: 48px; max-width: 120px; }
 	.sign-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 11px; }
 	.sign-table th, .sign-table td { border: 1px solid #333; padding: 5px; text-align: center; }
-	.sign-table img { max-height: 40px; }
+	.sign-table img { max-height: 55px; max-width: 160px; mix-blend-mode: multiply; background: transparent; }
 </style>
 <div id="header-html">
 	<table class="control-box">
@@ -46,7 +46,7 @@
 	<tr>
 		<td>{{ row.step }} / <span dir="rtl">{{ _(row.step, "ar") }}</span></td>
 		<td>{{ row.signer_name }}{% if row.on_behalf_of %}<br>
-			<small>on behalf of / نيابة عن {{ frappe.utils.get_fullname(row.on_behalf_of) }}</small>{% endif %}</td>
+			<small>on behalf of / نيابة عن {{ frappe.db.get_value("User", row.on_behalf_of, "full_name") or row.on_behalf_of }}</small>{% endif %}</td>
 		<td>{{ row.designation or row.signed_role }}</td>
 		<td>{% if row.signature %}<img src="{{ row.signature }}">{% endif %}</td>
 		<td>{{ frappe.utils.format_datetime(row.signed_on, "dd-MM-yyyy HH:mm") }}</td>

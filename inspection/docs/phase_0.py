@@ -12,7 +12,7 @@ SCOPE = "Cross-cutting rules: BR7 numbering and control box, BR12 roles, sign-of
 
 USERS = {
 	"Senior Inspection Engineer": "gs-engineer@example.com",
-	"Technical Manager": "gs-technical@example.com",
+	"Technical Manager": "gs0-technical@example.com",
 	"Quality Manager": "gs-quality@example.com",
 	"Deputy (Senior Inspection Engineer)": "gs-deputy@example.com",
 }
@@ -108,14 +108,27 @@ def run():
 
 	attachments = []
 
+	def signature_is_cleaned():
+		import io
+		from PIL import Image, ImageDraw
+		from inspection.doctype_triggers.core.user import make_transparent
+		paper = Image.new("RGB", (400, 200), (250, 250, 250))
+		ImageDraw.Draw(paper).line((100, 120, 300, 80), fill=(30, 60, 200), width=4)
+		buf = io.BytesIO(); paper.save(buf, "JPEG")
+		out = Image.open(io.BytesIO(make_transparent(buf.getvalue())))
+		return out.mode == "RGBA" and out.getpixel((0, 0))[3] == 0 and out.size[0] < 260
+
 	def printed():
 		frappe.set_user("Administrator")
 		html = frappe.get_print("Inspection Procedure", docs["A"].name, "Inspection Procedure")
 		attachments.append(html)
-		ok = all(text in html for text in ('id="header-html"', "إجراء الفحص", "تم الإعداد"))
-		return "Printed document attached after this report", ok
+		delegated = frappe.get_print("Inspection Procedure", docs["B"].name, "Inspection Procedure")
+		ok = all(text in html for text in ('id="header-html"', "إجراء الفحص", "تم الإعداد")) and "نيابة عن" in delegated
+		clean = signature_is_cleaned()
+		return ("Printed document attached after this report; the deputy's review prints 'on behalf of / نيابة عن'; "
+				f"an uploaded signature on white paper {'loses its background and margins' if clean else 'kept its background'}"), ok and clean
 
-	step("Any", "Print the approved procedure", ("Someone needs a paper copy for the file. It prints in Arabic and English with the document control box and the signatures.", "يحتاج أحدهم إلى نسخة ورقية للملف. تُطبع بالعربية والإنجليزية مع صندوق ضبط الوثيقة والتوقيعات."), "Bilingual PDF with control box and signatures", printed)
+	step("Any", "Print the approved procedure", ("Someone needs a paper copy for the file. It prints in Arabic and English with the document control box and the signatures.", "يحتاج أحدهم إلى نسخة ورقية للملف. تُطبع بالعربية والإنجليزية مع صندوق ضبط الوثيقة والتوقيعات."), "Bilingual PDF with control box and signatures on a clear background; a delegated signature prints on whose behalf", printed)
 
 	return steps, attachments
 
