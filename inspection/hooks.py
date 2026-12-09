@@ -26,6 +26,19 @@ doc_events = {
 	"Address": {"validate": "inspection.doctype_triggers.contacts.address.set_project_code"},
 	"Customer": {"on_update": "inspection.doctype_triggers.selling.customer.push_project_code"},
 	"Department": {"before_validate": "inspection.doctype_triggers.hr.department.set_short_code"},
+	"Quotation": {
+		"validate": "inspection.doctype_triggers.selling.quotation.validate",
+		"on_submit": "inspection.doctype_triggers.selling.quotation.on_submit",
+	},
+	"Sales Order": {
+		"validate": "inspection.doctype_triggers.selling.sales_order.validate",
+		"on_submit": "inspection.doctype_triggers.selling.sales_order.on_submit",
+		"on_cancel": "inspection.doctype_triggers.selling.sales_order.on_cancel",
+	},
+	"Sales Invoice": {
+		"validate": "inspection.doctype_triggers.accounting.sales_invoice.validate",
+		"on_submit": "inspection.doctype_triggers.accounting.sales_invoice.on_submit",
+	},
 	"*": {
 		"validate": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
 		"before_update_after_submit": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
@@ -38,5 +51,9 @@ scheduler_events = {
 		"inspection.inspection.doctype.approval_delegation.approval_delegation.sync_all_delegations",
 		"inspection.inspection.doctype.inspector_competency.inspector_competency.competency_expiry_alerts",
 		"inspection.doctype_triggers.assets.asset.refresh_calibration_status",
+		"inspection.inspection.doctype.inspection_certificate.inspection_certificate.expire_certificates",
+	],
+	"hourly": [
+		"inspection.inspection.doctype.inspection_work_order.inspection_work_order.flag_late_reports",
 	],
 }

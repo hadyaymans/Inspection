@@ -165,6 +165,8 @@ def _role_authority(user, role, doctype):
 def _content_changed(doc, before, workflow, signature_table):
 	ignored = SYSTEM_KEYS | {workflow.workflow_state_field}
 	ignored |= {state.update_field for state in workflow.states if state.update_field}
+	# fields a controller lets later signers edit (e.g. the Technical Manager's result override)
+	ignored |= set(getattr(doc, "editable_after_signing", ()))
 
 	def values(row, skip):
 		data = row.get_valid_dict(convert_dates_to_str=True)

@@ -12,6 +12,9 @@
   "operations_section",
   "min_scheduling_lead_days",
   "report_sla_hours",
+  "holiday_list",
+  "work_start_time",
+  "work_end_time",
   "default_certificate_period",
   "reminders_section",
   "first_reminder_days",
@@ -67,6 +70,25 @@
    "non_negative": 1
   },
   {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Working Calendar (Holiday List)",
+   "options": "Holiday List",
+   "description": "Days off for the report deadline. Empty: the company's default holiday list."
+  },
+  {
+   "fieldname": "work_start_time",
+   "fieldtype": "Time",
+   "label": "Working Day Starts",
+   "default": "08:00:00"
+  },
+  {
+   "fieldname": "work_end_time",
+   "fieldtype": "Time",
+   "label": "Working Day Ends",
+   "default": "17:00:00"
+  },
+  {
    "default": "12",
    "fieldname": "default_certificate_period",
    "fieldtype": "Select",
@@ -95,7 +117,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 00:00:01.000000",
+ "modified": "2026-12-09 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Settings",

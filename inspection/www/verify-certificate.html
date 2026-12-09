@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+{% block title %}Certificate Verification{% endblock %}
+{% block page_content %}
+<div style="max-width: 560px; margin: 40px auto;">
+	<h2>Certificate Verification / التحقق من الشهادة</h2>
+	{% if certificate %}
+	{% set ok = certificate.status == "Valid" %}
+	<p style="font-size: 20px; font-weight: bold; color: {{ '#15803d' if ok else '#b91c1c' }};">
+		{{ certificate.name }}: {{ certificate.status }}
+	</p>
+	<table class="table">
+		<tr><th>Document / الوثيقة</th><td>{{ certificate.document_type }}</td></tr>
+		<tr><th>Result / النتيجة</th><td>{{ certificate.result }}</td></tr>
+		<tr><th>Customer / العميل</th><td>{{ certificate.customer_name }}</td></tr>
+		<tr><th>Equipment / المعدة</th><td>{{ certificate.equipment_type }} — {{ certificate.serial_no or "" }}</td></tr>
+		<tr><th>Inspection Date / تاريخ الفحص</th><td>{{ frappe.utils.formatdate(certificate.inspection_date) }}</td></tr>
+		<tr><th>Issued / الإصدار</th><td>{{ frappe.utils.formatdate(certificate.issue_date) }}</td></tr>
+		{% if certificate.valid_until %}<tr><th>Valid Until / صالحة حتى</th><td>{{ frappe.utils.formatdate(certificate.valid_until) }}</td></tr>{% endif %}
+		{% if certificate.superseded_by %}<tr><th>Replaced By / استُبدلت بـ</th><td>{{ certificate.superseded_by }}</td></tr>{% endif %}
+	</table>
+	{% else %}
+	<p style="color: #b91c1c; font-weight: bold;">No certificate matches this code. / لا توجد شهادة مطابقة لهذا الرمز.</p>
+	{% endif %}
+</div>
+{% endblock %}

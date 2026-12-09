@@ -1,0 +1,21 @@
+{
+ "creation": "2026-12-09 18:00:00.000000",
+ "custom_format": 1,
+ "disabled": 0,
+ "doc_type": "Inspection Certificate",
+ "doctype": "Print Format",
+ "html": "{% from \"inspection/templates/print/control_box.html\" import control_box, signature_block %}\n{% set safe = doc.result == \"Safe\" %}\n{% set record = frappe.get_doc(\"Inspection Record\", doc.inspection_record) %}\n{{ control_box(\"Inspection Certificate\" if safe else \"Inspection Report\", \"شهادة فحص\" if safe else \"تقرير فحص\", doc.name, issue_no=\"01\", revision_date=frappe.utils.formatdate(doc.issue_date, \"dd-MM-yyyy\")) }}\n{% if doc.status in (\"Superseded\", \"Withdrawn\") %}\n<div style=\"border: 2px solid #b91c1c; color: #b91c1c; text-align: center; font-weight: bold; padding: 4px; margin-bottom: 8px;\">\n\t{{ doc.status | upper }} / {{ \"مُلغاة باستبدال\" if doc.status == \"Superseded\" else \"مسحوبة\" }}{% if doc.superseded_by %} — {{ doc.superseded_by }}{% endif %}\n</div>\n{% endif %}\n<table style=\"width: 100%; font-size: 11px; margin-bottom: 10px;\">\n\t<tr><td><b>No. / الرقم:</b> {{ doc.name }}</td><td><b>Issue Date / تاريخ الإصدار:</b> {{ frappe.utils.formatdate(doc.issue_date) }}</td>\n\t\t<td rowspan=\"5\" style=\"text-align: right; width: 110px;\"><img src=\"{{ doc.qr_data_uri() }}\" style=\"width: 100px;\"><br><span style=\"font-size: 8px;\">Scan to verify / امسح للتحقق</span></td></tr>\n\t<tr><td><b>Customer / العميل:</b> {{ doc.customer_name or doc.customer }}</td><td><b>Site / الموقع:</b> {{ doc.site_address or \"\" }}</td></tr>\n\t<tr><td><b>Equipment / المعدة:</b> {{ doc.equipment_type }} — {{ doc.client_equipment }}</td><td><b>Serial No. / الرقم التسلسلي:</b> {{ doc.serial_no or \"\" }}</td></tr>\n\t<tr><td><b>Inspection Type / نوع الفحص:</b> {{ doc.inspection_type or \"\" }}</td><td><b>Inspection Date / تاريخ الفحص:</b> {{ frappe.utils.formatdate(doc.inspection_date) }}</td></tr>\n\t<tr><td><b>Result / النتيجة:</b> <span style=\"font-weight: bold; color: {{ '#15803d' if safe else '#b91c1c' }};\">{{ \"SAFE / آمن\" if safe else \"UNSAFE / غير آمن\" }}</span></td>\n\t\t<td>{% if safe %}<b>Valid Until / صالحة حتى:</b> {{ frappe.utils.formatdate(doc.valid_until) }} ({{ doc.period_months }} months / شهر){% endif %}</td></tr>\n</table>\n<p style=\"font-size: 11px;\"><b>Checks / بنود الفحص</b></p>\n<table class=\"sign-table\" style=\"font-size: 10px;\">\n\t<tr><th>#</th><th>Check / البند</th><th>Result / النتيجة</th><th>Measured / القياس</th><th>Limits / الحدود</th></tr>\n\t{% for row in record.items %}\n\t<tr{% if row.out_of_limits or row.result in (\"Fail\", \"D\") %} style=\"color: #b91c1c;\"{% endif %}>\n\t\t<td>{{ row.idx }}</td><td>{{ row.item_text }}</td><td>{{ row.result or row.text_value or \"\" }}</td>\n\t\t<td>{% if row.result_type == \"Measured Value\" %}{{ row.measured_value }} {{ row.unit or \"\" }}{% endif %}</td>\n\t\t<td>{% if row.result_type == \"Measured Value\" %}{{ row.min_value if row.min_value is not none else \"\" }} – {{ row.max_value if row.max_value is not none else \"\" }}{% endif %}</td>\n\t</tr>\n\t{% endfor %}\n</table>\n{% if doc.findings %}<p style=\"font-size: 11px;\"><b>Findings and Recommendations / الملاحظات والتوصيات:</b><br>{{ doc.findings }}</p>{% endif %}\n{% if record.override_reason %}<p style=\"font-size: 11px;\"><b>Result changed by the Technical Manager / تعديل النتيجة من المدير الفني:</b> {{ record.override_reason }}</p>{% endif %}\n{% if doc.supersedes %}<p style=\"font-size: 10px;\">This document supersedes / تحل هذه الوثيقة محل: {{ doc.supersedes }}</p>{% endif %}\n{{ signature_block(record.approval_signatures) }}\n",
+ "margin_bottom": 10.0,
+ "margin_left": 10.0,
+ "margin_right": 10.0,
+ "margin_top": 10.0,
+ "modified": "2026-12-09 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection Certificate",
+ "owner": "Administrator",
+ "pdf_generator": "chrome",
+ "print_format_type": "Jinja",
+ "standard": "Yes",
+ "default_print_language": "en"
+}

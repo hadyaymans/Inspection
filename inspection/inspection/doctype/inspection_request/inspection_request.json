@@ -1,6 +1,5 @@
 {
  "actions": [],
- "autoname": "IR-.YYYY.-.#####",
  "creation": "2026-12-08 00:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -8,32 +7,53 @@
  "field_order": [
   "request_details_section",
   "customer",
+  "customer_name",
   "contact_person",
+  "contact_email",
+  "request_source",
+  "cb1",
   "request_date",
   "requested_start",
   "requested_due",
+  "status",
+  "site_section",
   "address",
   "location_details",
-  "scope_section",
+  "cb2",
   "equipment_description",
+  "scope_section",
+  "items",
   "customer_requirements",
+  "technical_notes",
   "commercial_section",
   "quotation",
-  "sales_order"
+  "sales_order",
+  "cb3",
+  "po_no",
+  "sales_invoice",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "request_details_section",
    "fieldtype": "Section Break",
-   "label": "Request Details"
+   "label": "Request"
   },
   {
    "fieldname": "customer",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Customer",
    "options": "Customer",
-   "reqd": 1
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "fetch_from": "customer.customer_name",
+   "read_only": 1
   },
   {
    "fieldname": "contact_person",
@@ -42,11 +62,28 @@
    "options": "Contact"
   },
   {
-   "default": "Today",
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email",
+   "description": "Certificates are emailed here. Taken from the contact when empty."
+  },
+  {
+   "fieldname": "request_source",
+   "fieldtype": "Select",
+   "label": "Received By",
+   "options": "Phone\nEmail\nWalk-in\nPortal",
+   "default": "Phone"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "request_date",
    "fieldtype": "Date",
-   "in_list_view": 1,
    "label": "Request Date",
+   "default": "Today",
    "reqd": 1
   },
   {
@@ -57,29 +94,55 @@
   {
    "fieldname": "requested_due",
    "fieldtype": "Date",
-   "in_list_view": 1,
    "label": "Requested Due"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nTechnical Review\nService Order\nQuoted\nOrdered\nScheduled\nInspected\nCertified\nInvoiced\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "site_section",
+   "fieldtype": "Section Break",
+   "label": "Site"
   },
   {
    "fieldname": "address",
    "fieldtype": "Link",
-   "label": "Customer Address",
+   "label": "Site Address",
    "options": "Address"
   },
   {
    "fieldname": "location_details",
    "fieldtype": "Small Text",
-   "label": "Inspection Location Details"
+   "label": "Location Details"
   },
   {
-   "fieldname": "scope_section",
-   "fieldtype": "Section Break",
-   "label": "Requested Scope"
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "equipment_description",
    "fieldtype": "Small Text",
-   "label": "Equipment Description",
+   "label": "Equipment Description (as told by the customer)"
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Service Order: equipment and technical scope"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Equipment",
+   "options": "Inspection Request Item",
    "reqd": 1
   },
   {
@@ -88,50 +151,172 @@
    "label": "Customer Requirements"
   },
   {
+   "fieldname": "technical_notes",
+   "fieldtype": "Small Text",
+   "label": "Technical Notes (Technical Manager)"
+  },
+  {
    "fieldname": "commercial_section",
    "fieldtype": "Section Break",
-   "label": "Commercial References"
+   "label": "Commercial"
   },
   {
    "fieldname": "quotation",
    "fieldtype": "Link",
    "label": "Quotation",
-   "options": "Quotation"
+   "options": "Quotation",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "sales_order",
    "fieldtype": "Link",
    "label": "Sales Order",
-   "options": "Sales Order"
+   "options": "Sales Order",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "po_no",
+   "fieldtype": "Data",
+   "label": "Customer LPO No.",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Inspection Request",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
   }
  ],
- "index_web_pages_for_search": 0,
- "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 00:00:00.000000",
+ "modified": "2026-12-09 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Request",
  "owner": "Administrator",
  "permissions": [
   {
-   "cancel": 1,
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
    "create": 1,
-   "delete": 0,
-   "email": 1,
+   "delete": 1,
+   "report": 1,
    "export": 1,
    "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
+   "email": 1,
    "share": 1,
    "submit": 1,
-   "write": 1
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Senior Inspection Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
   }
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1,
- "track_seen": 1
+ "is_submittable": 1,
+ "autoname": "IR-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "customer_name",
+ "show_title_field_in_link": 0
 }

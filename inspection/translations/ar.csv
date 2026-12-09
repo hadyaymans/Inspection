@@ -69,3 +69,40 @@ Next Inspection Date,تاريخ الفحص القادم
 Customers and Equipment,العملاء والمعدات
 Inspection Setup,إعدادات الفحص
 Inspectors,المفتشون
+Inspected,تم الفحص
+Technical Review,مراجعة فنية
+Service Order,أمر خدمة
+Send to Technical,إحالة إلى الفني
+Approve Scope,اعتماد النطاق
+Send for Review,إرسال للمراجعة
+Withdraw,سحب
+Withdrawn,مسحوبة
+Pending Approval,بانتظار الاعتماد
+Submit for Approval,إرسال للاعتماد
+Reject,رفض
+Rejected,مرفوض
+Quoted,مُسعَّر
+Ordered,مطلوب
+Scheduled,مجدول
+Certified,صدرت الشهادة
+Invoiced,مفوتر
+In Progress,قيد التنفيذ
+Completed,مكتمل
+Reported,صدر التقرير
+On Time,في الموعد
+Late,متأخر
+Safe,آمن
+Unsafe,غير آمن
+Superseded,مُستبدَلة
+Valid,سارية
+Expired,منتهية
+Inspection Record,سجل الفحص
+Inspection Certificate,شهادة الفحص
+Inspection Report,تقرير الفحص
+Inspection Change Request,طلب تعديل الفحص
+Inspector Conflict of Interest,تعارض مصالح المفتش
+Job Order Register,سجل أوامر العمل
+Inspector Performance,أداء المفتشين
+Start Job,بدء العمل
+Complete Site Visit,إنهاء الزيارة الميدانية
+Checklist,قائمة الفحص

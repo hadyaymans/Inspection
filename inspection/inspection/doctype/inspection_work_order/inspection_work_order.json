@@ -1,6 +1,5 @@
 {
  "actions": [],
- "autoname": "JO-.YYYY.-.#####",
  "creation": "2026-12-08 00:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -9,99 +8,324 @@
   "request_details_section",
   "inspection_request",
   "customer",
+  "sales_order",
+  "site_address",
+  "cb1",
+  "status",
+  "report_status",
   "equipment_description",
   "scheduling_section",
   "scheduled_start",
   "scheduled_end",
-  "site_address",
-  "lead_inspector"
+  "cb2",
+  "lead_inspector",
+  "lead_inspector_name",
+  "team_section",
+  "inspectors",
+  "equipment",
+  "test_equipment",
+  "site_report_section",
+  "started_on",
+  "completed_on",
+  "report_due_by",
+  "reported_on",
+  "cb3",
+  "site_conditions",
+  "preliminary_findings",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "request_details_section",
    "fieldtype": "Section Break",
-   "label": "Request Details"
+   "label": "Job Order"
   },
   {
    "fieldname": "inspection_request",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Inspection Request",
    "options": "Inspection Request",
-   "reqd": 1
+   "reqd": 1,
+   "in_standard_filter": 1
   },
   {
-   "fetch_from": "inspection_request.customer",
    "fieldname": "customer",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Customer",
    "options": "Customer",
+   "fetch_from": "inspection_request.customer",
    "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fetch_from": "inspection_request.equipment_description",
-   "fieldname": "equipment_description",
-   "fieldtype": "Small Text",
-   "label": "Equipment Description",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "scheduling_section",
-   "fieldtype": "Section Break",
-   "label": "Scheduling"
-  },
-  {
-   "fieldname": "scheduled_start",
-   "fieldtype": "Datetime",
    "in_list_view": 1,
-   "label": "Scheduled Start"
+   "in_standard_filter": 1
   },
   {
-   "fieldname": "scheduled_end",
-   "fieldtype": "Datetime",
-   "label": "Scheduled End"
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "fetch_from": "inspection_request.sales_order",
+   "read_only": 1
   },
   {
    "fieldname": "site_address",
    "fieldtype": "Link",
    "label": "Site Address",
-   "options": "Address"
+   "options": "Address",
+   "fetch_from": "inspection_request.address",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nScheduled\nIn Progress\nCompleted\nReported\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "report_status",
+   "fieldtype": "Select",
+   "label": "Report Status",
+   "options": "\nOn Time\nLate",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "equipment_description",
+   "fieldtype": "Small Text",
+   "label": "Equipment Description",
+   "fetch_from": "inspection_request.equipment_description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduling_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule and team"
+  },
+  {
+   "fieldname": "scheduled_start",
+   "fieldtype": "Datetime",
+   "label": "Scheduled Start",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scheduled_end",
+   "fieldtype": "Datetime",
+   "label": "Scheduled End",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "lead_inspector",
    "fieldtype": "Link",
    "label": "Lead Inspector",
-   "options": "Employee"
+   "options": "Employee",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lead_inspector_name",
+   "fieldtype": "Data",
+   "label": "Lead Inspector Name",
+   "fetch_from": "lead_inspector.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "team_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "inspectors",
+   "fieldtype": "Table",
+   "label": "Inspectors",
+   "options": "Job Order Inspector",
+   "reqd": 1
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Table",
+   "label": "Equipment to Inspect",
+   "options": "Job Order Equipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "test_equipment",
+   "fieldtype": "Table",
+   "label": "Test and Measuring Equipment",
+   "options": "Job Order Test Equipment"
+  },
+  {
+   "fieldname": "site_report_section",
+   "fieldtype": "Section Break",
+   "label": "Preliminary site report",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "report_due_by",
+   "fieldtype": "Datetime",
+   "label": "Final Report Due By",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reported_on",
+   "fieldtype": "Datetime",
+   "label": "Reported On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_conditions",
+   "fieldtype": "Small Text",
+   "label": "Site Conditions",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "preliminary_findings",
+   "fieldtype": "Small Text",
+   "label": "Preliminary Findings",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Inspection Work Order",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
   }
  ],
- "index_web_pages_for_search": 0,
- "is_submittable": 0,
  "links": [],
- "modified": "2026-12-08 00:00:00.000000",
+ "modified": "2026-12-09 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Work Order",
  "owner": "Administrator",
  "permissions": [
   {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
    "create": 1,
-   "delete": 0,
-   "email": 1,
+   "delete": 1,
+   "report": 1,
    "export": 1,
    "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Inspector",
    "read": 1,
    "report": 1,
-   "role": "System Manager",
-   "share": 1,
+   "print": 1,
    "write": 1
+  },
+  {
+   "role": "Senior Inspection Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
   }
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1,
- "track_seen": 1
+ "is_submittable": 1,
+ "autoname": "JO-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "customer",
+ "show_title_field_in_link": 0,
+ "calendar_view": 1
 }

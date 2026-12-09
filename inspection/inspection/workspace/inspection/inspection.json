@@ -12,7 +12,7 @@
   {
    "hidden": 0,
    "label": "Operations",
-   "link_count": 2,
+   "link_count": 10,
    "type": "Card Break"
   },
   {
@@ -30,6 +30,94 @@
    "link_to": "Inspection Work Order",
    "link_type": "DocType",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Record",
+   "link_count": 0,
+   "link_to": "Inspection Record",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Certificate",
+   "link_count": 0,
+   "link_to": "Inspection Certificate",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Change Request",
+   "link_count": 0,
+   "link_to": "Inspection Change Request",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Quotation",
+   "link_count": 0,
+   "link_to": "Quotation",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Sales Order",
+   "link_count": 0,
+   "link_to": "Sales Order",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Job Order Register",
+   "link_count": 0,
+   "link_to": "Job Order Register",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Performance",
+   "link_count": 0,
+   "link_to": "Inspector Performance",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": ""
   },
   {
    "hidden": 0,
@@ -206,7 +294,7 @@
   {
    "hidden": 0,
    "label": "Inspectors",
-   "link_count": 5,
+   "link_count": 6,
    "type": "Card Break"
   },
   {
@@ -248,9 +336,20 @@
    "link_to": "Accreditation Body",
    "link_type": "DocType",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Conflict of Interest",
+   "link_count": 0,
+   "link_to": "Inspector Conflict of Interest",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": ""
   }
  ],
- "modified": "2026-12-09 18:00:00.000000",
+ "modified": "2026-12-09 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

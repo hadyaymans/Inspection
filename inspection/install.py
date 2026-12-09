@@ -99,6 +99,18 @@ CUSTOM_FIELDS = {
 		{"fieldname": "operating_conditions", "label": "Operating Conditions (temperature, humidity)",
 		 "fieldtype": "Small Text", "insert_after": "storage_conditions"},
 	],
+	"Quotation": [
+		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
+		 "options": "Inspection Request", "insert_after": "party_name", "read_only": 1, "in_standard_filter": 1},
+	],
+	"Sales Order": [
+		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
+		 "options": "Inspection Request", "insert_after": "customer", "read_only": 1, "in_standard_filter": 1},
+	],
+	"Sales Invoice": [
+		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
+		 "options": "Inspection Request", "insert_after": "customer", "read_only": 1, "in_standard_filter": 1},
+	],
 	"Department": [
 		{
 			"fieldname": "short_code",
@@ -205,6 +217,64 @@ def make_phase1_records():
 	)
 
 
+def make_phase2_records():
+	make_workflow(
+		"Inspection Request Approval",
+		"Inspection Request",
+		states=[
+			("Draft", 0, "Sales User", ""),
+			("Technical Review", 0, "Technical Manager", "Warning"),
+			("Service Order", 1, "Technical Manager", "Success"),
+			("Cancelled", 2, "Technical Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Send to Technical", "Technical Review", "Sales User", 1),
+			("Technical Review", "Approve Scope", "Service Order", "Technical Manager", 1),
+			("Technical Review", "Send Back", "Draft", "Technical Manager", 1),
+			("Service Order", "Cancel", "Cancelled", "Technical Manager", 1),
+		],
+	)
+	make_workflow(
+		"Inspection Record Approval",
+		"Inspection Record",
+		states=[
+			("Draft", 0, "Inspector", ""),
+			("Inspected", 0, "Technical Manager", "Warning"),
+			("Reviewed", 0, "Technical Manager", "Info"),
+			("Approved", 1, "Technical Manager", "Success"),
+			("Withdrawn", 2, "Technical Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Send for Review", "Inspected", "Inspector", 1),
+			("Draft", "Send for Review", "Inspected", "Senior Inspection Engineer", 1),
+			("Inspected", "Review", "Reviewed", "Senior Inspection Engineer", 1),
+			("Inspected", "Review", "Reviewed", "Technical Manager", 1),
+			("Inspected", "Send Back", "Draft", "Senior Inspection Engineer", 1),
+			("Inspected", "Send Back", "Draft", "Technical Manager", 1),
+			("Reviewed", "Approve", "Approved", "Technical Manager", 1),
+			("Reviewed", "Approve", "Approved", "General Manager", 1),
+			("Reviewed", "Send Back", "Draft", "Technical Manager", 1),
+			("Approved", "Withdraw", "Withdrawn", "Technical Manager", 1),
+		],
+	)
+	make_workflow(
+		"Inspection Change Approval",
+		"Inspection Change Request",
+		states=[
+			("Draft", 0, "Sales User", ""),
+			("Pending Approval", 0, "Technical Manager", "Warning"),
+			("Approved", 1, "Technical Manager", "Success"),
+			("Rejected", 0, "Technical Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Submit for Approval", "Pending Approval", "Sales User", 1),
+			("Pending Approval", "Approve", "Approved", "Technical Manager", 1),
+			("Pending Approval", "Send Back", "Draft", "Technical Manager", 1),
+			("Pending Approval", "Reject", "Rejected", "Technical Manager", 1),
+		],
+	)
+
+
 def after_migrate():
 	make_roles()
 	create_custom_fields(CUSTOM_FIELDS)
@@ -212,6 +282,7 @@ def after_migrate():
 	make_iso_clauses()
 	set_default_settings()
 	make_phase1_records()
+	make_phase2_records()
 	backfill_department_short_codes()
 
 

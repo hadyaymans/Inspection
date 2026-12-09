@@ -9,6 +9,7 @@
   "equipment_category",
   "cb1",
   "default_certificate_period",
+  "service_item",
   "disabled",
   "attributes_section",
   "attributes"
@@ -51,6 +52,13 @@
    "default": "12"
   },
   {
+   "fieldname": "service_item",
+   "fieldtype": "Link",
+   "label": "Service Item",
+   "options": "Item",
+   "description": "Billed on quotations for this equipment type."
+  },
+  {
    "fieldname": "disabled",
    "fieldtype": "Check",
    "label": "Disabled"
@@ -68,7 +76,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 17:00:00.000000",
+ "modified": "2026-12-09 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Equipment Type",
