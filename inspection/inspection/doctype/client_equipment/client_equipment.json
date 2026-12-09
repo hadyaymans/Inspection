@@ -5,7 +5,7 @@
  "engine": "InnoDB",
  "field_order": [
   "customer",
-  "customer_site",
+  "site_address",
   "equipment_no",
   "equipment_type",
   "cb1",
@@ -35,10 +35,10 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "customer_site",
+   "fieldname": "site_address",
    "fieldtype": "Link",
-   "label": "Customer Site",
-   "options": "Customer Site",
+   "label": "Site Address",
+   "options": "Address",
    "in_standard_filter": 1
   },
   {
@@ -140,7 +140,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-09 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Client Equipment",
@@ -211,6 +211,18 @@
   },
   {
    "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Senior Inspection Engineer",
    "read": 1,
    "report": 1,
    "print": 1

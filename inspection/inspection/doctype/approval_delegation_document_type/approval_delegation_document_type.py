@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class CustomerSite(Document):
+class ApprovalDelegationDocumentType(Document):
 	pass

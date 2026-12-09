@@ -21,18 +21,21 @@ after_migrate = "inspection.install.after_migrate"
 
 # Sign-off applies to every DocType that carries an "Approval Signature" table.
 doc_events = {
-	"Asset": {"validate": "inspection.masters.set_calibration_status"},
+	"Asset": {"validate": "inspection.doctype_triggers.assets.asset.set_calibration_status"},
+	"Address": {"validate": "inspection.doctype_triggers.contacts.address.set_project_code"},
+	"Customer": {"on_update": "inspection.doctype_triggers.selling.customer.push_project_code"},
+	"Department": {"before_validate": "inspection.doctype_triggers.hr.department.set_short_code"},
 	"*": {
-		"validate": "inspection.approvals.stamp",
-		"before_update_after_submit": "inspection.approvals.stamp",
-		"before_cancel": "inspection.approvals.stamp",
+		"validate": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
+		"before_update_after_submit": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
+		"before_cancel": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
 	}
 }
 
 scheduler_events = {
 	"daily": [
-		"inspection.approvals.sync_all_delegations",
-		"inspection.masters.competency_expiry_alerts",
-		"inspection.masters.refresh_calibration_status",
+		"inspection.inspection.doctype.approval_delegation.approval_delegation.sync_all_delegations",
+		"inspection.inspection.doctype.inspector_competency.inspector_competency.competency_expiry_alerts",
+		"inspection.doctype_triggers.assets.asset.refresh_calibration_status",
 	],
 }

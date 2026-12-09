@@ -5,7 +5,11 @@ from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, add_months, today
 
-from inspection import masters
+from inspection.doctype_triggers.assets.asset import set_calibration_status
+from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
+	get_current_template,
+)
+from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized
 
 PREPARER = "p1-senior@example.com"
 REVIEWER = "p1-technical@example.com"
@@ -121,12 +125,14 @@ class TestPhase1(IntegrationTestCase):
 
 	# --- equipment ---------------------------------------------------------
 	def test_client_equipment_follows_its_type(self):
-		site = insert({"doctype": "Customer Site", "customer": self.customer, "site_name": "P1 Plant"})
+		frappe.db.set_value("Customer", self.customer, "project_code", "PRJ-P1")
+		site = insert(site_address(self.customer, "P1 Plant"))
+		self.assertEqual(site.project_code, "PRJ-P1")  # fetched from the customer
 		eq = insert(
 			{
 				"doctype": "Client Equipment",
 				"customer": self.customer,
-				"customer_site": site.name,
+				"site_address": site.name,
 				"equipment_type": "P1-OHC",
 				"serial_no": "P1-SN-1",
 				"attributes": [{"attribute_key": "capacity_t", "value": "10"}, {"attribute_key": "old", "value": "x"}],
@@ -147,10 +153,17 @@ class TestPhase1(IntegrationTestCase):
 			insert({**base, "serial_no": "P1-SN-4", "attributes": [{"attribute_key": "capacity_t", "value": "5"}]})
 
 		other = insert({"doctype": "Customer", "customer_name": "P1 Other", "customer_type": "Company"})
-		site = insert({"doctype": "Customer Site", "customer": other.name, "site_name": "Elsewhere"})
+		site = insert(site_address(other.name, "Elsewhere"))
 		with self.assertRaises(frappe.ValidationError):  # site of another customer
-			insert({**base, "serial_no": "P1-SN-5", "customer_site": site.name,
+			insert({**base, "serial_no": "P1-SN-5", "site_address": site.name,
 					"attributes": [{"attribute_key": "capacity_t", "value": "5"}]})
+
+	def test_customer_project_code_reaches_its_addresses(self):
+		site = insert(site_address(self.customer, "P1 Yard"))
+		customer = frappe.get_doc("Customer", self.customer)
+		customer.project_code = "PRJ-P1-NEW"
+		customer.save(ignore_permissions=True)
+		self.assertEqual(frappe.db.get_value("Address", site.name, "project_code"), "PRJ-P1-NEW")
 
 	def test_equipment_type_keys_are_checked(self):
 		doc = frappe.get_doc("Equipment Type", "P1-OHC")
@@ -176,17 +189,17 @@ class TestPhase1(IntegrationTestCase):
 	def test_only_the_approved_current_version_is_used(self):
 		v1 = self.template()
 		self.assertEqual((v1.name, v1.version), ("P1-CL-v1", 1))
-		self.assertIsNone(masters.get_current_template("P1-OHC", "P1-VT"))
+		self.assertIsNone(get_current_template("P1-OHC", "P1-VT"))
 
 		v1 = approve(v1)
 		self.assertEqual([s.step for s in v1.approval_signatures], ["Prepared", "Reviewed", "Approved"])
-		self.assertEqual(masters.get_current_template("P1-OHC", "P1-VT"), "P1-CL-v1")
+		self.assertEqual(get_current_template("P1-OHC", "P1-VT"), "P1-CL-v1")
 
 		v2 = self.template()
 		self.assertEqual(v2.name, "P1-CL-v2")
-		self.assertEqual(masters.get_current_template("P1-OHC", "P1-VT"), "P1-CL-v1")  # draft not used
+		self.assertEqual(get_current_template("P1-OHC", "P1-VT"), "P1-CL-v1")  # draft not used
 		approve(v2)
-		self.assertEqual(masters.get_current_template("P1-OHC", "P1-VT"), "P1-CL-v2")
+		self.assertEqual(get_current_template("P1-OHC", "P1-VT"), "P1-CL-v2")
 		self.assertEqual(frappe.db.get_value("Inspection Checklist Template", "P1-CL-v1", "is_current"), 0)
 
 	def test_template_needs_an_approved_procedure(self):
@@ -243,16 +256,16 @@ class TestPhase1(IntegrationTestCase):
 		competency = self.competency(emp)
 		auth = self.authorization(emp)
 		self.assertEqual(auth.scope[0].competency, competency.name)
-		self.assertFalse(masters.is_authorized(emp, "P1-OHC"))  # not approved yet
+		self.assertFalse(is_authorized(emp, "P1-OHC"))  # not approved yet
 
 		act(auth, REVIEWER, "Prepare")
 		act(auth, GM, "Approve")
 		frappe.set_user("Administrator")
-		self.assertTrue(masters.is_authorized(emp, "P1-OHC", "P1-VT", "PER"))
-		self.assertFalse(masters.is_authorized(emp, "P1-OHC", on_date=add_months(today(), 7)))
+		self.assertTrue(is_authorized(emp, "P1-OHC", "P1-VT", "PER"))
+		self.assertFalse(is_authorized(emp, "P1-OHC", on_date=add_months(today(), 7)))
 
 		frappe.db.set_value("Inspector Competency", competency.name, "expiry_date", add_days(today(), -1))
-		self.assertFalse(masters.is_authorized(emp, "P1-OHC"))  # competency lapsed
+		self.assertFalse(is_authorized(emp, "P1-OHC"))  # competency lapsed
 
 	def test_authorization_cannot_outlast_the_competency(self):
 		emp = self.employee()
@@ -267,7 +280,7 @@ class TestPhase1(IntegrationTestCase):
 			self.authorization(emp, scope=[{"equipment_type": "P1-OHC", "inspection_type": "PER"}])
 
 	def test_inspector_cannot_edit_masters(self):
-		make_user("p1-inspector@example.com", "Inspector", "Employee")
+		make_user("p1-inspector@example.com", "Inspector")
 		frappe.set_user("p1-inspector@example.com")
 		for doctype in ("Equipment Type", "Reference Standard", "Inspector Authorization", "Client Equipment"):
 			self.assertFalse(frappe.has_permission(doctype, "create"), doctype)
@@ -282,13 +295,18 @@ class TestPhase1(IntegrationTestCase):
 			(add_days(today(), -1), "Expired"),
 		):
 			doc.update({"requires_calibration": 1, "calibration_expiry": expiry})
-			masters.set_calibration_status(doc)
+			set_calibration_status(doc)
 			self.assertEqual(doc.calibration_status, status)
 		doc.requires_calibration = 0
-		masters.set_calibration_status(doc)
+		set_calibration_status(doc)
 		self.assertEqual(doc.calibration_status, "Not Required")
 
 	def test_seed_data(self):
 		self.assertTrue(frappe.db.exists("Inspection Type", "PER"))
 		self.assertEqual(frappe.db.get_value("Inspector Category", "Manager", "level"), 3)
 		self.assertTrue(frappe.db.exists("Workflow", "Checklist Template Sign-off"))
+
+
+def site_address(customer, title):
+	return {"doctype": "Address", "address_title": title, "address_type": "Site", "address_line1": title,
+			"city": "Jubail", "country": "Saudi Arabia", "links": [{"link_doctype": "Customer", "link_name": customer}]}

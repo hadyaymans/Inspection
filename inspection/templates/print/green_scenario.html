@@ -16,6 +16,7 @@
 	ol.story p { margin: 4px 0; line-height: 1.5; }
 	.role { color: #555; }
 	ol.story p.ar { direction: rtl; text-align: right; }
+	.route { background: #f1f4f8; border-left: 3px solid #3a6ea5; padding: 3px 6px; margin: 4px 0; font-family: monospace; font-size: 10px; }
 </style>
 </head>
 <body>
@@ -36,6 +37,7 @@
 		<b>{{ step.action }}</b> <span class="role">({{ step.role }})</span>
 		<p>{{ step.story }}</p>
 		<p class="ar" lang="ar">{{ step.story_ar }}</p>
+		<div class="route"><b>Route:</b> {{ step.route }}</div>
 		<div><b>Expected result:</b> {{ step.expected }}</div>
 		<div><b>Actual result:</b> {{ step.actual }} &nbsp;
 			<span class="{{ 'pass' if step.passed else 'fail' }}">{{ "PASS" if step.passed else "FAIL" }}</span></div>

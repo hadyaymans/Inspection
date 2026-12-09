@@ -1,9 +1,9 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate
+from frappe.utils import getdate, today
 
-from inspection.masters import find_competency
+from inspection.inspection.doctype.inspector_competency.inspector_competency import _covers, find_competency
 
 
 class InspectorAuthorization(Document):
@@ -29,3 +29,21 @@ class InspectorAuthorization(Document):
 					)
 				)
 			row.competency = competency.name
+
+
+def is_authorized(employee, equipment_type, inspection_method=None, inspection_type=None, on_date=None):
+	"""True when an approved authorization covers this inspection on that date (used by Phase 2)."""
+	on_date = getdate(on_date or today())
+	rows = frappe.db.sql(
+		"""select s.inspection_method, s.inspection_type
+		from `tabInspector Authorization Scope` s
+		join `tabInspector Authorization` a on a.name = s.parent
+		where a.docstatus = 1 and a.employee = %s and s.equipment_type = %s
+			and a.valid_from <= %s and a.valid_to >= %s""",
+		(employee, equipment_type, on_date, on_date),
+		as_dict=True,
+	)
+	return any(
+		_covers(r.inspection_method, inspection_method) and _covers(r.inspection_type, inspection_type)
+		for r in rows
+	) and bool(find_competency(employee, equipment_type, inspection_method, inspection_type, on_date))

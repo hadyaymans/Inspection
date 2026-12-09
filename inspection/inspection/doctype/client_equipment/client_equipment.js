@@ -1,6 +1,9 @@
 frappe.ui.form.on("Client Equipment", {
 	setup(frm) {
-		frm.set_query("customer_site", () => ({ filters: { customer: frm.doc.customer, disabled: 0 } }));
+		frm.set_query("site_address", () => ({
+			query: "frappe.contacts.doctype.address.address.address_query",
+			filters: { link_doctype: "Customer", link_name: frm.doc.customer },
+		}));
 	},
 	equipment_type(frm) {
 		if (!frm.doc.equipment_type) return;

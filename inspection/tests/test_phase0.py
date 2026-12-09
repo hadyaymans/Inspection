@@ -5,11 +5,11 @@ from frappe.model.workflow import WorkflowPermissionError, WorkflowTransitionErr
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
-from inspection import approvals
+from inspection.inspection.doctype.approval_delegation.approval_delegation import sync_all_delegations
 
-PREPARER = "p0-inspector@example.com"
+PREPARER = "p0-engineer@example.com"
 REVIEWER = "p0-technical@example.com"
-APPROVER = "p0-general@example.com"
+APPROVER = "p0-quality@example.com"
 DEPUTY = "p0-deputy@example.com"
 
 
@@ -24,18 +24,26 @@ def make_user(email, *roles):
 class TestPhase0(IntegrationTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
-		make_user(PREPARER, "Inspector")
+		make_user(PREPARER, "Senior Inspection Engineer")
 		make_user(REVIEWER, "Technical Manager")
-		make_user(APPROVER, "General Manager")
-		make_user(DEPUTY, "Inspector")
+		make_user(APPROVER, "Quality Manager")
+		make_user(DEPUTY, "Senior Inspection Engineer")
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
 		frappe.db.rollback()
 
-	def new_sample(self, **values):
+	def new_document(self, **values):
+		"""Inspection Procedure: a real document with the Prepared -> Reviewed -> Approved sign-off."""
 		frappe.set_user(PREPARER)
-		return frappe.get_doc({"doctype": "Approval Sample", "title": "Phase 0", **values}).insert()
+		return frappe.get_doc(
+			{
+				"doctype": "Inspection Procedure",
+				"procedure_code": "P0-" + frappe.generate_hash(length=6),
+				"title": "Phase 0",
+				**values,
+			}
+		).insert()
 
 	def act(self, doc, user, action):
 		frappe.set_user(user)
@@ -59,7 +67,7 @@ class TestPhase0(IntegrationTestCase):
 		return doc
 
 	def test_full_cycle_is_signed_by_the_server(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		doc = self.act(doc, PREPARER, "Prepare")
 		doc = self.act(doc, REVIEWER, "Review")
 		doc = self.act(doc, APPROVER, "Approve")
@@ -79,7 +87,7 @@ class TestPhase0(IntegrationTestCase):
 		self.assertIsNone(frappe.get_meta("Approval Signature").get_field("full_name"))
 
 	def test_typed_signatures_are_discarded(self):
-		doc = self.new_sample(approval_signatures=[{"step": "Approved", "user": APPROVER}])
+		doc = self.new_document(approval_signatures=[{"step": "Approved", "user": APPROVER}])
 		self.assertEqual(len(doc.approval_signatures), 0)
 
 		doc.append("approval_signatures", {"step": "Approved", "user": APPROVER})
@@ -87,7 +95,7 @@ class TestPhase0(IntegrationTestCase):
 		self.assertEqual(len(doc.approval_signatures), 0)
 
 	def test_wrong_order_and_wrong_role_are_refused(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		with self.assertRaises(WorkflowTransitionError):
 			self.act(doc, APPROVER, "Approve")
 
@@ -96,7 +104,7 @@ class TestPhase0(IntegrationTestCase):
 			self.act(doc, PREPARER, "Review")
 
 	def test_direct_submit_and_direct_state_change_are_refused(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		frappe.set_user("Administrator")
 		with self.assertRaises(WorkflowPermissionError):
 			frappe.get_doc(doc.doctype, doc.name).submit()
@@ -107,7 +115,7 @@ class TestPhase0(IntegrationTestCase):
 			jumped.save()
 
 	def test_signed_content_is_locked(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 
 		frappe.set_user(REVIEWER)
@@ -117,7 +125,7 @@ class TestPhase0(IntegrationTestCase):
 			changed.save()
 
 	def test_send_back_voids_earlier_signatures(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 		doc = self.act(doc, REVIEWER, "Send Back")
 
@@ -127,7 +135,7 @@ class TestPhase0(IntegrationTestCase):
 	def test_self_approval_is_refused_on_direct_save(self):
 		frappe.set_user("Administrator")
 		frappe.get_doc("User", PREPARER).add_roles("Technical Manager")
-		doc = self.new_sample()
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 
 		own = frappe.get_doc(doc.doctype, doc.name)
@@ -139,7 +147,7 @@ class TestPhase0(IntegrationTestCase):
 		delegation = self.delegate()
 		self.assertIn("Technical Manager", frappe.get_roles(DEPUTY))
 
-		doc = self.new_sample()
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 		doc = self.act(doc, DEPUTY, "Review")
 		self.assertEqual(doc.approval_signatures[-1].on_behalf_of, REVIEWER)
@@ -149,24 +157,25 @@ class TestPhase0(IntegrationTestCase):
 		self.assertNotIn("Technical Manager", frappe.get_roles(DEPUTY))
 
 	def test_delegation_scope_and_expiry_are_enforced(self):
-		delegation = self.delegate(document_type="Inspection Request")
-		doc = self.new_sample()
+		delegation = self.delegate(document_types=[{"document_type": "Inspector Authorization"}])
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 		with self.assertRaises(WorkflowPermissionError):
 			self.act(doc, DEPUTY, "Review")
 
 		# Expired but the daily job has not run yet: still refused.
 		frappe.set_user("Administrator")
+		frappe.db.delete("Approval Delegation Document Type", {"parent": delegation.name})
 		frappe.db.set_value(
 			"Approval Delegation",
 			delegation.name,
-			{"document_type": None, "from_date": add_days(today(), -9), "to_date": add_days(today(), -1)},
+			{"from_date": add_days(today(), -9), "to_date": add_days(today(), -1)},
 		)
 		with self.assertRaises(WorkflowPermissionError):
 			self.act(doc, DEPUTY, "Review")
 
 		frappe.set_user("Administrator")
-		approvals.sync_all_delegations()
+		sync_all_delegations()
 		self.assertNotIn("Technical Manager", frappe.get_roles(DEPUTY))
 
 	def test_delegation_never_removes_a_role_the_user_already_had(self):
@@ -176,7 +185,11 @@ class TestPhase0(IntegrationTestCase):
 
 	def test_administrative_roles_cannot_be_delegated(self):
 		with self.assertRaises(frappe.ValidationError):
-			self.delegate(delegator="Administrator", role="System Manager")
+			self.delegate(role="System Manager")
+
+	def test_administrator_cannot_delegate(self):
+		with self.assertRaises(frappe.ValidationError):
+			self.delegate(delegator="Administrator")
 
 	def test_inspector_cannot_create_a_delegation(self):
 		frappe.set_user(PREPARER)
@@ -198,10 +211,10 @@ class TestPhase0(IntegrationTestCase):
 			frappe.get_doc(wrong_parent).insert()
 
 	def test_print_format_has_control_box_and_signatures(self):
-		doc = self.new_sample()
+		doc = self.new_document()
 		self.act(doc, PREPARER, "Prepare")
 		frappe.set_user("Administrator")
-		html = frappe.get_print(doc.doctype, doc.name, "Approval Sample Sign-off")
+		html = frappe.get_print(doc.doctype, doc.name, "Inspection Procedure")
 
-		for expected in ('id="header-html"', 'class="topage"', "الاعتماد", "تم الإعداد", "p0-inspector"):
+		for expected in ('id="header-html"', 'class="topage"', "إجراء الفحص", "تم الإعداد", "p0-engineer"):
 			self.assertIn(expected, html)

@@ -17,6 +17,7 @@
 	.role { color: #555; }
 	.fill { margin-top: 6px; }
 	ol.story p.ar { direction: rtl; text-align: right; }
+	.route { background: #f1f4f8; border-left: 3px solid #3a6ea5; padding: 3px 6px; margin: 4px 0; font-family: monospace; font-size: 10px; }
 </style>
 </head>
 <body>
@@ -30,11 +31,12 @@
 <p>{{ scenario.preconditions }}</p>
 <h2>The story, step by step</h2>
 <ol class="story">
-	{% for (role, action, expected), story, story_ar in steps %}
+	{% for (role, action, expected), story, story_ar, route in steps %}
 	<li>
 		<b>{{ action }}</b> <span class="role">({{ role }})</span>
 		<p>{{ story }}</p>
 		<p class="ar" lang="ar">{{ story_ar }}</p>
+		<div class="route"><b>Route:</b> {{ route }}</div>
 		<div><b>Expected result:</b> {{ expected }}</div>
 		<div class="fill">Actual result: ______________________________________ &nbsp; &#9744; Pass &nbsp; &#9744; Fail</div>
 	</li>

@@ -34,7 +34,7 @@
   {
    "hidden": 0,
    "label": "Approvals",
-   "link_count": 3,
+   "link_count": 2,
    "type": "Card Break"
   },
   {
@@ -50,14 +50,6 @@
    "label": "Approval Delegation",
    "link_count": 0,
    "link_to": "Approval Delegation",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Approval Sample",
-   "link_count": 0,
-   "link_to": "Approval Sample",
    "link_type": "DocType",
    "type": "Link"
   },
@@ -107,10 +99,12 @@
   },
   {
    "hidden": 0,
-   "label": "Customer Site",
+   "label": "Site Addresses",
    "link_count": 0,
-   "link_to": "Customer Site",
-   "link_type": "DocType",
+   "link_to": "Site Addresses",
+   "link_type": "Report",
+   "is_query_report": 0,
+   "report_ref_doctype": "Address",
    "type": "Link"
   },
   {
@@ -246,7 +240,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-09 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

@@ -12,6 +12,7 @@ import frappe
 from frappe.utils import formatdate, today
 
 from inspection.docs import _pdf
+from inspection.docs.routes import ROUTES
 from inspection.docs.stories import STORIES, STORIES_AR
 
 # Each step is (role, action, expected result).
@@ -190,9 +191,13 @@ def build():
 	folder = os.path.join(os.path.dirname(frappe.get_app_path("inspection")), "docs", "green_scenarios", "pdf")
 	os.makedirs(folder, exist_ok=True)
 	paths = []
+	from inspection.docs import SCENARIOS as EXECUTED
+
 	for scenario in SCENARIOS:
+		if scenario["code"] in EXECUTED:
+			continue  # built and really run: see phase_<n>.py
 		code = scenario["code"]
-		steps = list(zip(scenario["steps"], STORIES[code], STORIES_AR[code], strict=True))
+		steps = list(zip(scenario["steps"], STORIES[code], STORIES_AR[code], ROUTES[code], strict=True))
 		html = frappe.render_template(
 			"inspection/templates/print/green_scenario_plan.html",
 			{"scenario": scenario, "steps": steps, "issued": formatdate(today(), "dd-MM-yyyy")},

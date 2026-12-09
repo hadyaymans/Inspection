@@ -8,7 +8,7 @@
   "delegator",
   "delegate",
   "role",
-  "document_type",
+  "document_types",
   "column_break_period",
   "from_date",
   "to_date",
@@ -43,10 +43,10 @@
   },
   {
    "description": "Leave empty to cover every document the role can sign.",
-   "fieldname": "document_type",
-   "fieldtype": "Link",
-   "label": "Only For Document Type",
-   "options": "DocType"
+   "fieldname": "document_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Only For Document Types",
+   "options": "Approval Delegation Document Type"
   },
   {
    "fieldname": "column_break_period",
@@ -94,7 +94,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 00:00:00.000000",
+ "modified": "2026-12-09 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Approval Delegation",

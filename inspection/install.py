@@ -20,6 +20,23 @@ ROLES = {
 }
 
 CUSTOM_FIELDS = {
+	"Customer": [
+		{"fieldname": "project_code", "label": "Project Code", "fieldtype": "Data",
+		 "insert_after": "customer_name", "in_standard_filter": 1},
+	],
+	"Address": [
+		{"fieldname": "site_section", "label": "Site", "fieldtype": "Section Break",
+		 "insert_after": "disabled", "collapsible": 1},
+		{"fieldname": "project_code", "label": "Project Code", "fieldtype": "Data", "read_only": 1,
+		 "insert_after": "site_section", "description": "Taken from the linked customer."},
+		{"fieldname": "site_contact", "label": "Site Contact", "fieldtype": "Link", "options": "Contact",
+		 "insert_after": "project_code"},
+		{"fieldname": "site_cb", "fieldtype": "Column Break", "insert_after": "site_contact"},
+		{"fieldname": "latitude", "label": "Latitude", "fieldtype": "Float", "precision": "6",
+		 "insert_after": "site_cb"},
+		{"fieldname": "longitude", "label": "Longitude", "fieldtype": "Float", "precision": "6",
+		 "insert_after": "latitude"},
+	],
 	"Account": [
 		{
 			"fieldname": "account_name_ar",
@@ -190,10 +207,34 @@ def make_phase1_records():
 def after_migrate():
 	make_roles()
 	create_custom_fields(CUSTOM_FIELDS)
+	add_site_address_type()
 	make_iso_clauses()
 	set_default_settings()
-	make_sample_workflow()
 	make_phase1_records()
+	backfill_department_short_codes()
+
+
+def add_site_address_type():
+	"""Customer sites are Addresses of type Site."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	options = frappe.get_meta("Address").get_field("address_type").options.split("\n")
+	if "Site" not in options:
+		options.insert(options.index("Other") if "Other" in options else len(options), "Site")
+		make_property_setter("Address", "address_type", "options", "\n".join(options), "Text",
+			validate_fields_for_doctype=False)
+
+
+def backfill_department_short_codes():
+	"""Give every Department without a Short Code one made from its initials."""
+	from inspection.doctype_triggers.hr.department import department_initials
+
+	for d in frappe.get_all(
+		"Department", {"short_code": ("in", ("", None))}, ["name", "department_name"]
+	):
+		code = department_initials(d.department_name or d.name)
+		if code:
+			frappe.db.set_value("Department", d.name, "short_code", code, update_modified=False)
 
 
 after_install = after_migrate
@@ -243,31 +284,6 @@ def set_default_settings():
 		for df in missing:
 			settings.set(df.fieldname, df.default)
 		settings.save(ignore_permissions=True)
-
-
-def make_sample_workflow():
-	"""The standard Prepared -> Reviewed -> Approved cycle, on the Phase 0 sample DocType."""
-	make_workflow(
-		"Approval Sample Sign-off",
-		"Approval Sample",
-		# state, docstatus, role that may edit, indicator style
-		states=[
-			("Draft", 0, "Inspector", ""),
-			("Prepared", 0, "Technical Manager", "Warning"),
-			("Reviewed", 0, "General Manager", "Info"),
-			("Approved", 1, "General Manager", "Success"),
-			("Cancelled", 2, "General Manager", "Danger"),
-		],
-		# from, action, to, role, may sign own document
-		transitions=[
-			("Draft", "Prepare", "Prepared", "Inspector", 1),
-			("Prepared", "Review", "Reviewed", "Technical Manager", 0),
-			("Reviewed", "Approve", "Approved", "General Manager", 0),
-			("Prepared", "Send Back", "Draft", "Technical Manager", 1),
-			("Reviewed", "Send Back", "Draft", "General Manager", 1),
-			("Approved", "Cancel", "Cancelled", "General Manager", 1),
-		],
-	)
 
 
 def make_workflow(name, document_type, states, transitions):
