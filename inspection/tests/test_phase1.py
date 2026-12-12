@@ -125,9 +125,11 @@ class TestPhase1(IntegrationTestCase):
 
 	# --- equipment ---------------------------------------------------------
 	def test_client_equipment_follows_its_type(self):
-		frappe.db.set_value("Customer", self.customer, "project_code", "PRJ-P1")
-		site = insert(site_address(self.customer, "P1 Plant"))
-		self.assertEqual(site.project_code, "PRJ-P1")  # fetched from the customer
+		customer = frappe.get_doc("Customer", self.customer)
+		customer.append("projects", {"project_code": "prj-p1", "project_name": "Plant"})
+		customer.save(ignore_permissions=True)
+		site = insert({**site_address(self.customer, "P1 Plant"), "projects": [{"project_code": "PRJ-P1"}]})
+		self.assertEqual(site.projects[0].project_name, "Plant")  # name taken from the customer
 		eq = insert(
 			{
 				"doctype": "Client Equipment",
@@ -158,12 +160,34 @@ class TestPhase1(IntegrationTestCase):
 			insert({**base, "serial_no": "P1-SN-5", "site_address": site.name,
 					"attributes": [{"attribute_key": "capacity_t", "value": "5"}]})
 
-	def test_customer_project_code_reaches_its_addresses(self):
-		site = insert(site_address(self.customer, "P1 Yard"))
+	def test_customer_projects_reach_their_sites(self):
 		customer = frappe.get_doc("Customer", self.customer)
-		customer.project_code = "PRJ-P1-NEW"
+		customer.append("projects", {"project_code": " prj-p1 ", "project_name": "Yard"})
 		customer.save(ignore_permissions=True)
-		self.assertEqual(frappe.db.get_value("Address", site.name, "project_code"), "PRJ-P1-NEW")
+		self.assertEqual(customer.projects[-1].project_code, "PRJ-P1")
+		site = insert({**site_address(self.customer, "P1 Yard"), "projects": [{"project_code": "PRJ-P1"}]})
+
+		customer.projects[-1].project_name = "Yard extension"
+		customer.save(ignore_permissions=True)
+		self.assertEqual(frappe.get_doc("Address", site.name).projects[0].project_name, "Yard extension")
+
+		with self.assertRaises(frappe.ValidationError):  # a site still uses it
+			customer.projects = [p for p in customer.projects if p.project_code != "PRJ-P1"]
+			customer.save(ignore_permissions=True)
+
+	def test_project_codes_are_checked(self):
+		customer = frappe.get_doc("Customer", self.customer)
+		customer.append("projects", {"project_code": "PRJ-P1"})
+		customer.save(ignore_permissions=True)
+		other = insert({"doctype": "Customer", "customer_name": "P1 Other", "customer_type": "Company"})
+		with self.assertRaises(frappe.ValidationError):  # another customer's code
+			other.append("projects", {"project_code": "prj-p1"})
+			other.save()
+		with self.assertRaises(frappe.ValidationError):  # the same code twice
+			insert({"doctype": "Customer", "customer_name": "P1 Twice", "customer_type": "Company",
+					"projects": [{"project_code": "PRJ-T"}, {"project_code": "prj-t"}]})
+		with self.assertRaises(frappe.ValidationError):  # not a project of the site's customer
+			insert({**site_address(other.name, "P1 Other site"), "projects": [{"project_code": "PRJ-P1"}]})
 
 	def test_rename_keeps_code_and_links(self):
 		eq = insert({"doctype": "Client Equipment", "customer": self.customer, "equipment_type": "P1-OHC",
@@ -193,6 +217,41 @@ class TestPhase1(IntegrationTestCase):
 	def test_measured_item_needs_limits(self):
 		with self.assertRaises(frappe.ValidationError):
 			self.template(items=[{"section": "S", "item_text": "Load", "result_type": "Measured Value"}])
+
+	def test_template_entry_is_cleaned(self):
+		doc = self.template(
+			template_code=" p1-clean ",
+			items=[
+				{"section": " Hook ", "item_text": "Latch  works", "result_type": "Pass/Fail/N/A",
+				 "reference_standard": "P1-STD", "parameter": "Hook wear", "min_value": 1},
+				{"section": "hook", "item_text": "Throat", "result_type": "Measured Value", "min_value": 0,
+				 "max_value": 3, "unit": " mm "},
+			],
+		)
+		self.assertEqual(doc.name, "P1-CLEAN-v1")
+		latch, throat = doc.items
+		self.assertEqual((latch.section, latch.item_text, throat.section, throat.unit), ("Hook", "Latch works", "Hook", "mm"))
+		self.assertEqual((latch.reference_standard, latch.parameter, latch.min_value), (None, None, None))
+
+	def test_template_refuses_wrong_entries(self):
+		row = {"section": "Hook", "item_text": "Latch"}
+		bad = [
+			{"items": [row, {**row, "section": "hook ", "item_text": "latch"}]},  # same item twice
+			{"items": [{**row, "result_type": "Measured Value", "min_value": 0, "max_value": 3}]},  # no unit
+			{"items": [{**row, "result_type": "Measured Value", "parameter": "Hook wear"}]},  # no standard
+		]
+		for values in bad:
+			with self.assertRaises(frappe.ValidationError):
+				self.template(**values)
+
+		frappe.set_user("Administrator")  # a failed template() leaves the preparer logged in
+		insert({"doctype": "Equipment Type", "type_code": "P1-FLT", "type_name": "P1 Forklift",
+				"equipment_category": "P1 Lifting"})
+		method = frappe.get_doc("Inspection Method", "P1-VT")
+		method.append("equipment_types", {"equipment_type": "P1-FLT"})
+		method.save()
+		with self.assertRaises(frappe.ValidationError):  # method is not for overhead cranes any more
+			self.template()
 
 	def test_only_the_approved_current_version_is_used(self):
 		v1 = self.template()

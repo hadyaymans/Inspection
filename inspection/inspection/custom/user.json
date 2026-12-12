@@ -1,0 +1,20 @@
+{
+ "doctype": "User",
+ "sync_on_migrate": 1,
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "User-signature_image",
+   "dt": "User",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "signature_image",
+   "label": "Signature Image",
+   "fieldtype": "Attach Image",
+   "insert_after": "email_signature"
+  }
+ ],
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}

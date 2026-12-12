@@ -1,0 +1,45 @@
+{
+ "doctype": "Employee",
+ "sync_on_migrate": 1,
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "Employee-inspection_section",
+   "dt": "Employee",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "inspection_section",
+   "label": "Inspection",
+   "fieldtype": "Section Break",
+   "insert_after": "company",
+   "collapsible": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Employee-is_inspector",
+   "dt": "Employee",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "is_inspector",
+   "label": "Is Inspector",
+   "fieldtype": "Check",
+   "insert_after": "inspection_section"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Employee-inspector_category",
+   "dt": "Employee",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "inspector_category",
+   "label": "Inspector Category",
+   "fieldtype": "Link",
+   "options": "Inspector Category",
+   "insert_after": "is_inspector",
+   "depends_on": "is_inspector"
+  }
+ ],
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}

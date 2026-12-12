@@ -4,7 +4,7 @@ Runs after install and after every migrate. Existing records are left as the use
 """
 
 import frappe
-from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.modules.utils import sync_customizations
 
 # role -> desk access. Quality, sales, accounts, purchasing and HR roles come from ERPNext/HRMS.
 ROLES = {
@@ -19,108 +19,7 @@ ROLES = {
 	"Subcontractor": 0,
 }
 
-CUSTOM_FIELDS = {
-	"Customer": [
-		{"fieldname": "project_code", "label": "Project Code", "fieldtype": "Data",
-		 "insert_after": "customer_name", "in_standard_filter": 1},
-	],
-	"Address": [
-		{"fieldname": "site_section", "label": "Site", "fieldtype": "Section Break",
-		 "insert_after": "disabled", "collapsible": 1},
-		{"fieldname": "project_code", "label": "Project Code", "fieldtype": "Data", "read_only": 1,
-		 "insert_after": "site_section", "description": "Taken from the linked customer."},
-		{"fieldname": "site_contact", "label": "Site Contact", "fieldtype": "Link", "options": "Contact",
-		 "insert_after": "project_code"},
-		{"fieldname": "site_cb", "fieldtype": "Column Break", "insert_after": "site_contact"},
-		{"fieldname": "latitude", "label": "Latitude", "fieldtype": "Float", "precision": "6",
-		 "insert_after": "site_cb"},
-		{"fieldname": "longitude", "label": "Longitude", "fieldtype": "Float", "precision": "6",
-		 "insert_after": "latitude"},
-	],
-	"Account": [
-		{
-			"fieldname": "account_name_ar",
-			"label": "Account Name (Arabic)",
-			"fieldtype": "Data",
-			"insert_after": "account_name",
-			"translatable": 0,
-			"in_list_view": 1,
-		}
-	],
-	"User": [
-		{
-			"fieldname": "signature_image",
-			"label": "Signature Image",
-			"fieldtype": "Attach Image",
-			"insert_after": "email_signature",
-		}
-	],
-	"Company": [
-		{
-			"fieldname": "cr_number",
-			"label": "Commercial Registration No.",
-			"fieldtype": "Data",
-			"insert_after": "tax_id",
-		}
-	],
-	"Employee": [
-		{"fieldname": "inspection_section", "label": "Inspection", "fieldtype": "Section Break",
-		 "insert_after": "company", "collapsible": 1},
-		{"fieldname": "is_inspector", "label": "Is Inspector", "fieldtype": "Check",
-		 "insert_after": "inspection_section"},
-		{"fieldname": "inspector_category", "label": "Inspector Category", "fieldtype": "Link",
-		 "options": "Inspector Category", "insert_after": "is_inspector", "depends_on": "is_inspector"},
-	],
-	"Asset": [
-		{"fieldname": "test_equipment_section", "label": "Test Equipment and Calibration",
-		 "fieldtype": "Section Break", "insert_after": "location", "collapsible": 1},
-		{"fieldname": "service_status", "label": "Service Status", "fieldtype": "Select",
-		 "options": "In Service\nOut of Service", "default": "In Service", "insert_after": "test_equipment_section",
-		 "in_standard_filter": 1},
-		{"fieldname": "requires_calibration", "label": "Requires Calibration", "fieldtype": "Check",
-		 "insert_after": "service_status"},
-		{"fieldname": "calibration_body", "label": "Calibration Body", "fieldtype": "Link", "options": "Supplier",
-		 "insert_after": "requires_calibration", "depends_on": "requires_calibration"},
-		{"fieldname": "calibration_certificate_no", "label": "Calibration Certificate No.", "fieldtype": "Data",
-		 "insert_after": "calibration_body", "depends_on": "requires_calibration"},
-		{"fieldname": "calibration_frequency_months", "label": "Calibration Frequency (months)", "fieldtype": "Int",
-		 "insert_after": "calibration_certificate_no", "depends_on": "requires_calibration"},
-		{"fieldname": "test_equipment_cb", "fieldtype": "Column Break", "insert_after": "calibration_frequency_months"},
-		{"fieldname": "calibration_date", "label": "Calibration Date", "fieldtype": "Date",
-		 "insert_after": "test_equipment_cb", "depends_on": "requires_calibration"},
-		{"fieldname": "calibration_expiry", "label": "Calibration Expiry", "fieldtype": "Date",
-		 "insert_after": "calibration_date", "depends_on": "requires_calibration",
-		 "mandatory_depends_on": "requires_calibration"},
-		{"fieldname": "calibration_status", "label": "Calibration Status", "fieldtype": "Select",
-		 "options": "Not Required\nValid\nDue\nExpired", "read_only": 1, "insert_after": "calibration_expiry",
-		 "in_standard_filter": 1},
-		{"fieldname": "storage_conditions", "label": "Storage Conditions (temperature, humidity)",
-		 "fieldtype": "Small Text", "insert_after": "calibration_status"},
-		{"fieldname": "operating_conditions", "label": "Operating Conditions (temperature, humidity)",
-		 "fieldtype": "Small Text", "insert_after": "storage_conditions"},
-	],
-	"Quotation": [
-		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
-		 "options": "Inspection Request", "insert_after": "party_name", "read_only": 1, "in_standard_filter": 1},
-	],
-	"Sales Order": [
-		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
-		 "options": "Inspection Request", "insert_after": "customer", "read_only": 1, "in_standard_filter": 1},
-	],
-	"Sales Invoice": [
-		{"fieldname": "inspection_request", "label": "Inspection Request", "fieldtype": "Link",
-		 "options": "Inspection Request", "insert_after": "customer", "read_only": 1, "in_standard_filter": 1},
-	],
-	"Department": [
-		{
-			"fieldname": "short_code",
-			"label": "Short Code",
-			"fieldtype": "Data",
-			"insert_after": "department_name",
-			"description": "Used in nonconformity numbers, e.g. GM, TM, QM.",
-		}
-	],
-}
+# Custom fields of standard DocTypes live in inspection/custom/<doctype>.json, one file per DocType.
 
 # ISO/IEC 17020:2012 clause headings
 ISO_17020 = "ISO 17020:2012"
@@ -277,7 +176,7 @@ def make_phase2_records():
 
 def after_migrate():
 	make_roles()
-	create_custom_fields(CUSTOM_FIELDS)
+	sync_customizations("inspection")  # after_install runs before Frappe's own sync
 	add_site_address_type()
 	make_iso_clauses()
 	set_default_settings()

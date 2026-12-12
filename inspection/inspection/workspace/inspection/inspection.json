@@ -58,7 +58,7 @@
   {
    "hidden": 0,
    "label": "Reports",
-   "link_count": 2,
+   "link_count": 3,
    "type": "Card Break"
   },
   {
@@ -78,6 +78,15 @@
    "link_type": "Report",
    "type": "Link",
    "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Customer Projects",
+   "link_count": 0,
+   "link_to": "Customer Projects",
+   "link_type": "Report",
+   "type": "Link",
+   "report_ref_doctype": "Customer"
   },
   {
    "hidden": 0,
@@ -144,7 +153,7 @@
   {
    "hidden": 0,
    "label": "Customers and Equipment",
-   "link_count": 4,
+   "link_count": 5,
    "type": "Card Break"
   },
   {
@@ -163,6 +172,15 @@
    "link_type": "Report",
    "type": "Link",
    "report_ref_doctype": "Address"
+  },
+  {
+   "hidden": 0,
+   "label": "Customer Projects",
+   "link_count": 0,
+   "link_to": "Customer Projects",
+   "link_type": "Report",
+   "type": "Link",
+   "report_ref_doctype": "Customer"
   },
   {
    "hidden": 0,
@@ -196,6 +214,54 @@
   },
   {
    "hidden": 0,
+   "label": "Department",
+   "link_count": 0,
+   "link_to": "Department",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Employee",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Standard",
+   "link_count": 0,
+   "link_to": "ISO Standard",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Clause",
+   "link_count": 0,
+   "link_to": "ISO Clause",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Type",
+   "link_count": 0,
+   "link_to": "Inspection Type",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Accreditation Body",
+   "link_count": 0,
+   "link_to": "Accreditation Body",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
    "label": "Equipment Category",
    "link_count": 0,
    "link_to": "Equipment Category",
@@ -212,17 +278,9 @@
   },
   {
    "hidden": 0,
-   "label": "Inspection Type",
+   "label": "Inspection Activity",
    "link_count": 0,
-   "link_to": "Inspection Type",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Inspection Method",
-   "link_count": 0,
-   "link_to": "Inspection Method",
+   "link_to": "Inspection Activity",
    "link_type": "DocType",
    "type": "Link"
   },
@@ -231,6 +289,14 @@
    "label": "Reference Standard",
    "link_count": 0,
    "link_to": "Reference Standard",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Method",
+   "link_count": 0,
+   "link_to": "Inspection Method",
    "link_type": "DocType",
    "type": "Link"
   },
@@ -247,22 +313,6 @@
    "label": "Inspection Checklist Template",
    "link_count": 0,
    "link_to": "Inspection Checklist Template",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Inspection Activity",
-   "link_count": 0,
-   "link_to": "Inspection Activity",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Employee",
-   "link_count": 0,
-   "link_to": "Employee",
    "link_type": "DocType",
    "type": "Link"
   },
@@ -292,46 +342,14 @@
   },
   {
    "hidden": 0,
-   "label": "Accreditation Body",
-   "link_count": 0,
-   "link_to": "Accreditation Body",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
    "label": "Conflict of Interest",
    "link_count": 0,
    "link_to": "Inspector Conflict of Interest",
    "link_type": "DocType",
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "ISO Standard",
-   "link_count": 0,
-   "link_to": "ISO Standard",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "ISO Clause",
-   "link_count": 0,
-   "link_to": "ISO Clause",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Department",
-   "link_count": 0,
-   "link_to": "Department",
-   "link_type": "DocType",
-   "type": "Link"
   }
  ],
- "modified": "2026-12-10 18:00:00.000000",
+ "modified": "2026-12-12 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

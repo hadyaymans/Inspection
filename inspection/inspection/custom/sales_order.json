@@ -1,0 +1,23 @@
+{
+ "doctype": "Sales Order",
+ "sync_on_migrate": 1,
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "Sales Order-inspection_request",
+   "dt": "Sales Order",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "inspection_request",
+   "label": "Inspection Request",
+   "fieldtype": "Link",
+   "options": "Inspection Request",
+   "insert_after": "customer",
+   "read_only": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}

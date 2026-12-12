@@ -1,5 +1,7 @@
 """Phase 1 green scenario: an administrator sets up overhead-crane inspection without code."""
 
+import json
+
 import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, add_months, today
@@ -127,17 +129,24 @@ def run():
 
 	def client_crane():
 		customer = as_user(ADMIN, {"doctype": "Customer", "customer_name": "GS Client Steel Co.", "customer_type": "Company",
-								   "project_code": "PRJ-GS-01"})
+								   "projects": [{"project_code": "GS1-PRJ-01", "project_name": "Rolling mill upgrade"}]})
 		site = as_user(ADMIN, {"doctype": "Address", "address_title": "Rolling mill", "address_type": "Site",
 							   "address_line1": "Rolling mill", "city": "Jubail", "country": "Saudi Arabia",
-							   "links": [{"link_doctype": "Customer", "link_name": customer.name}]})
+							   "links": [{"link_doctype": "Customer", "link_name": customer.name}],
+							   "projects": [{"project_code": "GS1-PRJ-01"}]})
 		eq = as_user(ADMIN, {"doctype": "Client Equipment", "customer": customer.name, "site_address": site.name,
 							 "equipment_type": "GS-OHC", "serial_no": "GS-CR-0001", "manufacturer": "Demag",
 							 "attributes": [{"attribute_key": "capacity_t", "value": "20"}]})
-		ok = eq.site_address == site.name and site.project_code == "PRJ-GS-01"
-		return f"{eq.name}, serial {eq.serial_no}, SWL {eq.attributes[0].value} t at {site.address_title} (project {site.project_code})", ok
+		spec = json.loads(frappe.db.get_value("Report", "Customer Projects", "json"))
+		rows = frappe.get_list("Customer", fields=[f"`tab{dt}`.`{f}`" for f, dt in spec["fields"]], as_list=True,
+							   filters=spec["filters"] + [["Customer Project", "project_code", "=", "GS1-PRJ-01"]])
+		in_report = [list(r) for r in rows] == [[customer.name, customer.customer_name, "GS1-PRJ-01", "Rolling mill upgrade", 1]]
+		ok = eq.site_address == site.name and site.projects[0].project_name == "Rolling mill upgrade" and in_report
+		project = f"{site.projects[0].project_code} {site.projects[0].project_name}"
+		report = "listed in Customer Projects" if in_report else "missing from Customer Projects"
+		return f"{eq.name}, serial {eq.serial_no}, SWL {eq.attributes[0].value} t at {site.address_title} (project {project}, {report})", ok
 
-	step("Admin", "Add a customer site address and a client crane", "Site takes the customer's project code; equipment linked to customer, site and type", client_crane)
+	step("Admin", "Add a customer site address and a client crane", "Site lists a project picked from the customer's projects; the project shows in the Customer Projects report; equipment linked to customer, site and type", client_crane)
 
 	def instrument():
 		frappe.set_user(ADMIN)

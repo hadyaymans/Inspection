@@ -4,3 +4,4 @@
 inspection.patches.delegation_document_types
 inspection.patches.remove_approval_sample
 inspection.patches.remove_customer_site
+inspection.patches.project_code_to_tables

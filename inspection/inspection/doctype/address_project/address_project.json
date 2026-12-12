@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "istable": 1,
+ "field_order": [
+  "project_code",
+  "project_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Autocomplete",
+   "label": "Project Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "One of the linked customer's project codes"
+  },
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 6
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Address Project",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
