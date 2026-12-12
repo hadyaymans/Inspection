@@ -210,9 +210,13 @@ def run():
 			frappe.local.request_ip = frappe.generate_hash(length=8)
 			return page.get_context(frappe._dict()).certificate
 
-		by_qr = check(key=key)
-		by_no = check(certificate=data.valid, serial="GS3A-SN-1")
-		wrong = check(certificate=data.valid, serial="GS3A-SN-2")
+		saved = frappe.form_dict
+		try:
+			by_qr = check(key=key)
+			by_no = check(certificate=data.valid, serial="GS3A-SN-1")
+			wrong = check(certificate=data.valid, serial="GS3A-SN-2")
+		finally:
+			frappe.form_dict = saved  # later scenarios print documents and read form_dict
 		hidden = {"customer", "customer_name", "findings", "result"} & set(by_qr)
 		return (f"QR: {by_qr.name} {by_qr.status} {by_qr.type_name}; number+serial: {by_no.name}; wrong serial: "
 				f"{'no match' if not wrong else wrong.name}; client data shown: {sorted(hidden) or 'none'}"), (

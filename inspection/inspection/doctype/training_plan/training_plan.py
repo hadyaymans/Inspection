@@ -8,8 +8,10 @@ from frappe.utils import flt
 
 class TrainingPlan(Document):
 	def validate(self):
-		if frappe.db.exists("Training Plan", {"year": self.year, "company": self.company, "name": ("!=", self.name),
-											  "docstatus": ("<", 2)}):
+		filters = {"year": self.year, "docstatus": ("<", 2)}  # named TPL-{year}: one plan a year
+		if not self.is_new():
+			filters["name"] = ("!=", self.name)
+		if frappe.db.exists("Training Plan", filters):
 			frappe.throw(_("There is already a training plan for {0}.").format(self.year))
 		self.total_cost = sum(flt(r.estimated_cost) for r in self.items)
 		self.refresh_progress()

@@ -1,4 +1,4 @@
-"""Full-cycle data for the development site, KEPT on the site (user, 2026-12-12): phases 0 to 4 run end to end
+"""Full-cycle data for the development site, KEPT on the site (user, 2026-12-12): phases 0 to 5 run end to end
 the way the company would use them, by named people with their own logins, through the same functions the
 screens call. Nothing is rolled back, so the result can be opened and tried by hand afterwards.
 
@@ -29,6 +29,7 @@ STAFF = {  # email local part: (first name, last name, roles, employee?)
 	"dina.farouk": ("Dina", "Farouk", ("Quality Manager",), False),
 	"hala.mostafa": ("Hala", "Mostafa", ("Accounts User",), False),
 	"tamer.adel": ("Tamer", "Adel", ("Purchase User", "Stock User"), False),
+	"salma.hussein": ("Salma", "Hussein", ("HR Manager", "HR User"), False),
 }
 CLIENT_A, CLIENT_B = "Al Noor Cement Company", "Gulf Coast Steel Works"
 PORTAL_A, PORTAL_B = "procurement@alnoor-cement.example", "maintenance@gulfcoast-steel.example"
@@ -38,7 +39,8 @@ def staff(key):
 	return f"{key}@{STAFF_DOMAIN}"
 
 
-SALES, TM, SENIOR, YOUSEF, AHMED, GM, QM, ACCOUNTS, BUYER = (staff(k) for k in STAFF)
+SALES, TM, SENIOR, YOUSEF, AHMED, GM, QM, ACCOUNTS, BUYER, HR = (staff(k) for k in STAFF)
+HIRE = staff("karim.adel")  # hired during phase 5
 LOG = []
 
 
@@ -605,6 +607,235 @@ def documents(cust_a):
 	note("Phase 3: documents library: accreditation certificate (all clients), 2027 programme (Al Noor only)")
 
 
+# ====================================================================== phase 5: people and competence
+P5_PROGRAM = "Lifting equipment inspection orientation"
+
+
+def people_and_competence(company, employees, client_a):
+	"""Hiring to authorization: Karim is interviewed, hired, trained, qualified, authorized and scheduled; Nader is
+	rejected with a letter; Yousef's approved leave and an expiring authorization show the scheduling blocks."""
+	from hrms.hr.doctype.job_offer.job_offer import make_employee
+
+	from inspection.inspection.doctype.inspection_request import inspection_request as hub
+	from inspection.inspection.doctype.inspector_authorization.inspector_authorization import (
+		authorization_expiry_alerts,
+		inspector_query,
+	)
+
+	cust_a, sites_a, eq_a = client_a
+	gender = frappe.get_all("Gender", pluck="name", limit=1)[0]
+	start = add_to_date(getdate(add_days(today(), 3)), hours=8)
+
+	def pick_list(on_date, etypes):
+		return [r[0] for r in as_(TM, inspector_query, "Employee", "", "name", 0, 100,
+								  {"date": str(on_date), "equipment_types": etypes})]
+
+	# ---- job requirements, opening, applicants, interviews
+	if not frappe.db.exists("Training Program", P5_PROGRAM):
+		frappe.get_doc({"doctype": "Training Program", "training_program": P5_PROGRAM,
+						"description": "BS 7121 / ISO 3691 basics, our checklists, photo evidence and report writing"}
+					   ).insert(ignore_permissions=True)
+	designation = frappe.get_doc({
+		"doctype": "Designation", "designation_name": "Lifting Equipment Inspector", "is_inspection_job": 1,
+		"default_inspector_category": "Senior", "min_education": "BSc Mechanical Engineering",
+		"min_experience_years": 3, "required_trainings": [{"training_program": P5_PROGRAM}],
+		"job_description": "<p>Inspects overhead cranes, mobile cranes and forklifts on client sites, records the "
+						   "results with photos and writes the report for review.</p>",
+	}).insert(ignore_permissions=True).name
+	opening = new(HR, {"doctype": "Job Opening", "job_title": "Lifting Equipment Inspector — Yanbu",
+					   "designation": designation, "company": company, "status": "Open", "publish": 1,
+					   "description": "Inspector for cranes and forklifts, based in Yanbu, travel to client sites."}).name
+	karim = new(HR, {"doctype": "Job Applicant", "applicant_name": "Karim Adel", "status": "Open",
+					 "email_id": HIRE, "job_title": opening}).name
+	nader = new(HR, {"doctype": "Job Applicant", "applicant_name": "Nader Fikry", "status": "Open",
+					 "email_id": "nader.fikry@mail.example", "job_title": opening}).name
+	for skill in ("Lifting standards (BS 7121, ISO 3691)", "Report writing"):
+		if not frappe.db.exists("Skill", skill):
+			frappe.get_doc({"doctype": "Skill", "skill_name": skill}).insert(ignore_permissions=True)
+	itype = frappe.get_doc({"doctype": "Interview Type", "interview_type_name": "Technical interview — inspectors",
+							"designation": designation, "expected_average_rating": 0.6,
+							"expected_skill_set": [{"skill": "Lifting standards (BS 7121, ISO 3691)"},
+												   {"skill": "Report writing"}],
+							"interviewers": [{"user": TM}]}).insert(ignore_permissions=True).name
+	for applicant, rating, result in ((karim, 0.8, "Cleared"), (nader, 0.4, "Rejected")):
+		iv = frappe.get_doc({"doctype": "Interview", "interview_type": itype, "job_applicant": applicant,
+							 "scheduled_on": add_days(today(), -40), "from_time": "10:00:00", "to_time": "11:00:00",
+							 "status": "Pending", "interview_details": [{"interviewer": TM}]}).insert(ignore_permissions=True)
+		fb = new(TM, {"doctype": "Interview Feedback", "interview": iv.name, "interviewer": TM, "result": result,
+					  "skill_assessment": [{"skill": "Lifting standards (BS 7121, ISO 3691)", "rating": rating},
+										   {"skill": "Report writing", "rating": rating}],
+					  "feedback": "Strong on standards, clear reports." if result == "Cleared"
+					  else "Limited site experience; report sample incomplete."})
+		submit(TM, fb)
+		iv.reload()
+		iv.status = result
+		iv.flags.ignore_permissions = True
+		iv.submit()
+		frappe.db.set_value("Job Applicant", applicant, "status", "Accepted" if result == "Cleared" else "Rejected")
+	note(f"Phase 5: opening {opening} for {designation}; Karim Adel cleared the technical interview, "
+		 f"Nader Fikry rejected (print Job Applicant {nader} › Rejection Letter)")
+
+	# ---- offer and hiring
+	offer = new(HR, {"doctype": "Job Offer", "job_applicant": karim, "applicant_name": "Karim Adel",
+					 "applicant_email": HIRE, "designation": designation, "company": company,
+					 "offer_date": add_days(today(), -35), "status": "Accepted"})
+	submit(HR, offer)
+	if not frappe.db.exists("User", HIRE):
+		frappe.get_doc({"doctype": "User", "email": HIRE, "first_name": "Karim", "last_name": "Adel",
+						"send_welcome_email": 0}).insert(ignore_permissions=True)
+	frappe.get_doc("User", HIRE).add_roles("Inspector", "Employee")
+	update_password(HIRE, PASSWORD)
+	emp = make_employee(offer.name)
+	emp.update({"first_name": "Karim", "last_name": "Adel", "gender": gender, "date_of_birth": "1994-05-10",
+				"date_of_joining": add_days(today(), -30), "company": company, "designation": designation,
+				"user_id": HIRE, "inspector_category": "Senior"})
+	emp.insert(ignore_permissions=True)
+	hire = emp.name
+	before = hire in pick_list(start, ["FLT"])
+	note(f"Phase 5: offer {offer.name} accepted; employee {hire} (login {HIRE}); in the scheduling list yet: {before}")
+
+	# ---- training: plan, request, event, feedback
+	year = getdate().year
+	plan = None
+	if not frappe.db.exists("Training Program", "First aid at work"):
+		frappe.get_doc({"doctype": "Training Program", "training_program": "First aid at work",
+						"description": "Red Crescent first aid course"}).insert(ignore_permissions=True)
+	if not frappe.db.exists("Training Plan", {"year": year, "docstatus": ("<", 2)}):
+		plan = new(HR, {"doctype": "Training Plan", "year": year, "company": company, "items": [
+			{"training_program": P5_PROGRAM, "designation": designation, "planned_month": getdate().strftime("%B"),
+			 "participants": 1, "estimated_cost": 4500},
+			{"training_program": "First aid at work", "planned_month": "March", "participants": 6,
+			 "estimated_cost": 3000}]})
+		submit(HR, plan)
+	req = new(TM, {"doctype": "Training Request", "employee": hire, "training_program": P5_PROGRAM,
+				   "needed_by": add_days(today(), -25), "reason": "New hire: orientation before supervised work"})
+	act(TM, req, "Send for Approval")
+	act(HR, req, "Approve")
+	begin = add_to_date(getdate(add_days(today(), -28)), hours=8)
+	event = new(HR, {"doctype": "Training Event", "event_name": "Inspector orientation — " + str(getdate(begin)),
+					 "training_program": P5_PROGRAM, "event_status": "Completed", "type": "Workshop",
+					 "company": company, "location": "Head office — training room", "start_time": begin,
+					 "end_time": add_to_date(begin, hours=7), "trainer_name": "Rania Fawzi",
+					 "introduction": "Our checklists, photo evidence and report writing for lifting equipment",
+					 "employees": [{"employee": hire, "attendance": "Present"}]})
+	submit(HR, event)
+	fb = frappe.get_doc({"doctype": "Training Feedback", "employee": hire, "training_event": event.name,
+						 "feedback": "Clear and practical; more time on forklift masts would help. Satisfaction 4/5."})
+	as_(HIRE, fb.insert)
+	submit(HIRE, fb)
+	note(f"Phase 5: training request {req.name} approved by HR → "
+		 f"{frappe.db.get_value('Training Request', req.name, 'status')}; event {event.name} attended; "
+		 f"plan {plan.name if plan else '(existing)'}")
+
+	# ---- qualification: under the pass score refused, then qualified
+	values = {"doctype": "Inspector Qualification", "employee": hire, "inspector_category": "Senior",
+			  "supervisor": employees["rania.fawzi"], "start_date": add_days(today(), -27), "years_experience": 4,
+			  "scope": [{"equipment_type": "FLT"}, {"equipment_type": "EOT"}],
+			  "orientation": [{"training_event": event.name, "evaluation": "Satisfactory", "duration": "1 day"}],
+			  "recommendation": "Qualify", "supervisor_remarks": "Works safely; reports need little correction."}
+	first = new(SENIOR, {**values, "supervised_work": [
+		{"activity": "Forklift periodic inspection (supervised)", "work_date": add_days(today(), -20), "score": 68}]})
+	why_low = refused(TM, lambda: frappe.get_doc("Inspector Qualification", first.name).submit())
+	q = new(SENIOR, {**values, "supervised_work": [
+		{"activity": "Forklift periodic inspection (supervised)", "work_date": add_days(today(), -14), "score": 82},
+		{"activity": "Overhead crane periodic inspection (supervised)", "work_date": add_days(today(), -7), "score": 88}]})
+	submit(TM, q)
+	note(f"Phase 5: qualification {first.name} at 68 % refused ({why_low}); {q.name} "
+		 f"{frappe.db.get_value('Inspector Qualification', q.name, 'average_score')} % → Qualified "
+		 "(draft one left for comparison)")
+
+	# ---- competency and authorization
+	for etype in ("FLT", "EOT"):
+		new(TM, {"doctype": "Inspector Competency", "employee": hire, "issue_date": add_days(today(), -6),
+				 "expiry_date": add_months(today(), 24), "equipment_type": etype, "certification_no": f"LEEA-KA-{etype}"})
+	auth = new(TM, {"doctype": "Inspector Authorization", "employee": hire, "inspector_category": "Senior",
+					"valid_from": add_days(today(), -2), "valid_to": add_months(today(), 12),
+					"scope": [{"equipment_type": "FLT"}, {"equipment_type": "EOT"}]})
+	act(TM, auth, "Prepare")
+	act(GM, auth, "Approve")
+	after = hire in pick_list(start, ["FLT"])
+	note(f"Phase 5: authorization {auth.name} approved by the GM; Karim in the FLT scheduling list now: {after}")
+
+	# ---- scheduling: Karim does the jetty forklift
+	req5 = new(SALES, {"doctype": "Inspection Request", "customer": cust_a,
+					   "address": sites_a["Export Jetty — Yanbu port"], "request_source": "Phone",
+					   "contact_email": PORTAL_A, "items": [{"client_equipment": eq_a["FL-12"], "equipment_type": "FLT",
+															 "rate": 950}]}).name
+	act(SALES, frappe.get_doc("Inspection Request", req5), "Send to Technical")
+	doc = frappe.get_doc("Inspection Request", req5)
+	doc.items[0].inspection_type, doc.items[0].inspection_method = "PER", "VFT"
+	as_(TM, doc.save)
+	act(TM, doc, "Approve Scope")
+	quote = as_(SALES, hub.make_quotation, req5)
+	as_(SALES, quote.insert)
+	submit(SALES, quote)
+	as_(SALES, hub.accept_quotation, req5, "NCC-PO-2026-1290", today())
+	plan_rows = [{"client_equipment": eq_a["FL-12"], "lead_inspector": hire, "scheduled_start": str(start),
+				  "scheduled_end": str(add_to_date(start, hours=4))}]
+	jobs = as_(TM, hub.schedule_jobs, req5, plan_rows, [])
+	note(f"Phase 5: {req5} (FL-12) scheduled to Karim as job {jobs[0]} on {getdate(start)}")
+
+	# ---- leave blocks Yousef; expiry notice
+	leave_day = getdate(add_days(today(), 10))
+	leave = frappe.get_doc({"doctype": "Leave Application", "employee": employees["yousef.nabil"],
+							"leave_type": frappe.db.get_value("Leave Type", {}, "name") or "Casual Leave",
+							"from_date": leave_day, "to_date": add_days(leave_day, 2), "status": "Approved",
+							"description": "Family occasion", "company": company, "posting_date": today()})
+	leave.docstatus = 1
+	leave.db_insert()  # approved leave without setting up allocations for the demo
+	hidden = employees["yousef.nabil"] not in pick_list(add_to_date(leave_day, hours=8), ["EOT"])
+	ahmed_auth = frappe.db.get_value("Inspector Authorization", {"employee": employees["ahmed.samir"], "docstatus": 1})
+	frappe.db.set_value("Inspector Authorization", ahmed_auth, "valid_to", add_days(today(), 25))
+	authorization_expiry_alerts()
+	note(f"Phase 5: Yousef on approved leave {leave_day} to {add_days(leave_day, 2)} → hidden that day: {hidden}; "
+		 f"Ahmed's authorization {ahmed_auth} now ends in 25 days → Khaled got the expiry notice")
+
+	# ---- effectiveness, appraisal-ready lists, check-in
+	te = new(TM, {"doctype": "Training Effectiveness", "employee": hire, "training_event": event.name,
+				  "evaluator": employees["rania.fawzi"], "evaluation_date": today(), "level_before": "2 - Fair",
+				  "level_after": "4 - Very Good", "applied_at_work": 1, "result": "Effective",
+				  "remarks": "Uses the checklists correctly and takes the required photos."})
+	submit(TM, te)
+	checkin = frappe.get_doc({"doctype": "Employee Checkin", "employee": hire, "log_type": "IN",
+							  "time": now_datetime(), "latitude": 24.0889, "longitude": 38.0618})
+	as_(HIRE, checkin.insert)
+	note(f"Phase 5: training effectiveness {te.name} (Effective); Karim checked in at Yanbu port "
+		 f"({checkin.latitude}, {checkin.longitude}). See Reports › Qualified Inspectors and Competency Matrix")
+
+
+def run_phase5(dry=False):
+	"""Adds the phase 5 cycle to a site already seeded with run() (phases 0 to 4). Kept on the site."""
+	if frappe.db.exists("Job Applicant", {"applicant_name": "Karim Adel"}):
+		print("Phase 5 already seeded: Karim Adel exists. Nothing done.")
+		return LOG
+	started = now_datetime()
+	frappe.set_user("Administrator")
+	company = frappe.defaults.get_global_default("company")
+	people(company)  # adds the HR login
+	employees = {k: frappe.db.get_value("Employee", {"user_id": staff(k)}) for k, v in STAFF.items() if v[3]}
+	cust = frappe.db.get_value("Customer", {"customer_name": CLIENT_A})
+	sites = {t: frappe.db.get_value("Address", {"address_title": t}) for t in
+			 ("Kiln Line 2 — Yanbu plant", "Export Jetty — Yanbu port")}
+	eq = {no: frappe.db.get_value("Client Equipment", {"customer": cust, "equipment_no": no}) for no in ("FL-12",)}
+	frappe.flags.mute_emails = True
+	try:
+		people_and_competence(company, employees, (cust, sites, eq))
+		cancelled = cancel_demo_emails(started)
+		if dry:
+			frappe.db.rollback()
+			note("Dry run: everything rolled back")
+		else:
+			frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		frappe.set_user("Administrator")
+		raise
+	finally:
+		frappe.flags.mute_emails = False
+	note(f"Phase 5 {'rehearsed' if dry else 'kept on the site'}; {cancelled} e-mails to .example addresses cancelled")
+	return LOG
+
+
 # ====================================================================== run
 def run(dry=False):
 	"""dry=True rehearses everything and rolls it back."""
@@ -635,6 +866,7 @@ def run(dry=False):
 		purchasing(company)
 		certs = inspection_cycle(a, b, employees, assets)
 		documents(a[0])
+		people_and_competence(company, employees, a)
 		from inspection import portal
 
 		portal.send_expiry_reminders()

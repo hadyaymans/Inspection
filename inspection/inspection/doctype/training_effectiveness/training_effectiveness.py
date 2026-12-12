@@ -18,3 +18,5 @@ class TrainingEffectiveness(Document):
 			frappe.throw(_("Evaluate the effect after the training ends ({0}).").format(getdate(end)))
 		if self.evaluator == self.employee:
 			frappe.throw(_("The employee cannot evaluate their own training."))
+		if self.result == "Not Effective" and not self.action:
+			raise frappe.MandatoryError(_("Say what will be done when the training was not effective (Action)."))

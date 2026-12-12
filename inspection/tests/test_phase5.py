@@ -33,6 +33,9 @@ class TestPhase5(IntegrationTestCase):
 		make_user(SUPERVISOR, "Senior Inspection Engineer")
 		self.program = self.training_program("P5 Overhead crane inspection")
 		self.supervisor = self.new_employee("P5 Supervisor", SUPERVISOR, is_inspector=1)
+		if not frappe.db.exists("Equipment Type", "P5-FRK"):
+			insert({"doctype": "Equipment Type", "type_code": "P5-FRK", "type_name": "P5 Forklift",
+					"equipment_category": "P2 Lifting", "service_item": "P2-SVC", "default_certificate_period": "12"})
 
 	tearDown = test_phase2.TestPhase2.tearDown
 	inspector = test_phase2.TestPhase2.inspector
@@ -57,7 +60,7 @@ class TestPhase5(IntegrationTestCase):
 			doc = insert({"doctype": "Training Event", "event_name": f"P5 {frappe.generate_hash(length=6)}",
 						  "training_program": program or self.program, "event_status": "Completed",
 						  "type": "Workshop", "start_time": start, "end_time": add_to_date(start, hours=6),
-						  "introduction": "Orientation", "company": self.company,
+						  "introduction": "Orientation", "company": self.company, "location": "Head office",
 						  "employees": [{"employee": e, "attendance": attendance} for e in employees]})
 			if submit:
 				doc.submit()
@@ -102,14 +105,14 @@ class TestPhase5(IntegrationTestCase):
 		self.authorize(hire)
 		self.assertTrue(is_authorized(hire, "P2-CRN"))
 		self.assertIn(hire, query())
-		self.assertNotIn(hire, query(equipment_types=("P1-OHC",)))  # only for the equipment in scope
+		self.assertNotIn(hire, query(equipment_types=("P5-FRK",)))  # only for the equipment in scope
 
 	# ================================================================ qualification rules
 	def test_authorization_needs_a_qualified_record(self):
 		emp = self.new_employee("P5 Unqualified", is_inspector=1, inspector_category="Senior")
 		with self.assertRaises(frappe.ValidationError):
 			self.authorize(emp)
-		qualify(emp, "P1-OHC")  # qualified for something else
+		qualify(emp, "P5-FRK")  # qualified for something else
 		with self.assertRaises(frappe.ValidationError):
 			self.authorize(emp)
 		qualify(emp, "P2-CRN", category="Junior")  # a lower category than the authorization asks
@@ -213,7 +216,7 @@ class TestPhase5(IntegrationTestCase):
 		start = add_to_date(f"{plan.year}-03-10 09:00:00", hours=0)
 		event = insert({"doctype": "Training Event", "event_name": "P5 Planned event", "training_program": self.program,
 						"event_status": "Completed", "type": "Workshop", "start_time": start,
-						"end_time": add_to_date(start, hours=6), "introduction": "x", "company": self.company,
+						"end_time": add_to_date(start, hours=6), "introduction": "x", "company": self.company, "location": "Head office",
 						"employees": [{"employee": emp, "attendance": "Present"}]})
 		event.submit()
 		frappe.flags.mute_emails = False

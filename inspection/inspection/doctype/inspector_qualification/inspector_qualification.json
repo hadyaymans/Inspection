@@ -39,7 +39,8 @@
    "options": "Employee",
    "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "ignore_user_permissions": 1
   },
   {
    "fieldname": "employee_name",
@@ -88,7 +89,8 @@
    "fieldtype": "Link",
    "label": "Supervisor",
    "options": "Employee",
-   "reqd": 1
+   "reqd": 1,
+   "ignore_user_permissions": 1
   },
   {
    "fieldname": "supervisor_name",
@@ -203,7 +205,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-12 23:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspector Qualification",

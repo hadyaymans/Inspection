@@ -191,7 +191,7 @@ def run():
 		begin = add_to_date(now_datetime(), days=-20)
 		event = new(HR, {"doctype": "Training Event", "event_name": "GS5 Orientation " + frappe.generate_hash(length=4),
 						 "training_program": ctx.program, "event_status": "Completed", "type": "Workshop",
-						 "company": company, "start_time": begin, "end_time": add_to_date(begin, hours=7),
+						 "company": company, "location": "Head office - training room", "start_time": begin, "end_time": add_to_date(begin, hours=7),
 						 "introduction": "Orientation", "employees": [{"employee": ctx.hire, "attendance": "Present"}]},
 					submit=True)
 		ctx.event = event.name
@@ -258,7 +258,7 @@ def run():
 		q = as_user(SALES, hub.make_quotation, req.name)
 		as_user(SALES, q.insert)
 		as_user(SALES, q.submit)
-		as_user(SALES, hub.accept_quotation, req.name, "LPO-GS5-1", today())
+		as_user(SALES, hub.accept_quotation, req.name, "LPO-GS5-" + frappe.generate_hash(length=6), today())
 		return req.name
 
 	def schedule(request, lead, begin=None):
