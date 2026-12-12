@@ -4,7 +4,7 @@ import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, add_months, add_to_date, getdate, today
 
-from inspection.docs.stories import STORIES, STORIES_AR
+from inspection.doc_builder.stories import STORIES, STORIES_AR
 
 TITLE = "Phase 2: From request to certificate"
 TITLE_AR = "المرحلة 2: من الطلب إلى الشهادة"

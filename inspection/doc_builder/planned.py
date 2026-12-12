@@ -1,19 +1,16 @@
 """Test scripts for the phases that are not built yet (source: the approved plan, section 6).
 
-    bench --site <site> execute inspection.docs.planned.build
-
-They carry no results. When a phase is built, replace its entry with a phase_<n>.py module that
-really runs the steps (see phase_0.py); it then overwrites the PDF of the same name.
+They carry no results and are printed inside the combined GS-All-Phases.pdf (see books.py).
+When a phase is built, replace its entry with a phase_<n>.py module that really runs the steps
+(see phase_0.py).
 """
-
-import os
 
 import frappe
 from frappe.utils import formatdate, today
 
-from inspection.docs import _pdf
-from inspection.docs.routes import ROUTES
-from inspection.docs.stories import STORIES, STORIES_AR
+from inspection.doc_builder import _pdf
+from inspection.doc_builder.routes import ROUTES
+from inspection.doc_builder.stories import STORIES, STORIES_AR
 
 # Each step is (role, action, expected result).
 SCENARIOS = [
@@ -187,23 +184,12 @@ SCENARIOS = [
 ]
 
 
-def build():
-	folder = os.path.join(os.path.dirname(frappe.get_app_path("inspection")), "docs", "green_scenarios", "pdf")
-	os.makedirs(folder, exist_ok=True)
-	paths = []
-	from inspection.docs import SCENARIOS as EXECUTED
-
-	for scenario in SCENARIOS:
-		if scenario["code"] in EXECUTED:
-			continue  # built and really run: see phase_<n>.py
-		code = scenario["code"]
-		steps = list(zip(scenario["steps"], STORIES[code], STORIES_AR[code], ROUTES[code], strict=True))
-		html = frappe.render_template(
-			"inspection/templates/print/green_scenario_plan.html",
-			{"scenario": scenario, "steps": steps, "issued": formatdate(today(), "dd-MM-yyyy")},
-		)
-		path = os.path.join(folder, scenario["file"])
-		with open(path, "wb") as handle:
-			handle.write(_pdf(html))
-		paths.append(path)
-	return paths
+def render(code):
+	"""The PDF bytes of one planned scenario."""
+	scenario = next(scenario for scenario in SCENARIOS if scenario["code"] == code)
+	steps = list(zip(scenario["steps"], STORIES[code], STORIES_AR[code], ROUTES[code], strict=True))
+	html = frappe.render_template(
+		"inspection/templates/print/green_scenario_plan.html",
+		{"scenario": scenario, "steps": steps, "issued": formatdate(today(), "dd-MM-yyyy")},
+	)
+	return _pdf(html)

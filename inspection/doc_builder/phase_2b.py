@@ -7,8 +7,8 @@ the inspector works from "Inspector Today" and the reviewer and approver from "M
 import frappe
 from frappe.utils import add_days, add_to_date, getdate, today
 
-from inspection.docs import phase_2
-from inspection.docs.stories import STORIES, STORIES_AR
+from inspection.doc_builder import phase_2
+from inspection.doc_builder.stories import STORIES, STORIES_AR
 
 TITLE = "Phase 2b: Fewer screens"
 TITLE_AR = "المرحلة 2ب: تبسيط الشغل وتقليل الشاشات"

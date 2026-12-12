@@ -1,25 +1,33 @@
-"""Green scenario (happy path) PDFs: each one is produced by really running the steps.
+"""Green scenarios (happy path): each built phase is produced by really running the steps.
 
-    bench --site <test-site> execute inspection.docs.build_green_scenario --kwargs "{'phase': '0'}"
+    bench --site <test-site> execute inspection.doc_builder.build_green_scenario
 
-The records created while running are rolled back afterwards.
+Runs every built phase and writes the one combined docs/green_scenarios/GS-All-Phases.pdf
+(see books.py). The records created while running are rolled back afterwards.
 """
 
 import io
-import os
 
 import frappe
 from frappe.utils import add_days, formatdate, now_datetime, today
 from frappe.utils.pdf import get_chrome_pdf
 from pypdf import PdfReader, PdfWriter
 
-from inspection.docs import phase_0, phase_1, phase_2, phase_2b
-from inspection.docs.routes import ROUTES
+from inspection.doc_builder import phase_0, phase_1, phase_2, phase_2b
+from inspection.doc_builder.routes import ROUTES
 
 SCENARIOS = {"0": phase_0, "1": phase_1, "2": phase_2, "2b": phase_2b}
 
 
-def build_green_scenario(phase="0"):
+def build_green_scenario(phase=None):
+	"""Rebuild the combined green scenario book (every phase; `phase` is kept for old commands)."""
+	from inspection.doc_builder.books import build_gs_book
+
+	return build_gs_book()
+
+
+def render_green_scenario(phase):
+	"""Run one built phase and return (pdf bytes, passed, total)."""
 	scenario = SCENARIOS[str(phase)]
 	frappe.db.commit()  # so the rollback below removes only what the scenario creates
 	user = frappe.session.user
@@ -33,13 +41,7 @@ def build_green_scenario(phase="0"):
 		frappe.set_user(user)
 		frappe.db.rollback()
 		frappe.clear_cache()
-
-	folder = os.path.join(os.path.dirname(frappe.get_app_path("inspection")), "docs", "green_scenarios", "pdf")
-	os.makedirs(folder, exist_ok=True)
-	path = os.path.join(folder, scenario.FILE_NAME)
-	with open(path, "wb") as handle:
-		handle.write(pdf)
-	return path
+	return pdf, sum(1 for step in steps if step["passed"]), len(steps)
 
 
 def _render(scenario, steps, attachments):

@@ -9,7 +9,7 @@ from inspection.inspection.doctype.inspection_checklist_template.inspection_chec
 	get_current_template,
 )
 from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized
-from inspection.docs.stories import STORIES, STORIES_AR
+from inspection.doc_builder.stories import STORIES, STORIES_AR
 
 TITLE = "Phase 1: Inspection master data"
 TITLE_AR = "المرحلة 1: البيانات الأساسية للفحص"
