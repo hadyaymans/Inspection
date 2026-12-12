@@ -6,7 +6,7 @@ import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, add_months, today
 
-from inspection.doctype_triggers.assets.asset import set_calibration_status
+from inspection.doctype_triggers.assets.asset.asset import set_calibration_status
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
 )
@@ -170,6 +170,9 @@ def run():
 		as_user(TM, {"doctype": "Inspector Competency", "employee": emp.name, "certification_no": "GS-LEEA-123",
 					 "issue_date": add_days(today(), -60), "expiry_date": add_months(today(), 24),
 					 "equipment_type": "GS-OHC"})
+		from inspection.inspection.doctype.inspector_qualification.inspector_qualification import qualify
+
+		qualify(emp.name, "GS-OHC")
 		auth = as_user(TM, {"doctype": "Inspector Authorization", "employee": emp.name, "inspector_category": "Senior",
 							"valid_from": today(), "valid_to": add_months(today(), 12),
 							"scope": [{"equipment_type": "GS-OHC", "inspection_method": "GS-VLT"}]})

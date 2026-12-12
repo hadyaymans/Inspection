@@ -85,6 +85,9 @@ def _master_data():
 		if authorize:
 			ins({"doctype": "Inspector Competency", "employee": emp.name, "issue_date": add_days(today(), -60),
 				 "expiry_date": add_months(today(), 24), "equipment_type": "GS2-OHC"})
+			from inspection.inspection.doctype.inspector_qualification.inspector_qualification import qualify
+
+			qualify(emp.name, "GS2-OHC")
 			auth = ins({"doctype": "Inspector Authorization", "employee": emp.name, "inspector_category": "Senior",
 						"valid_from": today(), "valid_to": add_months(today(), 12), "scope": [{"equipment_type": "GS2-OHC"}]})
 			auth.db_set({"docstatus": 1, "workflow_state": "Approved"})

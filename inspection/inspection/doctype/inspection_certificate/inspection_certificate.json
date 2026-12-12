@@ -35,6 +35,8 @@
   "cb3",
   "emailed_to",
   "emailed_on",
+  "first_reminder_on",
+  "second_reminder_on",
   "amended_from"
  ],
  "fields": [
@@ -244,6 +246,20 @@
    "no_copy": 1
   },
   {
+   "fieldname": "first_reminder_on",
+   "fieldtype": "Datetime",
+   "label": "First Expiry Reminder Sent",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "second_reminder_on",
+   "fieldtype": "Datetime",
+   "label": "Second Expiry Reminder Sent",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -254,7 +270,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 18:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Certificate",

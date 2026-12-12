@@ -19,30 +19,51 @@ add_to_apps_screen = [
 after_install = "inspection.install.after_install"
 after_migrate = "inspection.install.after_migrate"
 
-doctype_js = {"Address": "doctype_triggers/contacts/address.js"}
+doctype_js = {
+	"Address": "doctype_triggers/contacts/address/address.js",
+	"Asset": "doctype_triggers/assets/asset/asset.js",
+	"Customer": "doctype_triggers/selling/customer/customer.js",
+}
+
+# Client portal (phase 3): clients land on /client after signing in
+role_home_page = {"Inspection Client": "client"}
+portal_menu_items = [{"title": "Inspection Portal", "route": "/client", "role": "Inspection Client"}]
+
+override_doctype_dashboards = {"Asset": "inspection.doctype_triggers.assets.asset.asset.get_dashboard_data"}
 
 # Sign-off applies to every DocType that carries an "Approval Signature" table.
 doc_events = {
-	"User": {"validate": "inspection.doctype_triggers.core.user.clear_signature_background"},
-	"Asset": {"validate": "inspection.doctype_triggers.assets.asset.set_calibration_status"},
-	"Address": {"validate": "inspection.doctype_triggers.contacts.address.validate_projects"},
-	"Customer": {
-		"validate": "inspection.doctype_triggers.selling.customer.validate",
-		"on_update": "inspection.doctype_triggers.selling.customer.on_update",
+	"User": {
+		"validate": "inspection.doctype_triggers.core.user.user.clear_signature_background",
+		"on_update": "inspection.doctype_triggers.core.user.user.set_home_workspace",
 	},
-	"Department": {"before_validate": "inspection.doctype_triggers.hr.department.set_short_code"},
+	"Asset": {"validate": "inspection.doctype_triggers.assets.asset.asset.set_calibration_status"},
+	"Address": {"validate": "inspection.doctype_triggers.contacts.address.address.validate_projects"},
+	"Customer": {
+		"validate": "inspection.doctype_triggers.selling.customer.customer.validate",
+		"on_update": "inspection.doctype_triggers.selling.customer.customer.on_update",
+	},
+	"Department": {"before_validate": "inspection.doctype_triggers.hr.department.department.set_short_code"},
+	"Training Event": {
+		"on_update": "inspection.doctype_triggers.hr.training_event.training_event.on_update",
+		"on_submit": "inspection.doctype_triggers.hr.training_event.training_event.on_update",
+		"on_update_after_submit": "inspection.doctype_triggers.hr.training_event.training_event.on_update",
+		"on_cancel": "inspection.doctype_triggers.hr.training_event.training_event.on_update",
+	},
 	"Quotation": {
-		"validate": "inspection.doctype_triggers.selling.quotation.validate",
-		"on_submit": "inspection.doctype_triggers.selling.quotation.on_submit",
+		"validate": "inspection.doctype_triggers.selling.quotation.quotation.validate",
+		"on_submit": "inspection.doctype_triggers.selling.quotation.quotation.on_submit",
 	},
 	"Sales Order": {
-		"validate": "inspection.doctype_triggers.selling.sales_order.validate",
-		"on_submit": "inspection.doctype_triggers.selling.sales_order.on_submit",
-		"on_cancel": "inspection.doctype_triggers.selling.sales_order.on_cancel",
+		"validate": "inspection.doctype_triggers.selling.sales_order.sales_order.validate",
+		"on_submit": "inspection.doctype_triggers.selling.sales_order.sales_order.on_submit",
+		"on_cancel": "inspection.doctype_triggers.selling.sales_order.sales_order.on_cancel",
 	},
+	"Purchase Order": {"validate": "inspection.doctype_triggers.buying.purchase_order.purchase_order.validate"},
+	"Purchase Receipt": {"before_submit": "inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt.before_submit"},
 	"Sales Invoice": {
-		"validate": "inspection.doctype_triggers.accounting.sales_invoice.validate",
-		"on_submit": "inspection.doctype_triggers.accounting.sales_invoice.on_submit",
+		"validate": "inspection.doctype_triggers.accounting.sales_invoice.sales_invoice.validate",
+		"on_submit": "inspection.doctype_triggers.accounting.sales_invoice.sales_invoice.on_submit",
 	},
 	"*": {
 		"validate": "inspection.inspection.doctype.approval_signature.approval_signature.stamp",
@@ -55,8 +76,12 @@ scheduler_events = {
 	"daily": [
 		"inspection.inspection.doctype.approval_delegation.approval_delegation.sync_all_delegations",
 		"inspection.inspection.doctype.inspector_competency.inspector_competency.competency_expiry_alerts",
-		"inspection.doctype_triggers.assets.asset.refresh_calibration_status",
+		"inspection.inspection.doctype.inspector_authorization.inspector_authorization.authorization_expiry_alerts",
+		"inspection.doctype_triggers.assets.asset.asset.refresh_calibration_status",
 		"inspection.inspection.doctype.inspection_certificate.inspection_certificate.expire_certificates",
+		"inspection.portal.send_expiry_reminders",
+		"inspection.doctype_triggers.buying.supplier.supplier.evaluation_reminders",
+		"inspection.inspection.doctype.capability_review.capability_review.review_reminder",
 	],
 	"hourly": [
 		"inspection.inspection.doctype.inspection_work_order.inspection_work_order.flag_late_reports",

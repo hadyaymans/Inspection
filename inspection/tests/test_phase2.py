@@ -92,6 +92,9 @@ class TestPhase2(IntegrationTestCase):
 		if authorize:
 			insert({"doctype": "Inspector Competency", "employee": emp, "issue_date": add_days(today(), -30),
 					"expiry_date": add_months(today(), 12), "equipment_type": "P2-CRN"})
+			from inspection.inspection.doctype.inspector_qualification.inspector_qualification import qualify
+
+			qualify(emp, "P2-CRN")
 			auth = as_user(TM, insert, {"doctype": "Inspector Authorization", "employee": emp,
 				"inspector_category": "Senior", "valid_from": today(), "valid_to": add_months(today(), 6),
 				"scope": [{"equipment_type": "P2-CRN"}]})

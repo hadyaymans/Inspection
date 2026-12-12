@@ -150,7 +150,14 @@ frappe.ui.form.on("Inspection Request", {
 
 	schedule_dialog(frm) {
 		frappe.call(IR_METHOD + "get_schedule_defaults", { request: frm.doc.name }).then(({ message }) => {
-			const inspector_query = () => ({ filters: { is_inspector: 1, status: "Active" } });
+			// only inspectors authorized for this request's equipment on the start date and not on leave (BR-P5)
+			const inspector_query = () => ({
+				query: "inspection.inspection.doctype.inspector_authorization.inspector_authorization.inspector_query",
+				filters: {
+					date: (d && d.get_value("start_all")) || message.start,
+					equipment_types: [...new Set(message.rows.map((r) => r.equipment_type).filter(Boolean))],
+				},
+			});
 			const d = new frappe.ui.Dialog({
 				title: __("Schedule the inspection"),
 				size: "extra-large",
@@ -180,7 +187,10 @@ frappe.ui.form.on("Inspection Request", {
 					},
 					{
 						fieldname: "test_equipment", fieldtype: "Table", label: __("Test equipment (taken on every job)"),
-						fields: [{ fieldname: "asset", fieldtype: "Link", options: "Asset", label: __("Asset"), in_list_view: 1, reqd: 1 }],
+						fields: [{
+							fieldname: "asset", fieldtype: "Link", options: "Asset", label: __("Asset"), in_list_view: 1, reqd: 1,
+							get_query: () => ({ filters: { service_status: "In Service", calibration_status: ["!=", "Expired"], docstatus: ["<", 2] } }),
+						}],
 					},
 				],
 				primary_action_label: __("Schedule"),

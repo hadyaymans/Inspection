@@ -1,0 +1,263 @@
+{% extends "templates/web.html" %}
+{% block title %}Client Portal / بوابة العميل{% endblock %}
+{% block style %}
+<style>
+.cp { max-width: 1180px; margin: 24px auto 60px; font-size: 14px; }
+.cp h2 { margin: 0 0 4px; font-size: 22px; }
+.cp .sub { color: #6b7280; margin-bottom: 18px; }
+.cp .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #e5e7eb; margin-bottom: 18px; }
+.cp .tabs a { padding: 9px 14px; color: #374151; text-decoration: none; border-bottom: 2px solid transparent; }
+.cp .tabs a.on { border-color: #111827; color: #111827; font-weight: 600; }
+.cp .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.cp .tile { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; display: block; }
+.cp .tile b { display: block; font-size: 24px; }
+.cp .tile span { color: #6b7280; font-size: 12.5px; }
+.cp .tile.amber b { color: #b45309; } .cp .tile.red b { color: #b91c1c; } .cp .tile.green b { color: #15803d; }
+.cp .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.cp .bar input, .cp .bar select { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 9px; background: #fff; }
+.cp .btn-s { height: 34px; padding: 0 13px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; color: #111827; text-decoration: none; display: inline-flex; align-items: center; }
+.cp .btn-p { background: #111827; color: #fff; border-color: #111827; }
+.cp table { width: 100%; border-collapse: collapse; }
+.cp th { text-align: start; font-size: 12px; color: #6b7280; font-weight: 600; border-bottom: 1px solid #e5e7eb; padding: 8px 6px; white-space: nowrap; }
+.cp td { border-bottom: 1px solid #f3f4f6; padding: 8px 6px; vertical-align: top; }
+.cp tr.amber td { background: #fffbeb; } .cp tr.red td { background: #fef2f2; }
+.cp .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #f3f4f6; }
+.cp .pill.Valid { background: #dcfce7; color: #166534; } .cp .pill.Unsafe { background: #fee2e2; color: #991b1b; }
+.cp .pill.Expired { background: #e5e7eb; color: #374151; } .cp .pill.Superseded { background: #e0e7ff; color: #3730a3; }
+.cp .muted { color: #6b7280; } .cp .empty { padding: 28px; text-align: center; color: #6b7280; }
+.cp .alert-box { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.cp .ok-box { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.cp .stages { display: flex; gap: 3px; }
+.cp .stages i { width: 22px; height: 6px; border-radius: 3px; background: #e5e7eb; }
+.cp .stages i.done { background: #16a34a; }
+.cp .form-row { display: grid; grid-template-columns: 2fr 1fr 2fr 40px; gap: 8px; margin-bottom: 8px; }
+.cp label.l { display: block; font-size: 12px; color: #6b7280; margin: 10px 0 4px; }
+.cp textarea { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px; }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="cp">
+{% if not_linked %}
+	<h2>Client Portal / بوابة العميل</h2>
+	<p class="empty">This account is not linked to a client yet. Please contact us.<br>هذا الحساب غير مرتبط بعميل بعد. يُرجى التواصل معنا.</p>
+{% else %}
+	<h2>{{ customer_name }}</h2>
+	<div class="sub">Client Portal / بوابة العميل · {{ frappe.session.user }}</div>
+
+	{% set tabs = [("certificates", "Certificates / الشهادات"), ("equipment", "Equipment / المعدات"),
+		("requests", "Requests / الطلبات"), ("new", "Request Inspection / طلب فحص"),
+		("reports", "Reports / التقارير"), ("documents", "Documents / المستندات")] %}
+	<nav class="tabs">{% for key, label in tabs %}<a href="/client?tab={{ key }}" class="{{ 'on' if tab == key }}">{{ label }}</a>{% endfor %}</nav>
+
+	{% if alerts %}
+	<div class="alert-box"><b>New / جديد:</b>
+		{% for c in alerts %}<a href="/api/method/inspection.portal.download_certificate?name={{ c.name }}">{{ c.name }}</a> ({{ c.type_name }} {{ c.serial_no }}, {{ c.status }}){{ ", " if not loop.last }}{% endfor %}
+	</div>
+	{% endif %}
+
+{# ------------------------------------------------------------------ certificates #}
+{% if tab == "certificates" %}
+	<div class="tiles">
+		<a class="tile green" href="/client?tab=certificates&status=Valid"><b>{{ counts.valid }}</b><span>Valid / سارية</span></a>
+		<a class="tile amber" href="/client?tab=certificates&expiring=60"><b>{{ counts.amber + counts.red }}</b><span>Expire within 60 days / تنتهي خلال 60 يومًا</span></a>
+		<a class="tile red" href="/client?tab=certificates&expiring=30"><b>{{ counts.red }}</b><span>Expire within 30 days / تنتهي خلال 30 يومًا</span></a>
+		<a class="tile red" href="/client?tab=certificates&status=Unsafe"><b>{{ counts.unsafe }}</b><span>Unsafe reports / تقارير غير آمنة</span></a>
+		<a class="tile" href="/client?tab=certificates&status=Expired"><b>{{ counts.expired }}</b><span>Expired / منتهية</span></a>
+	</div>
+	<form class="bar" method="get" action="/client">
+		<input type="hidden" name="tab" value="certificates">
+		<input name="search" value="{{ args.search }}" placeholder="Number, serial, equipment, site / بحث" style="min-width:260px">
+		<select name="status">
+			<option value="">Current / الحالية</option>
+			{% for s in ["Valid", "Unsafe", "Expired", "Superseded"] %}<option {{ 'selected' if args.status == s }}>{{ s }}</option>{% endfor %}
+		</select>
+		<select name="expiring">
+			<option value="">Any expiry / أي تاريخ</option>
+			<option value="30" {{ 'selected' if args.expiring == '30' }}>Within 30 days</option>
+			<option value="60" {{ 'selected' if args.expiring == '60' }}>Within 60 days</option>
+		</select>
+		{% if projects %}<select name="project"><option value="">All projects / كل المشروعات</option>
+			{% for p in projects %}<option value="{{ p.project_code }}" {{ 'selected' if args.project == p.project_code }}>{{ p.project_code }} — {{ p.project_name or "" }}</option>{% endfor %}
+		</select>{% endif %}
+		<button class="btn-s">Filter / تصفية</button>
+		<span style="flex:1"></span>
+		<button type="button" class="btn-s" onclick="cpBundle()">PDF of selected / PDF للمحدد</button>
+		<a class="btn-s" href="/api/method/inspection.portal.export_certificates?search={{ args.search|urlencode }}&status={{ args.status }}&expiring={{ args.expiring }}&project={{ args.project|urlencode }}">Excel</a>
+	</form>
+	{% if rows %}
+	<table>
+		<tr><th><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(x => x.checked = this.checked)"></th>
+			<th>Document</th><th>Status</th><th>Equipment</th><th>Serial</th><th>Site / Project</th><th>Inspected</th><th>Valid Until</th><th></th></tr>
+		{% for r in rows %}
+		<tr class="{{ r.flag }}">
+			<td><input type="checkbox" class="pick" value="{{ r.name }}"></td>
+			<td><b>{{ r.name }}</b><div class="muted">{{ r.document_type }}</div></td>
+			<td><span class="pill {{ r.status }}">{{ r.status }}</span>{% if r.flag %}<div class="muted">{{ r.days_left }} days left</div>{% endif %}</td>
+			<td>{{ r.type_name }}{% if r.equipment_no %}<div class="muted">{{ r.equipment_no }}</div>{% endif %}</td>
+			<td>{{ r.serial_no or "" }}</td>
+			<td>{{ r.site }}{% if r.projects %}<div class="muted">{{ ", ".join(r.projects) }}</div>{% endif %}</td>
+			<td>{{ frappe.format(r.inspection_date, {"fieldtype": "Date"}) }}</td>
+			<td>{{ frappe.format(r.valid_until, {"fieldtype": "Date"}) if r.valid_until else "—" }}</td>
+			<td style="white-space:nowrap"><a class="btn-s" href="/api/method/inspection.portal.download_certificate?name={{ r.name }}">PDF</a>
+				<a class="btn-s" href="/client?tab=reports&kind=history&equipment={{ r.client_equipment }}">History</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}<div class="empty">No certificates match. / لا توجد شهادات مطابقة.</div>{% endif %}
+
+{# ------------------------------------------------------------------ equipment #}
+{% elif tab == "equipment" %}
+	{% if equipment %}
+	<table>
+		<tr><th>Equipment</th><th>Type</th><th>Serial</th><th>Site</th><th>Status</th><th>Last Inspection</th><th>Next Due</th><th>Certificate</th><th></th></tr>
+		{% for e in equipment %}
+		<tr class="{{ 'red' if e.days_left is not none and e.days_left <= 30 else 'amber' if e.days_left is not none and e.days_left <= 60 }}">
+			<td><b>{{ e.equipment_no or e.name }}</b></td><td>{{ e.type_name }}</td><td>{{ e.serial_no }}</td>
+			<td>{{ e.site }}{% if e.projects %}<div class="muted">{{ ", ".join(e.projects) }}</div>{% endif %}</td>
+			<td>{{ e.status }}</td>
+			<td>{{ frappe.format(e.last_inspection_date, {"fieldtype": "Date"}) if e.last_inspection_date else "—" }}</td>
+			<td>{{ frappe.format(e.next_inspection_date, {"fieldtype": "Date"}) if e.next_inspection_date else "—" }}</td>
+			<td>{{ e.current_certificate or "" }}</td>
+			<td style="white-space:nowrap"><a class="btn-s" href="/client?tab=reports&kind=history&equipment={{ e.name }}">History</a>
+				<a class="btn-s" href="/client?tab=new&equipment={{ e.name }}">Request</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}<div class="empty">No equipment on record yet. / لا توجد معدات مسجلة بعد.</div>{% endif %}
+
+{# ------------------------------------------------------------------ requests #}
+{% elif tab == "requests" %}
+	{% if args.done %}<div class="ok-box">Request <b>{{ args.done }}</b> was sent. We will contact you. / تم إرسال الطلب وسنتواصل معكم.</div>{% endif %}
+	{% set stages = ["Request", "Service Order", "Quoted", "Ordered", "Scheduled", "Certified", "Invoiced"] %}
+	{% if requests %}
+	<table>
+		<tr><th>Request</th><th>Date</th><th>Kind</th><th>Equipment</th><th>Status</th><th>Progress</th></tr>
+		{% for r in requests %}
+		<tr>
+			<td><b>{{ r.name }}</b><div class="muted">{{ r.request_source }}</div></td>
+			<td>{{ frappe.format(r.request_date, {"fieldtype": "Date"}) }}</td>
+			<td>{{ r.request_kind or "New Inspection" }}</td>
+			<td>{% for i in r["items"] %}{{ i.client_equipment or i.equipment_type }}{% if i.qty and i.qty > 1 %} × {{ i.qty }}{% endif %}{{ ", " if not loop.last }}{% endfor %}</td>
+			<td>{{ r.status }}</td>
+			<td>{% if r.status == "Cancelled" %}<span class="muted">Cancelled</span>{% else %}
+				<div class="stages" title="{{ r.stage }}">{% for s in stages %}<i class="{{ 'done' if loop.index0 <= stages.index(r.stage) }}"></i>{% endfor %}</div>
+				<div class="muted">{{ r.stage }}</div>{% endif %}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}<div class="empty">No requests yet. / لا توجد طلبات بعد.</div>{% endif %}
+
+{# ------------------------------------------------------------------ new request #}
+{% elif tab == "new" %}
+	<form id="cp-new" onsubmit="return cpSend(event)">
+		<label class="l">Kind / النوع</label>
+		<select name="kind" class="btn-s" onchange="cpKind(this.value)">
+			<option value="New Inspection">New inspection / فحص جديد</option>
+			<option value="Re-inspection">Re-inspection / إعادة فحص</option>
+		</select>
+		<label class="l">Site / الموقع</label>
+		<select name="address" class="btn-s" style="min-width:320px"><option value="">—</option>
+			{% for s in sites %}<option value="{{ s.name }}">{{ s.title }}</option>{% endfor %}
+		</select>
+		<label class="l">Preferred start / تاريخ البدء المفضل</label>
+		<input type="date" name="requested_start" class="btn-s">
+		<label class="l">Equipment / المعدات</label>
+		<div id="cp-lines"></div>
+		<button type="button" class="btn-s" onclick="cpLine()">+ Add line / إضافة سطر</button>
+		<label class="l">Notes / ملاحظات</label>
+		<textarea name="notes" rows="3"></textarea>
+		<div style="margin-top:14px"><button class="btn-s btn-p" id="cp-submit">Send request / إرسال الطلب</button>
+			<span id="cp-msg" class="muted" style="margin-inline-start:10px"></span></div>
+	</form>
+	<template id="cp-line">
+		<div class="form-row">
+			<select class="btn-s eq"><option value="">New equipment (not on record) / معدة جديدة</option>
+				{% for e in equipment %}<option value="{{ e.name }}">{{ e.equipment_no or e.name }} — {{ e.type_name }} — {{ e.serial_no }}</option>{% endfor %}
+			</select>
+			<select class="btn-s ty"><option value="">Kind of equipment / نوع المعدة</option>
+				{% for t in equipment_types %}<option value="{{ t.name }}">{{ t.type_name }}</option>{% endfor %}
+			</select>
+			<input class="btn-s ds" placeholder="Description, quantity, location / الوصف">
+			<button type="button" class="btn-s" onclick="this.parentNode.remove()">×</button>
+		</div>
+	</template>
+
+{# ------------------------------------------------------------------ reports #}
+{% elif tab == "reports" %}
+	<form class="bar" method="get" action="/client">
+		<input type="hidden" name="tab" value="reports">
+		<select name="kind" onchange="this.form.submit()">{% for k, label in reports.items() %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ label }}</option>{% endfor %}</select>
+		{% if kind == "due" %}<select name="days">{% for d in ["30", "60", "90", "180"] %}<option {{ 'selected' if (args.days or '60') == d }}>{{ d }}</option>{% endfor %}</select> days{% endif %}
+		{% if kind == "followup" and projects %}<select name="project"><option value="">All projects</option>
+			{% for p in projects %}<option value="{{ p.project_code }}" {{ 'selected' if args.project == p.project_code }}>{{ p.project_code }} — {{ p.project_name or "" }}</option>{% endfor %}</select>{% endif %}
+		{% if kind == "history" %}<select name="equipment"><option value="">Choose equipment</option>
+			{% for e in equipment %}<option value="{{ e.name }}" {{ 'selected' if args.equipment == e.name }}>{{ e.equipment_no or e.name }} — {{ e.type_name }} — {{ e.serial_no }}</option>{% endfor %}</select>{% endif %}
+		<button class="btn-s">Show / عرض</button>
+		<span style="flex:1"></span>
+		<a class="btn-s" href="/api/method/inspection.portal.export_report?kind={{ kind }}&days={{ args.days or 60 }}&project={{ args.project|urlencode }}&equipment_name={{ args.equipment|urlencode }}">Excel</a>
+	</form>
+	{% if report_rows %}
+	<table>
+		<tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+		{% for row in report_rows %}<tr>{% for v in row %}<td>{{ v if v is not none else "" }}</td>{% endfor %}</tr>{% endfor %}
+	</table>
+	{% else %}<div class="empty">Nothing to show. / لا توجد بيانات.</div>{% endif %}
+
+{# ------------------------------------------------------------------ documents #}
+{% elif tab == "documents" %}
+	{% if documents %}
+	<table>
+		<tr><th>Document</th><th>Category</th><th>Date</th><th>Valid Until</th><th></th></tr>
+		{% for d in documents %}
+		<tr><td><b>{{ d.title }}</b>{% if d.description %}<div class="muted">{{ d.description }}</div>{% endif %}</td>
+			<td>{{ d.category }}</td>
+			<td>{{ frappe.format(d.document_date, {"fieldtype": "Date"}) if d.document_date else "" }}</td>
+			<td>{{ frappe.format(d.valid_until, {"fieldtype": "Date"}) if d.valid_until else "" }}</td>
+			<td><a class="btn-s" href="/api/method/inspection.portal.download_document?name={{ d.name }}">Download</a></td></tr>
+		{% endfor %}
+	</table>
+	{% else %}<div class="empty">No documents yet. / لا توجد مستندات بعد.</div>{% endif %}
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+function cpBundle() {
+	const names = [...document.querySelectorAll(".pick:checked")].map(x => x.value);
+	if (!names.length) { alert("Select certificates first. / اختر الشهادات أولاً."); return; }
+	window.location = "/api/method/inspection.portal.download_certificates?names=" + encodeURIComponent(names.join(","));
+}
+function cpLine(equipment) {
+	const node = document.getElementById("cp-line").content.cloneNode(true);
+	if (equipment) node.querySelector(".eq").value = equipment;
+	document.getElementById("cp-lines").appendChild(node);
+}
+function cpKind(kind) {
+	document.querySelectorAll("#cp-lines .ty").forEach(x => x.disabled = kind === "Re-inspection");
+}
+function cpSend(e) {
+	e.preventDefault();
+	const f = e.target, msg = document.getElementById("cp-msg");
+	const items = [...document.querySelectorAll("#cp-lines .form-row")].map(r => ({
+		client_equipment: r.querySelector(".eq").value, equipment_type: r.querySelector(".ty").value,
+		description: r.querySelector(".ds").value,
+	})).filter(i => i.client_equipment || i.equipment_type);
+	const body = new URLSearchParams({ kind: f.kind.value, address: f.address.value,
+		requested_start: f.requested_start.value, notes: f.notes.value, items: JSON.stringify(items) });
+	document.getElementById("cp-submit").disabled = true;
+	fetch("/api/method/inspection.portal.submit_request", { method: "POST", body,
+		headers: { "X-Frappe-CSRF-Token": "{{ csrf_token or '' }}", "Accept": "application/json" } })
+		.then(r => r.json().then(d => ({ ok: r.ok, d })))
+		.then(({ ok, d }) => {
+			if (ok) { window.location = "/client?tab=requests&done=" + encodeURIComponent(d.message); return; }
+			let text = d._server_messages ? JSON.parse(JSON.parse(d._server_messages)[0]).message : (d.exception || "Error");
+			msg.textContent = text.replace(/<[^>]+>/g, ""); document.getElementById("cp-submit").disabled = false;
+		});
+	return false;
+}
+{% if tab == "new" %}cpLine("{{ args.equipment or '' }}");{% endif %}
+</script>
+{% endblock %}

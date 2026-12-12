@@ -22,7 +22,9 @@
   "next_inspection_date",
   "current_certificate",
   "attributes_section",
-  "attributes"
+  "attributes",
+  "work_history_section",
+  "work_history"
  ],
  "fields": [
   {
@@ -137,10 +139,23 @@
    "fieldtype": "Table",
    "label": "Attributes",
    "options": "Client Equipment Attribute"
+  },
+  {
+   "fieldname": "work_history_section",
+   "fieldtype": "Section Break",
+   "label": "Who Worked On It (Independence)",
+   "collapsible": 1,
+   "description": "Our staff who repaired, maintained or sold this equipment. They may not inspect it (ISO 17020 type C)."
+  },
+  {
+   "fieldname": "work_history",
+   "fieldtype": "Table",
+   "label": "Work History",
+   "options": "Client Equipment Work Record"
   }
  ],
  "links": [],
- "modified": "2026-12-09 15:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Client Equipment",

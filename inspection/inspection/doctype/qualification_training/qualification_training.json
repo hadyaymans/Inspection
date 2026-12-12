@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "training_event",
+  "training_program",
+  "duration",
+  "evaluation"
+ ],
+ "fields": [
+  {
+   "fieldname": "training_event",
+   "fieldtype": "Link",
+   "label": "Training Event",
+   "options": "Training Event",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "training_program",
+   "fieldtype": "Data",
+   "label": "Program / Topic",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "fetch_from": "training_event.training_program",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Data",
+   "label": "Duration",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "evaluation",
+   "fieldtype": "Select",
+   "label": "Evaluation",
+   "options": "\nExcellent\nSatisfactory\nUnsatisfactory",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Qualification Training",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "permissions": [],
+ "istable": 1
+}

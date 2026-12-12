@@ -102,7 +102,8 @@
    "fieldtype": "Link",
    "label": "Inspector",
    "options": "Employee",
-   "reqd": 1
+   "reqd": 1,
+   "ignore_user_permissions": 1
   },
   {
    "fieldname": "inspection_date",
@@ -208,7 +209,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 18:00:00.000000",
+ "modified": "2026-12-12 21:30:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Record",

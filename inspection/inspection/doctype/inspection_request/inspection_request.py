@@ -59,6 +59,9 @@ class InspectionRequest(Document):
 		for row in self.items:
 			if not row.inspection_type:
 				frappe.throw(_("Row {0}: the Technical Manager must set the inspection type.").format(row.idx))
+		from inspection.inspection.doctype.capability_review.capability_review import check_request
+
+		check_request(self)
 		self.status = "Service Order"
 
 	def on_cancel(self):

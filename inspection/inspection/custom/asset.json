@@ -26,7 +26,8 @@
    "options": "In Service\nOut of Service",
    "default": "In Service",
    "insert_after": "test_equipment_section",
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -37,7 +38,8 @@
    "fieldname": "requires_calibration",
    "label": "Requires Calibration",
    "fieldtype": "Check",
-   "insert_after": "service_status"
+   "insert_after": "service_status",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -50,7 +52,8 @@
    "fieldtype": "Link",
    "options": "Supplier",
    "insert_after": "requires_calibration",
-   "depends_on": "requires_calibration"
+   "depends_on": "requires_calibration",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -62,7 +65,8 @@
    "label": "Calibration Certificate No.",
    "fieldtype": "Data",
    "insert_after": "calibration_body",
-   "depends_on": "requires_calibration"
+   "depends_on": "requires_calibration",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -74,7 +78,8 @@
    "label": "Calibration Frequency (months)",
    "fieldtype": "Int",
    "insert_after": "calibration_certificate_no",
-   "depends_on": "requires_calibration"
+   "depends_on": "requires_calibration",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -96,7 +101,8 @@
    "label": "Calibration Date",
    "fieldtype": "Date",
    "insert_after": "test_equipment_cb",
-   "depends_on": "requires_calibration"
+   "depends_on": "requires_calibration",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -109,7 +115,8 @@
    "fieldtype": "Date",
    "insert_after": "calibration_date",
    "depends_on": "requires_calibration",
-   "mandatory_depends_on": "requires_calibration"
+   "mandatory_depends_on": "requires_calibration",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -123,7 +130,8 @@
    "options": "Not Required\nValid\nDue\nExpired",
    "read_only": 1,
    "insert_after": "calibration_expiry",
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -134,7 +142,8 @@
    "fieldname": "storage_conditions",
    "label": "Storage Conditions (temperature, humidity)",
    "fieldtype": "Small Text",
-   "insert_after": "calibration_status"
+   "insert_after": "calibration_status",
+   "allow_on_submit": 1
   },
   {
    "doctype": "Custom Field",
@@ -145,7 +154,121 @@
    "fieldname": "operating_conditions",
    "label": "Operating Conditions (temperature, humidity)",
    "fieldtype": "Small Text",
-   "insert_after": "storage_conditions"
+   "insert_after": "storage_conditions",
+   "allow_on_submit": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-restricted_use",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "restricted_use",
+   "label": "Only Authorized Users",
+   "fieldtype": "Check",
+   "insert_after": "requires_calibration",
+   "allow_on_submit": 1,
+   "description": "Only employees with an Access Authorization for this equipment may be given it on a job order."
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-maintenance_section",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "maintenance_section",
+   "label": "Maintenance, Accessories and Access",
+   "fieldtype": "Section Break",
+   "insert_after": "operating_conditions",
+   "collapsible": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-maintenance_frequency_months",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "maintenance_frequency_months",
+   "label": "Preventive Maintenance Every (Months)",
+   "fieldtype": "Int",
+   "insert_after": "maintenance_section",
+   "allow_on_submit": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-last_maintenance_date",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "last_maintenance_date",
+   "label": "Last Preventive Maintenance",
+   "fieldtype": "Date",
+   "insert_after": "maintenance_frequency_months",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-next_maintenance_date",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "next_maintenance_date",
+   "label": "Next Preventive Maintenance",
+   "fieldtype": "Date",
+   "insert_after": "last_maintenance_date",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-maintenance_cb",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "maintenance_cb",
+   "label": null,
+   "fieldtype": "Column Break",
+   "insert_after": "next_maintenance_date"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-device_login",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "device_login",
+   "label": "Device Login User",
+   "fieldtype": "Data",
+   "insert_after": "maintenance_cb",
+   "allow_on_submit": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-device_password",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "device_password",
+   "label": "Device Password",
+   "fieldtype": "Password",
+   "insert_after": "device_login",
+   "allow_on_submit": 1,
+   "description": "Stored encrypted. Only the Technical Manager and System Manager can reveal it."
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Asset-accessories",
+   "dt": "Asset",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "accessories",
+   "label": "Accessories",
+   "fieldtype": "Table",
+   "insert_after": "device_password",
+   "options": "Test Equipment Accessory",
+   "allow_on_submit": 1
   }
  ],
  "property_setters": [],

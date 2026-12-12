@@ -1,7 +1,18 @@
 frappe.ui.form.on("Inspection Work Order", {
 	setup(frm) {
 		frm.set_query("client_equipment", "equipment", () => ({ filters: { customer: frm.doc.customer } }));
-		frm.set_query("employee", "inspectors", () => ({ filters: { is_inspector: 1, status: "Active" } }));
+		// only inspectors authorized for this equipment on the job date and not on leave (BR-P5)
+		frm.set_query("employee", "inspectors", () => ({
+			query: "inspection.inspection.doctype.inspector_authorization.inspector_authorization.inspector_query",
+			filters: {
+				date: frm.doc.scheduled_start,
+				equipment_types: (frm.doc.equipment || []).map((r) => r.equipment_type).filter(Boolean),
+			},
+		}));
+		// expired or out-of-service test equipment is not offered (BR-P4); the server checks it again on submit
+		frm.set_query("asset", "test_equipment", () => ({
+			filters: { service_status: "In Service", calibration_status: ["!=", "Expired"], docstatus: ["<", 2] },
+		}));
 	},
 	refresh(frm) {
 		if (frm.doc.docstatus !== 1) return;

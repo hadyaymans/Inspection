@@ -1,9 +1,10 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate, today
+from frappe.utils import cint, getdate, today
 
 from inspection.inspection.doctype.inspector_competency.inspector_competency import _covers, find_competency
+from inspection.inspection.doctype.inspector_qualification.inspector_qualification import find_qualification
 
 
 class InspectorAuthorization(Document):
@@ -13,6 +14,14 @@ class InspectorAuthorization(Document):
 		if not frappe.db.get_value("Employee", self.employee, "is_inspector"):
 			frappe.throw(_("{0} is not marked as an inspector.").format(self.employee_name or self.employee))
 		for row in self.scope:
+			if not find_qualification(
+				self.employee, row.equipment_type, row.inspection_method, row.inspection_type, self.inspector_category
+			):
+				frappe.throw(
+					_("Row {0}: {1} has no submitted Inspector Qualification with status Qualified covering {2} "
+					  "at category {3}.").format(row.idx, self.employee_name or self.employee, row.equipment_type,
+						self.inspector_category)
+				)
 			competency = find_competency(
 				self.employee, row.equipment_type, row.inspection_method, row.inspection_type, self.valid_from
 			)
@@ -47,3 +56,77 @@ def is_authorized(employee, equipment_type, inspection_method=None, inspection_t
 		_covers(r.inspection_method, inspection_method) and _covers(r.inspection_type, inspection_type)
 		for r in rows
 	) and bool(find_competency(employee, equipment_type, inspection_method, inspection_type, on_date))
+
+
+def on_leave(employee, from_date, to_date=None):
+	"""Name of an approved Leave Application overlapping the dates, if any."""
+	to_date = getdate(to_date or from_date)
+	return frappe.db.get_value(
+		"Leave Application",
+		{"employee": employee, "docstatus": 1, "status": "Approved",
+		 "from_date": ("<=", to_date), "to_date": (">=", getdate(from_date))},
+		"name",
+	)
+
+
+def is_available(employee, on_date):
+	"""Active, not relieved, not on approved leave on that date."""
+	emp = frappe.db.get_value("Employee", employee, ["status", "relieving_date"], as_dict=True)
+	if not emp or emp.status != "Active":
+		return False
+	if emp.relieving_date and getdate(emp.relieving_date) <= getdate(on_date):
+		return False
+	return not on_leave(employee, on_date)
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def inspector_query(doctype, txt, searchfield, start, page_len, filters):
+	"""Pick-list for scheduling: only inspectors authorized on the job date and available that day."""
+	filters = frappe._dict(filters or {})
+	on_date = getdate(filters.get("date") or today())
+	equipment_types = [e for e in (filters.get("equipment_types") or []) if e]
+	rows = frappe.db.sql(
+		"""select distinct e.name, e.employee_name
+		from `tabEmployee` e
+		join `tabInspector Authorization` a on a.employee = e.name and a.docstatus = 1
+			and a.valid_from <= %(d)s and a.valid_to >= %(d)s
+		where e.is_inspector = 1 and e.status = 'Active'
+			and (e.relieving_date is null or e.relieving_date > %(d)s)
+			and (e.name like %(txt)s or e.employee_name like %(txt)s)
+		order by e.employee_name""",
+		{"d": on_date, "txt": f"%{txt}%"},
+		as_dict=True,
+	)
+	result = []
+	for r in rows:
+		if on_leave(r.name, on_date):
+			continue
+		if equipment_types and not all(is_authorized(r.name, e, on_date=on_date) for e in equipment_types):
+			continue
+		result.append((r.name, r.employee_name))
+	return result[cint(start): cint(start) + cint(page_len)]
+
+
+def authorization_expiry_alerts():
+	"""Daily: tell the Technical Managers about authorizations expiring in the next 30 days."""
+	from frappe.utils import add_days
+
+	soon = frappe.get_all(
+		"Inspector Authorization",
+		filters={"docstatus": 1, "valid_to": ("between", [today(), add_days(today(), 30)])},
+		fields=["name", "employee_name", "valid_to"],
+	)
+	if not soon:
+		return
+	users = frappe.get_all(
+		"Has Role", {"role": "Technical Manager", "parenttype": "User"}, pluck="parent", distinct=True
+	)
+	for a in soon:
+		subject = _("Authorization {0} of {1} expires on {2}").format(a.name, a.employee_name, a.valid_to)
+		for user in users:
+			if not frappe.db.exists("Notification Log", {"for_user": user, "subject": subject}):
+				frappe.get_doc({
+					"doctype": "Notification Log", "for_user": user, "type": "Alert", "subject": subject,
+					"document_type": "Inspector Authorization", "document_name": a.name,
+				}).insert(ignore_permissions=True)

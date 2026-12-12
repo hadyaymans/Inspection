@@ -20,7 +20,25 @@
    "label": "Home",
    "link_to": "Inspection",
    "link_type": "Workspace",
-   "icon": "house"
+   "icon": "house",
+   "idx": 1
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Dashboard",
+   "link_to": "Inspection Dashboard",
+   "link_type": "Workspace",
+   "icon": "layout-dashboard",
+   "idx": 2
   },
   {
    "added": 0,
@@ -35,7 +53,8 @@
    "type": "Section Break",
    "link_type": "DocType",
    "label": "Daily Work",
-   "icon": "clipboard-check"
+   "icon": "clipboard-check",
+   "idx": 3
   },
   {
    "added": 0,
@@ -50,7 +69,8 @@
    "type": "Link",
    "label": "Inspection Request",
    "link_to": "Inspection Request",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 4
   },
   {
    "added": 0,
@@ -65,7 +85,8 @@
    "type": "Link",
    "label": "Inspector Today",
    "link_to": "inspector-today",
-   "link_type": "Page"
+   "link_type": "Page",
+   "idx": 5
   },
   {
    "added": 0,
@@ -80,7 +101,8 @@
    "type": "Link",
    "label": "My Approvals",
    "link_to": "inspection-approvals",
-   "link_type": "Page"
+   "link_type": "Page",
+   "idx": 6
   },
   {
    "added": 0,
@@ -95,7 +117,8 @@
    "type": "Link",
    "label": "Inspection Certificate",
    "link_to": "Inspection Certificate",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 7
   },
   {
    "added": 0,
@@ -110,7 +133,8 @@
    "type": "Link",
    "label": "Change Request",
    "link_to": "Inspection Change Request",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 8
   },
   {
    "added": 0,
@@ -125,7 +149,8 @@
    "type": "Section Break",
    "link_type": "DocType",
    "label": "Reports",
-   "icon": "bar-chart"
+   "icon": "bar-chart",
+   "idx": 9
   },
   {
    "added": 0,
@@ -140,7 +165,8 @@
    "type": "Link",
    "label": "Job Order Register",
    "link_to": "Job Order Register",
-   "link_type": "Report"
+   "link_type": "Report",
+   "idx": 10
   },
   {
    "added": 0,
@@ -155,7 +181,8 @@
    "type": "Link",
    "label": "Inspector Performance",
    "link_to": "Inspector Performance",
-   "link_type": "Report"
+   "link_type": "Report",
+   "idx": 11
   },
   {
    "added": 0,
@@ -170,7 +197,17 @@
    "type": "Link",
    "label": "Customer Projects",
    "link_to": "Customer Projects",
-   "link_type": "Report"
+   "link_type": "Report",
+   "idx": 12
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Project Follow-up",
+   "link_to": "Project Follow-up",
+   "link_type": "Report",
+   "idx": 13
   },
   {
    "added": 0,
@@ -185,7 +222,8 @@
    "type": "Section Break",
    "link_type": "DocType",
    "label": "Behind the Scenes",
-   "icon": "layers"
+   "icon": "layers",
+   "idx": 14
   },
   {
    "added": 0,
@@ -200,7 +238,8 @@
    "type": "Link",
    "label": "Quotation",
    "link_to": "Quotation",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 15
   },
   {
    "added": 0,
@@ -215,7 +254,8 @@
    "type": "Link",
    "label": "Sales Invoice",
    "link_to": "Sales Invoice",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 16
   },
   {
    "added": 0,
@@ -230,7 +270,8 @@
    "type": "Link",
    "label": "Job Order",
    "link_to": "Inspection Work Order",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 17
   },
   {
    "added": 0,
@@ -245,7 +286,8 @@
    "type": "Link",
    "label": "Inspection Record",
    "link_to": "Inspection Record",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 18
   },
   {
    "added": 0,
@@ -260,7 +302,8 @@
    "type": "Link",
    "label": "Sales Order",
    "link_to": "Sales Order",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 19
   },
   {
    "added": 0,
@@ -275,7 +318,8 @@
    "type": "Link",
    "label": "All Workflow Actions",
    "link_to": "Workflow Action",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 20
   },
   {
    "added": 0,
@@ -290,7 +334,8 @@
    "type": "Link",
    "label": "Approval Delegation",
    "link_to": "Approval Delegation",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 21
   },
   {
    "added": 0,
@@ -305,7 +350,8 @@
    "type": "Section Break",
    "link_type": "DocType",
    "label": "Customers and Equipment",
-   "icon": "users"
+   "icon": "users",
+   "idx": 22
   },
   {
    "added": 0,
@@ -320,7 +366,8 @@
    "type": "Link",
    "label": "Customer",
    "link_to": "Customer",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 23
   },
   {
    "added": 0,
@@ -335,7 +382,8 @@
    "type": "Link",
    "label": "Site Addresses",
    "link_to": "Site Addresses",
-   "link_type": "Report"
+   "link_type": "Report",
+   "idx": 24
   },
   {
    "added": 0,
@@ -350,7 +398,8 @@
    "type": "Link",
    "label": "Customer Projects",
    "link_to": "Customer Projects",
-   "link_type": "Report"
+   "link_type": "Report",
+   "idx": 25
   },
   {
    "added": 0,
@@ -365,7 +414,8 @@
    "type": "Link",
    "label": "Client Equipment",
    "link_to": "Client Equipment",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 26
   },
   {
    "added": 0,
@@ -380,7 +430,219 @@
    "type": "Link",
    "label": "Asset",
    "link_to": "Asset",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 27
+  },
+  {
+   "collapsible": 1,
+   "indent": 1,
+   "keep_closed": 1,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Client Portal",
+   "icon": "globe",
+   "idx": 28
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Client Document",
+   "link_to": "Client Document",
+   "link_type": "DocType",
+   "idx": 29
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Project Follow-up",
+   "link_to": "Project Follow-up",
+   "link_type": "Report",
+   "idx": 30
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Customer",
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "idx": 31
+  },
+  {
+   "collapsible": 1,
+   "indent": 1,
+   "keep_closed": 1,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Test Equipment",
+   "icon": "wrench",
+   "idx": 32
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Asset",
+   "link_to": "Asset",
+   "link_type": "DocType",
+   "idx": 33
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Calibration Record",
+   "link_to": "Calibration Record",
+   "link_type": "DocType",
+   "idx": 34
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Equipment Service Log",
+   "link_to": "Equipment Service Log",
+   "link_type": "DocType",
+   "idx": 35
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Access Authorization",
+   "link_to": "Access Authorization",
+   "link_type": "DocType",
+   "idx": 36
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Lab Software",
+   "link_to": "Lab Software",
+   "link_type": "DocType",
+   "idx": 37
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Backup Log",
+   "link_to": "Backup Log",
+   "link_type": "DocType",
+   "idx": 38
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Storage Condition Log",
+   "link_to": "Storage Condition Log",
+   "link_type": "DocType",
+   "idx": 39
+  },
+  {
+   "collapsible": 1,
+   "indent": 1,
+   "keep_closed": 1,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Suppliers and Purchasing",
+   "icon": "shopping-cart",
+   "idx": 40
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Supplier",
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "idx": 41
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Supplier Evaluation",
+   "link_to": "Supplier Evaluation",
+   "link_type": "DocType",
+   "idx": 42
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Purchase Request",
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "idx": 43
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Supplier Quotation",
+   "link_to": "Supplier Quotation",
+   "link_type": "DocType",
+   "idx": 44
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Quotation Comparison",
+   "link_to": "Supplier Quotation Comparison",
+   "link_type": "Report",
+   "idx": 45
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Purchase Order",
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "idx": 46
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Purchase Receipt",
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "idx": 47
+  },
+  {
+   "collapsible": 1,
+   "indent": 1,
+   "keep_closed": 1,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Capability",
+   "icon": "check-square",
+   "idx": 48
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Capability Review",
+   "link_to": "Capability Review",
+   "link_type": "DocType",
+   "idx": 49
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "type": "Link",
+   "label": "Capability Exception",
+   "link_to": "Capability Exception",
+   "link_type": "DocType",
+   "idx": 50
   },
   {
    "added": 0,
@@ -394,8 +656,9 @@
    "show_arrow": 0,
    "type": "Section Break",
    "link_type": "DocType",
-   "label": "Setup",
-   "icon": "settings"
+   "label": "People",
+   "icon": "settings",
+   "idx": 51
   },
   {
    "added": 0,
@@ -408,234 +671,11 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "label": "Inspection Settings",
-   "link_to": "Inspection Settings",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Department",
-   "link_to": "Department",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Employee",
-   "link_to": "Employee",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "ISO Standard",
-   "link_to": "ISO Standard",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "ISO Clause",
-   "link_to": "ISO Clause",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspection Type",
-   "link_to": "Inspection Type",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Accreditation Body",
-   "link_to": "Accreditation Body",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Equipment Category",
-   "link_to": "Equipment Category",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Equipment Type",
-   "link_to": "Equipment Type",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspection Activity",
-   "link_to": "Inspection Activity",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Reference Standard",
-   "link_to": "Reference Standard",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspection Method",
-   "link_to": "Inspection Method",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspection Procedure",
-   "link_to": "Inspection Procedure",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspection Checklist Template",
-   "link_to": "Inspection Checklist Template",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspector Category",
-   "link_to": "Inspector Category",
-   "link_type": "DocType"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Inspector Competency",
-   "link_to": "Inspector Competency",
-   "link_type": "DocType"
+   "label": "Inspector Qualification",
+   "link_to": "Inspector Qualification",
+   "link_type": "DocType",
+   "idx": 52,
+   "icon": null
   },
   {
    "added": 0,
@@ -650,7 +690,552 @@
    "type": "Link",
    "label": "Inspector Authorization",
    "link_to": "Inspector Authorization",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 53,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Qualified Inspectors",
+   "link_to": "Qualified Inspectors",
+   "link_type": "Report",
+   "idx": 54,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Competency Matrix",
+   "link_to": "Competency Matrix",
+   "link_type": "Report",
+   "idx": 55,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Training Plan",
+   "link_to": "Training Plan",
+   "link_type": "DocType",
+   "idx": 56,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Training Request",
+   "link_to": "Training Request",
+   "link_type": "DocType",
+   "idx": 57,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Training Event",
+   "link_to": "Training Event",
+   "link_type": "DocType",
+   "idx": 58,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Training Effectiveness",
+   "link_to": "Training Effectiveness",
+   "link_type": "DocType",
+   "idx": 59,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Job Opening",
+   "link_to": "Job Opening",
+   "link_type": "DocType",
+   "idx": 60,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Job Applicant",
+   "link_to": "Job Applicant",
+   "link_type": "DocType",
+   "idx": 61,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Interview",
+   "link_to": "Interview",
+   "link_type": "DocType",
+   "idx": 62,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Job Offer",
+   "link_to": "Job Offer",
+   "link_type": "DocType",
+   "idx": 63,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Appraisal",
+   "link_to": "Appraisal",
+   "link_type": "DocType",
+   "idx": 64,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Leave Application",
+   "link_to": "Leave Application",
+   "link_type": "DocType",
+   "idx": 65,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Employee Separation",
+   "link_to": "Employee Separation",
+   "link_type": "DocType",
+   "idx": 66,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Employee Checkin",
+   "link_to": "Employee Checkin",
+   "link_type": "DocType",
+   "idx": 67,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Designation",
+   "link_to": "Designation",
+   "link_type": "DocType",
+   "idx": 68,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Setup",
+   "icon": "settings",
+   "idx": 69
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Settings",
+   "link_to": "Inspection Settings",
+   "link_type": "DocType",
+   "idx": 70
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Department",
+   "link_to": "Department",
+   "link_type": "DocType",
+   "idx": 71
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Employee",
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "idx": 72
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "ISO Standard",
+   "link_to": "ISO Standard",
+   "link_type": "DocType",
+   "idx": 73
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "ISO Clause",
+   "link_to": "ISO Clause",
+   "link_type": "DocType",
+   "idx": 74
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Type",
+   "link_to": "Inspection Type",
+   "link_type": "DocType",
+   "idx": 75
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Accreditation Body",
+   "link_to": "Accreditation Body",
+   "link_type": "DocType",
+   "idx": 76
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Equipment Category",
+   "link_to": "Equipment Category",
+   "link_type": "DocType",
+   "idx": 77
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Equipment Type",
+   "link_to": "Equipment Type",
+   "link_type": "DocType",
+   "idx": 78
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Activity",
+   "link_to": "Inspection Activity",
+   "link_type": "DocType",
+   "idx": 79
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Reference Standard",
+   "link_to": "Reference Standard",
+   "link_type": "DocType",
+   "idx": 80
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Method",
+   "link_to": "Inspection Method",
+   "link_type": "DocType",
+   "idx": 81
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Procedure",
+   "link_to": "Inspection Procedure",
+   "link_type": "DocType",
+   "idx": 82
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Checklist Template",
+   "link_to": "Inspection Checklist Template",
+   "link_type": "DocType",
+   "idx": 83
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspector Category",
+   "link_to": "Inspector Category",
+   "link_type": "DocType",
+   "idx": 84
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspector Competency",
+   "link_to": "Inspector Competency",
+   "link_type": "DocType",
+   "idx": 85
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspector Authorization",
+   "link_to": "Inspector Authorization",
+   "link_type": "DocType",
+   "idx": 86
   },
   {
    "added": 0,
@@ -665,10 +1250,11 @@
    "type": "Link",
    "label": "Conflict of Interest",
    "link_to": "Inspector Conflict of Interest",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "idx": 87
   }
  ],
- "modified": "2026-12-12 19:00:00.000000",
+ "modified": "2026-12-13 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

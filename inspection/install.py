@@ -174,6 +174,121 @@ def make_phase2_records():
 	)
 
 
+def make_phase4_records():
+	"""Purchase request: technical review by the Technical Manager, then the General Manager's approval."""
+	for role, rights in {
+		"Technical Manager": ("read", "write", "create"),
+		"General Manager": ("read", "write", "submit"),
+	}.items():
+		give_permission("Material Request", role, rights)
+	give_permission("Purchase Order", "General Manager", ("read",))
+	for role in ("Technical Manager", "General Manager"):  # a purchase request lists items
+		give_permission("Item", role, ("read",))
+	make_workflow(
+		"Purchase Request Approval",
+		"Material Request",
+		states=[
+			("Draft", 0, "Purchase User", ""),
+			("Technical Review", 0, "Technical Manager", "Warning"),
+			("GM Approval", 0, "General Manager", "Info"),
+			("Approved", 1, "General Manager", "Success"),
+			("Rejected", 0, "General Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Send for Technical Review", "Technical Review", "Purchase User", 1),
+			("Draft", "Send for Technical Review", "Technical Review", "Technical Manager", 1),
+			("Technical Review", "Technically Approve", "GM Approval", "Technical Manager", 1),
+			("Technical Review", "Send Back", "Draft", "Technical Manager", 1),
+			("GM Approval", "Approve", "Approved", "General Manager", 1),
+			("GM Approval", "Reject", "Rejected", "General Manager", 1),
+			("Rejected", "Send Back", "Draft", "General Manager", 1),
+		],
+	)
+
+
+INSPECTOR_APPRAISAL = "Inspector Appraisal"
+INSPECTOR_KRAS = {  # key result area -> weight (%)
+	"Inspection quality (reports approved without changes)": 30,
+	"Reports on time (within the report SLA)": 25,
+	"Safety and procedure compliance": 20,
+	"Client feedback and complaints": 15,
+	"Training and self-development": 10,
+}
+INSPECTOR_BEHAVIOURS = {"Impartiality and integrity": 40, "Teamwork": 30, "Communication": 30}
+
+
+def make_phase5_records():
+	"""People & competence: training request approval, location check-in, an inspector appraisal template."""
+	make_workflow(
+		"Training Request Approval",
+		"Training Request",
+		states=[
+			("Draft", 0, "Employee", ""),
+			("Pending Approval", 0, "HR Manager", "Warning"),
+			("Approved", 1, "HR Manager", "Success"),
+			("Rejected", 0, "HR Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Send for Approval", "Pending Approval", "Employee", 1),
+			("Draft", "Send for Approval", "Pending Approval", "HR User", 1),
+			("Draft", "Send for Approval", "Pending Approval", "Technical Manager", 1),
+			("Draft", "Send for Approval", "Pending Approval", "Quality Manager", 1),
+			("Pending Approval", "Approve", "Approved", "HR Manager", 1),
+			("Pending Approval", "Approve", "Approved", "General Manager", 1),
+			("Pending Approval", "Reject", "Rejected", "HR Manager", 1),
+			("Pending Approval", "Reject", "Rejected", "General Manager", 1),
+			("Pending Approval", "Send Back", "Draft", "HR Manager", 1),
+			("Rejected", "Send Back", "Draft", "HR Manager", 1),
+		],
+	)
+	# mobile check-in records where the employee was (location only, nobody is refused for distance)
+	if not frappe.db.get_single_value("HR Settings", "allow_geolocation_tracking"):
+		frappe.db.set_single_value("HR Settings", "allow_geolocation_tracking", 1)
+	# the Technical Manager interviews, appraises inspectors and follows their training
+	for doctype, rights in {
+		"Job Applicant": ("read",),
+		"Job Opening": ("read",),
+		"Interview": ("read", "write"),
+		"Interview Feedback": ("read", "write", "create", "submit"),
+		"Training Program": ("read",),
+		"Training Event": ("read",),
+		"Training Feedback": ("read",),
+		"Appraisal": ("read", "write", "create"),
+		"Appraisal Cycle": ("read",),
+		"Leave Application": ("read",),
+	}.items():
+		give_permission(doctype, "Technical Manager", rights)
+	make_inspector_appraisal_template()
+
+
+def make_inspector_appraisal_template():
+	if frappe.db.exists("Appraisal Template", INSPECTOR_APPRAISAL):
+		return
+	for kra in INSPECTOR_KRAS:
+		if not frappe.db.exists("KRA", kra):
+			frappe.get_doc({"doctype": "KRA", "title": kra}).insert(ignore_permissions=True)
+	for criteria in INSPECTOR_BEHAVIOURS:
+		if not frappe.db.exists("Employee Feedback Criteria", criteria):
+			frappe.get_doc({"doctype": "Employee Feedback Criteria", "criteria": criteria}).insert(ignore_permissions=True)
+	frappe.get_doc({
+		"doctype": "Appraisal Template",
+		"template_title": INSPECTOR_APPRAISAL,
+		"description": "Yearly appraisal of inspectors. See the Inspector Performance report for the numbers.",
+		"goals": [{"key_result_area": k, "per_weightage": w} for k, w in INSPECTOR_KRAS.items()],
+		"rating_criteria": [{"criteria": c, "per_weightage": w} for c, w in INSPECTOR_BEHAVIOURS.items()],
+	}).insert(ignore_permissions=True)
+
+
+def give_permission(doctype, role, rights):
+	"""Add a role's rights on a standard DocType (Custom DocPerm), once."""
+	from frappe.permissions import add_permission, update_permission_property
+
+	if not frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+		add_permission(doctype, role, 0)
+	for right in rights:
+		update_permission_property(doctype, role, 0, right, 1, validate=False)
+
+
 def after_migrate():
 	make_roles()
 	sync_customizations("inspection")  # after_install runs before Frappe's own sync
@@ -182,7 +297,18 @@ def after_migrate():
 	set_default_settings()
 	make_phase1_records()
 	make_phase2_records()
+	make_phase4_records()
+	make_phase5_records()
 	backfill_department_short_codes()
+	make_home_dashboard()
+
+
+def make_home_dashboard():
+	"""The Odoo-style dashboard at the top of the Inspection workspace, and Inspection as staff's first page."""
+	from inspection.dashboard import install_block, set_home_workspace
+
+	install_block()
+	set_home_workspace()
 
 
 def add_site_address_type():
@@ -198,7 +324,7 @@ def add_site_address_type():
 
 def backfill_department_short_codes():
 	"""Give every Department without a Short Code one made from its initials."""
-	from inspection.doctype_triggers.hr.department import department_initials
+	from inspection.doctype_triggers.hr.department.department import department_initials
 
 	for d in frappe.get_all(
 		"Department", {"short_code": ("in", ("", None))}, ["name", "department_name"]

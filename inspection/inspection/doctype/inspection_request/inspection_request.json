@@ -11,6 +11,8 @@
   "contact_person",
   "contact_email",
   "request_source",
+  "request_kind",
+  "portal_user",
   "cb1",
   "request_date",
   "requested_start",
@@ -74,6 +76,22 @@
    "label": "Received By",
    "options": "Phone\nEmail\nWalk-in\nPortal",
    "default": "Phone"
+  },
+  {
+   "fieldname": "request_kind",
+   "fieldtype": "Select",
+   "label": "Request Kind",
+   "options": "New Inspection\nRe-inspection",
+   "default": "New Inspection",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "portal_user",
+   "fieldtype": "Link",
+   "label": "Requested From Portal By",
+   "options": "User",
+   "read_only": 1,
+   "depends_on": "portal_user"
   },
   {
    "fieldname": "cb1",
@@ -210,7 +228,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Request",

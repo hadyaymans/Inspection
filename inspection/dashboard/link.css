@@ -1,0 +1,15 @@
+.idash-link {
+	display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 4px;
+	border: 1px solid var(--border-color); border-left: 4px solid #2f80ed; border-radius: 10px;
+	background: var(--card-bg, var(--fg-color)); color: var(--text-color); text-decoration: none;
+	box-shadow: var(--shadow-sm); transition: box-shadow .15s, transform .15s;
+}
+.idash-link:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); text-decoration: none; color: var(--text-color); }
+.idash-link-icon {
+	display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px;
+	background: rgba(47, 128, 237, .12); color: #2f80ed; flex: none;
+}
+.idash-link-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.idash-link-title { font-size: var(--text-lg, 16px); font-weight: 600; }
+.idash-link-sub { font-size: var(--text-sm, 13px); color: var(--text-muted); }
+.idash-link-go { font-size: 20px; color: #2f80ed; }

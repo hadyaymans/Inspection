@@ -5,7 +5,7 @@ from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, add_months, today
 
-from inspection.doctype_triggers.assets.asset import set_calibration_status
+from inspection.doctype_triggers.assets.asset.asset import set_calibration_status
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
 )
@@ -300,6 +300,10 @@ class TestPhase1(IntegrationTestCase):
 		)
 
 	def authorization(self, employee, **values):
+		from inspection.inspection.doctype.inspector_qualification.inspector_qualification import qualify
+
+		scope = values.get("scope") or [{"equipment_type": "P1-OHC"}]
+		qualify(employee, [r["equipment_type"] for r in scope], values.get("inspector_category", "Senior"))
 		frappe.set_user(REVIEWER)
 		doc = insert(
 			{

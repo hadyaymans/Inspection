@@ -1,7 +1,8 @@
 """Job order: who inspects what, when, with which test equipment. Scheduled by the Technical Manager.
 
-Submit = scheduled. Refused when an inspector is not authorized, already booked, or has a declared
-conflict with the customer, or when a test instrument is out of service or out of calibration.
+Submit = scheduled. Refused when an inspector is not authorized, already booked, has a declared
+conflict with the customer, or repaired, maintained or sold the equipment (type C); or when a test instrument
+is out of service, out of calibration, or restricted to authorized users none of the inspectors is.
 """
 
 import frappe
@@ -12,10 +13,11 @@ from frappe.utils import add_days, get_datetime, getdate, now_datetime, today
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
 )
-from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized
+from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized, on_leave
 from inspection.inspection.doctype.inspector_conflict_of_interest.inspector_conflict_of_interest import (
 	has_conflict,
 )
+from inspection.inspection.doctype.access_authorization.access_authorization import is_authorized_for_asset
 from inspection.working_hours import add_working_hours
 
 ACTIVE = ("Scheduled", "In Progress", "Completed")
@@ -91,6 +93,12 @@ class InspectionWorkOrder(Document):
 		on_date = getdate(self.scheduled_start)
 		for inspector in self.inspectors:
 			label = inspector.employee_name or inspector.employee
+			emp = frappe.db.get_value("Employee", inspector.employee, ["status", "relieving_date"], as_dict=True)
+			if emp.status != "Active" or (emp.relieving_date and getdate(emp.relieving_date) <= getdate(self.scheduled_end)):
+				frappe.throw(_("{0} is no longer active (left or relieved) on the job dates.").format(label))
+			leave = on_leave(inspector.employee, self.scheduled_start, self.scheduled_end)
+			if leave:
+				frappe.throw(_("{0} is on approved leave ({1}) during this job.").format(label, leave))
 			conflict = has_conflict(inspector.employee, self.customer, on_date)
 			if conflict:
 				frappe.throw(_("{0} has a declared conflict of interest with this customer ({1}).").format(label, conflict))
@@ -103,6 +111,15 @@ class InspectionWorkOrder(Document):
 							label, row.equipment_type, row.inspection_type, on_date
 						)
 					)
+			for row in self.equipment:
+				worked = worked_on(inspector.employee, row.client_equipment)
+				if worked:
+					frappe.throw(
+						_("{0} did {1} work on {2} on {3}. Whoever repaired, maintained or sold a client's equipment "
+						  "may not inspect it (independence, type C).").format(
+							label, _(worked.work_kind).lower(), row.client_equipment, worked.work_date
+						)
+					)
 			clash = booked_elsewhere(inspector.employee, self.scheduled_start, self.scheduled_end, self.name)
 			if clash:
 				frappe.throw(_("{0} is already booked on job order {1} at that time.").format(label, clash))
@@ -113,9 +130,17 @@ class InspectionWorkOrder(Document):
 			asset = frappe.db.get_value(
 				"Asset",
 				row.asset,
-				["asset_name", "service_status", "requires_calibration", "calibration_expiry", "docstatus"],
+				["asset_name", "service_status", "requires_calibration", "calibration_expiry", "docstatus",
+				 "restricted_use"],
 				as_dict=True,
 			)
+			if asset.restricted_use and not any(
+				is_authorized_for_asset(i.employee, row.asset, self.scheduled_start) for i in self.inspectors
+			):
+				frappe.throw(
+					_("{0} is for authorized users only, and no inspector on this job holds an Access "
+					  "Authorization for it.").format(asset.asset_name)
+				)
 			if asset.service_status == "Out of Service":
 				frappe.throw(_("{0} is out of service.").format(asset.asset_name))
 			if asset.requires_calibration and (
@@ -206,6 +231,18 @@ class InspectionWorkOrder(Document):
 			from inspection.inspection.doctype.inspection_request.inspection_request import set_status
 
 			set_status(self.inspection_request, "Certified")
+
+
+def worked_on(employee, client_equipment):
+	"""The employee's repair, maintenance or sale of this client equipment (type C independence), or None."""
+	rows = frappe.get_all(
+		"Client Equipment Work Record",
+		filters={"parent": client_equipment, "parenttype": "Client Equipment", "employee": employee},
+		fields=["work_kind", "work_date"],
+		order_by="work_date desc",
+		limit=1,
+	)
+	return rows[0] if rows else None
 
 
 def booked_elsewhere(employee, start, end, exclude=None):

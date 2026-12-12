@@ -18,7 +18,14 @@
   "default_certificate_period",
   "reminders_section",
   "first_reminder_days",
-  "second_reminder_days"
+  "second_reminder_days",
+  "storage_section",
+  "storage_min_temp",
+  "storage_max_temp",
+  "storage_cb",
+  "storage_max_humidity",
+  "people_section",
+  "qualification_pass_score"
  ],
  "fields": [
   {
@@ -113,11 +120,50 @@
    "fieldtype": "Int",
    "label": "Second Reminder (Days Before Expiry)",
    "non_negative": 1
+  },
+  {
+   "fieldname": "storage_section",
+   "fieldtype": "Section Break",
+   "label": "Storage Conditions"
+  },
+  {
+   "fieldname": "storage_min_temp",
+   "fieldtype": "Float",
+   "label": "Minimum Temperature (\u00b0C)",
+   "default": "15"
+  },
+  {
+   "fieldname": "storage_max_temp",
+   "fieldtype": "Float",
+   "label": "Maximum Temperature (\u00b0C)",
+   "default": "30"
+  },
+  {
+   "fieldname": "storage_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "storage_max_humidity",
+   "fieldtype": "Float",
+   "label": "Maximum Relative Humidity (%)",
+   "default": "70"
+  },
+  {
+   "fieldname": "people_section",
+   "fieldtype": "Section Break",
+   "label": "People"
+  },
+  {
+   "fieldname": "qualification_pass_score",
+   "fieldtype": "Percent",
+   "label": "Qualification Pass Score (%)",
+   "default": "76",
+   "description": "Lowest average supervised-job score with which a trainee may be recommended Qualified."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-09 18:00:00.000000",
+ "modified": "2026-12-13 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Settings",

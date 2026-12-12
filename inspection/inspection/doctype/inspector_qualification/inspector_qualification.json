@@ -1,0 +1,300 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "designation",
+  "date_of_joining",
+  "inspector_category",
+  "cb1",
+  "start_date",
+  "supervisor",
+  "supervisor_name",
+  "years_experience",
+  "sb_scope",
+  "scope",
+  "sb_orientation",
+  "orientation",
+  "sb_supervised",
+  "supervised_work",
+  "sb_result",
+  "average_score",
+  "score_band",
+  "recommendation",
+  "extended_until",
+  "cb2",
+  "status",
+  "supervisor_remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Job Title",
+   "options": "Designation",
+   "fetch_from": "employee.designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "Joining Date",
+   "fetch_from": "employee.date_of_joining",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inspector_category",
+   "fieldtype": "Link",
+   "label": "Category Sought",
+   "options": "Inspector Category",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Qualification Start",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "supervisor",
+   "fieldtype": "Link",
+   "label": "Supervisor",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supervisor_name",
+   "fieldtype": "Data",
+   "label": "Supervisor Name",
+   "fetch_from": "supervisor.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "years_experience",
+   "fieldtype": "Float",
+   "label": "Years of Experience in this Field",
+   "precision": "1"
+  },
+  {
+   "fieldname": "sb_scope",
+   "fieldtype": "Section Break",
+   "label": "Scope",
+   "description": "What the trainee is being qualified for. An authorization can only cover what a Qualified record covers."
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Table",
+   "label": "Scope",
+   "options": "Qualification Scope",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_orientation",
+   "fieldtype": "Section Break",
+   "label": "Orientation Training"
+  },
+  {
+   "fieldname": "orientation",
+   "fieldtype": "Table",
+   "label": "Orientation Training",
+   "options": "Qualification Training"
+  },
+  {
+   "fieldname": "sb_supervised",
+   "fieldtype": "Section Break",
+   "label": "Supervised Work"
+  },
+  {
+   "fieldname": "supervised_work",
+   "fieldtype": "Table",
+   "label": "Supervised Jobs",
+   "options": "Qualification Supervised Job",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_result",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "average_score",
+   "fieldtype": "Percent",
+   "label": "Average Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "score_band",
+   "fieldtype": "Select",
+   "label": "Score Band",
+   "options": "\n0-50%\n51-75%\n76-100%",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommendation",
+   "fieldtype": "Select",
+   "label": "Supervisor Recommendation",
+   "options": "\nQualify\nNot Qualify\nExtend",
+   "reqd": 1
+  },
+  {
+   "fieldname": "extended_until",
+   "fieldtype": "Date",
+   "label": "Extended Until",
+   "depends_on": "eval:doc.recommendation=='Extend'",
+   "mandatory_depends_on": "eval:doc.recommendation=='Extend'"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Under Training\nQualified\nNot Qualified\nExtended",
+   "default": "Under Training",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "supervisor_remarks",
+   "fieldtype": "Small Text",
+   "label": "Supervisor Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Inspector Qualification",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspector Qualification",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Senior Inspection Engineer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "is_submittable": 1,
+ "autoname": "IQ-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "employee_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "employee_name"
+}

@@ -111,7 +111,7 @@ def run():
 	def signature_is_cleaned():
 		import io
 		from PIL import Image, ImageDraw
-		from inspection.doctype_triggers.core.user import make_transparent
+		from inspection.doctype_triggers.core.user.user import make_transparent
 		paper = Image.new("RGB", (400, 200), (250, 250, 250))
 		ImageDraw.Draw(paper).line((100, 120, 300, 80), fill=(30, 60, 200), width=4)
 		buf = io.BytesIO(); paper.save(buf, "JPEG")

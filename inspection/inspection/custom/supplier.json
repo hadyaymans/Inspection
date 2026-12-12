@@ -1,0 +1,110 @@
+{
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-approval_section",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "approval_section",
+   "label": "Supplier Approval",
+   "fieldtype": "Section Break",
+   "insert_after": "release_date"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-approval_status",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "insert_after": "approval_section",
+   "options": "Pending\nApproved\nConditional\nNot Approved",
+   "default": "Pending",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Set by the submitted Supplier Evaluation. Purchase orders only go to Approved or Conditional suppliers."
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-is_subcontractor",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "is_subcontractor",
+   "label": "Inspection Subcontractor",
+   "fieldtype": "Check",
+   "insert_after": "approval_status"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-approved_activities",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "approved_activities",
+   "label": "Approved For Activities",
+   "fieldtype": "Table MultiSelect",
+   "insert_after": "is_subcontractor",
+   "options": "Supplier Approved Activity",
+   "depends_on": "is_subcontractor"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-approval_cb",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "approval_cb",
+   "label": null,
+   "fieldtype": "Column Break",
+   "insert_after": "approved_activities"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-last_evaluation",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "last_evaluation",
+   "label": "Last Evaluation",
+   "fieldtype": "Link",
+   "insert_after": "approval_cb",
+   "options": "Supplier Evaluation",
+   "read_only": 1
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-last_score",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "last_score",
+   "label": "Last Score (%)",
+   "fieldtype": "Float",
+   "insert_after": "last_evaluation",
+   "read_only": 1,
+   "precision": "1"
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Supplier-next_evaluation_date",
+   "dt": "Supplier",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "next_evaluation_date",
+   "label": "Next Evaluation",
+   "fieldtype": "Date",
+   "insert_after": "last_score",
+   "read_only": 1
+  }
+ ],
+ "doctype": "Supplier",
+ "sync_on_migrate": 1,
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}

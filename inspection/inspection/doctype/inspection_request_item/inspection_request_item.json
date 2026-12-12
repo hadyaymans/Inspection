@@ -13,6 +13,7 @@
   "description",
   "cb1",
   "service_item",
+  "subcontractor",
   "rate"
  ],
  "fields": [
@@ -77,6 +78,13 @@
    "description": "The Item billed on the quotation."
   },
   {
+   "fieldname": "subcontractor",
+   "fieldtype": "Link",
+   "label": "Subcontractor",
+   "options": "Supplier",
+   "description": "Approved subcontractor, needed when the quarterly capability review marks this activity as not available."
+  },
+  {
    "fieldname": "rate",
    "fieldtype": "Currency",
    "label": "Rate",
@@ -85,7 +93,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 18:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Request Item",

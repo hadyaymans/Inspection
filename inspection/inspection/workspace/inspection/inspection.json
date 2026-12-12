@@ -1,9 +1,19 @@
 {
  "app": "inspection",
  "charts": [],
- "content": "[{\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspector Today\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Certificate\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Behind the Scenes\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"idashlink1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Inspection Dashboard Link\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspector Today\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Certificate\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Behind the Scenes\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"c40\", \"type\": \"card\", \"data\": {\"card_name\": \"Client Portal\", \"col\": 4}}, {\"id\": \"c41\", \"type\": \"card\", \"data\": {\"card_name\": \"Test Equipment\", \"col\": 4}}, {\"id\": \"c42\", \"type\": \"card\", \"data\": {\"card_name\": \"Suppliers and Purchasing\", \"col\": 4}}, {\"id\": \"c43\", \"type\": \"card\", \"data\": {\"card_name\": \"Capability\", \"col\": 4}}, {\"id\": \"peoplecard1\", \"type\": \"card\", \"data\": {\"card_name\": \"People\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-12-08 00:00:00.000000",
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "custom_block_name": "Inspection Dashboard Link",
+   "label": "Dashboard",
+   "doctype": "Workspace Custom Block",
+   "parent": "Inspection",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace",
+   "idx": 1
+  }
+ ],
  "doctype": "Workspace",
  "icon": "shield-check",
  "is_hidden": 0,
@@ -58,7 +68,7 @@
   {
    "hidden": 0,
    "label": "Reports",
-   "link_count": 3,
+   "link_count": 4,
    "type": "Card Break"
   },
   {
@@ -87,6 +97,16 @@
    "link_type": "Report",
    "type": "Link",
    "report_ref_doctype": "Customer"
+  },
+  {
+   "hidden": 0,
+   "label": "Project Follow-up",
+   "link_count": 0,
+   "link_to": "Project Follow-up",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "is_query_report": 1
   },
   {
    "hidden": 0,
@@ -197,6 +217,366 @@
    "link_to": "Asset",
    "link_type": "DocType",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Client Portal",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Client Document",
+   "link_count": 0,
+   "link_to": "Client Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Project Follow-up",
+   "link_count": 0,
+   "link_to": "Project Follow-up",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Test Equipment",
+   "link_count": 7,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Asset",
+   "link_count": 0,
+   "link_to": "Asset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Calibration Record",
+   "link_count": 0,
+   "link_to": "Calibration Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Equipment Service Log",
+   "link_count": 0,
+   "link_to": "Equipment Service Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Access Authorization",
+   "link_count": 0,
+   "link_to": "Access Authorization",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Lab Software",
+   "link_count": 0,
+   "link_to": "Lab Software",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Backup Log",
+   "link_count": 0,
+   "link_to": "Backup Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Storage Condition Log",
+   "link_count": 0,
+   "link_to": "Storage Condition Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Suppliers and Purchasing",
+   "link_count": 7,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Supplier",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Supplier Evaluation",
+   "link_count": 0,
+   "link_to": "Supplier Evaluation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Purchase Request",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Supplier Quotation",
+   "link_count": 0,
+   "link_to": "Supplier Quotation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Quotation Comparison",
+   "link_count": 0,
+   "link_to": "Supplier Quotation Comparison",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Purchase Order",
+   "link_count": 0,
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Purchase Receipt",
+   "link_count": 0,
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Capability",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Capability Review",
+   "link_count": 0,
+   "link_to": "Capability Review",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Capability Exception",
+   "link_count": 0,
+   "link_to": "Capability Exception",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "People",
+   "link_count": 17,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Qualification",
+   "link_count": 0,
+   "link_to": "Inspector Qualification",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Authorization",
+   "link_count": 0,
+   "link_to": "Inspector Authorization",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Qualified Inspectors",
+   "link_count": 0,
+   "link_to": "Qualified Inspectors",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Competency Matrix",
+   "link_count": 0,
+   "link_to": "Competency Matrix",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Training Plan",
+   "link_count": 0,
+   "link_to": "Training Plan",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Training Request",
+   "link_count": 0,
+   "link_to": "Training Request",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Training Event",
+   "link_count": 0,
+   "link_to": "Training Event",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Training Effectiveness",
+   "link_count": 0,
+   "link_to": "Training Effectiveness",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Job Opening",
+   "link_count": 0,
+   "link_to": "Job Opening",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Job Applicant",
+   "link_count": 0,
+   "link_to": "Job Applicant",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Interview",
+   "link_count": 0,
+   "link_to": "Interview",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Job Offer",
+   "link_count": 0,
+   "link_to": "Job Offer",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Appraisal",
+   "link_count": 0,
+   "link_to": "Appraisal",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Leave Application",
+   "link_count": 0,
+   "link_to": "Leave Application",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Employee Separation",
+   "link_count": 0,
+   "link_to": "Employee Separation",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Employee Checkin",
+   "link_count": 0,
+   "link_to": "Employee Checkin",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Designation",
+   "link_count": 0,
+   "link_to": "Designation",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
   },
   {
    "hidden": 0,
@@ -349,7 +729,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-12 19:00:00.000000",
+ "modified": "2026-12-13 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",
