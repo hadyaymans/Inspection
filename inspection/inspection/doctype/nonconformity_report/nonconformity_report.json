@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "title",
+  "source",
+  "complaint",
+  "reference",
+  "cb1",
+  "raised_on",
+  "raised_by",
+  "department",
+  "iso_clause",
+  "severity",
+  "status",
+  "details_section",
+  "description",
+  "immediate_correction",
+  "capa_required",
+  "no_capa_reason",
+  "corrective_action",
+  "closed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Found Through",
+   "options": "Complaint\nCustomer Survey\nInternal Audit\nInspection Work\nSupplier\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Link",
+   "label": "Complaint",
+   "options": "Complaint",
+   "depends_on": "eval:doc.source=='Complaint'"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Other Reference",
+   "description": "Audit finding, job order, supplier..."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "raised_on",
+   "fieldtype": "Date",
+   "label": "Raised On",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Link",
+   "label": "Raised By",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "iso_clause",
+   "fieldtype": "Link",
+   "label": "ISO Clause",
+   "options": "ISO Clause"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Minor\nMajor",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nAction Raised\nClosed",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "What Was Found",
+   "reqd": 1
+  },
+  {
+   "fieldname": "immediate_correction",
+   "fieldtype": "Small Text",
+   "label": "Immediate Correction"
+  },
+  {
+   "fieldname": "capa_required",
+   "fieldtype": "Check",
+   "label": "Corrective Action Needed",
+   "default": "1"
+  },
+  {
+   "fieldname": "no_capa_reason",
+   "fieldtype": "Small Text",
+   "label": "Why No Corrective Action",
+   "depends_on": "eval:!doc.capa_required",
+   "mandatory_depends_on": "eval:!doc.capa_required"
+  },
+  {
+   "fieldname": "corrective_action",
+   "fieldtype": "Link",
+   "label": "Corrective Action",
+   "options": "Corrective Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Nonconformity Report",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "NCR-.YYYY.-.#####",
+ "title_field": "title",
+ "description": "Work that did not meet a requirement (ISO/IEC 17020 8.7)."
+}

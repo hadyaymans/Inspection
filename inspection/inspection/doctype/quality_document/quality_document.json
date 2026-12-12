@@ -1,0 +1,390 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "document_type",
+  "department",
+  "title",
+  "cb1",
+  "doc_code",
+  "issue_revision",
+  "issue_no",
+  "revision_no",
+  "document_status",
+  "is_current",
+  "change_request",
+  "external_section",
+  "publisher",
+  "external_reference",
+  "cb_ext",
+  "external_edition",
+  "external_source",
+  "content_section",
+  "file",
+  "purpose",
+  "content",
+  "change_summary",
+  "review_section",
+  "review_frequency_months",
+  "approved_on",
+  "last_reviewed_on",
+  "cb_rev",
+  "next_review_date",
+  "obsolete_on",
+  "archive_until",
+  "distribution_section",
+  "distribution",
+  "approvals_section",
+  "approval_signatures",
+  "workflow_state",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "label": "Document Type",
+   "options": "Quality Manual\nPolicy\nProcedure\nWork Instruction\nForm\nExternal Document",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1,
+   "set_only_once": 1,
+   "description": "Its Short Code goes into the document code."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "doc_code",
+   "fieldtype": "Data",
+   "label": "Document Code",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "description": "Given by the system on first save, e.g. QP-QM-001."
+  },
+  {
+   "fieldname": "issue_revision",
+   "fieldtype": "Data",
+   "label": "Issue / Revision",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_no",
+   "fieldtype": "Int",
+   "label": "Issue No.",
+   "read_only": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "revision_no",
+   "fieldtype": "Int",
+   "label": "Revision No.",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "document_status",
+   "fieldtype": "Select",
+   "label": "Document Status",
+   "options": "Draft\nCurrent\nSuperseded\nObsolete",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "is_current",
+   "fieldtype": "Check",
+   "label": "Current Version",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "change_request",
+   "fieldtype": "Link",
+   "label": "Change Request",
+   "options": "Document Change Request",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_section",
+   "fieldtype": "Section Break",
+   "label": "External Document",
+   "depends_on": "eval:doc.document_type=='External Document'"
+  },
+  {
+   "fieldname": "publisher",
+   "fieldtype": "Data",
+   "label": "Publisher",
+   "mandatory_depends_on": "eval:doc.document_type=='External Document'"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "Reference / Standard No."
+  },
+  {
+   "fieldname": "cb_ext",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "external_edition",
+   "fieldtype": "Data",
+   "label": "Edition"
+  },
+  {
+   "fieldname": "external_source",
+   "fieldtype": "Data",
+   "label": "Where to get it (URL or location)"
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "label": "Document"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "File"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "Purpose and Scope"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content"
+  },
+  {
+   "fieldname": "change_summary",
+   "fieldtype": "Small Text",
+   "label": "What changed in this version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Review and Archive"
+  },
+  {
+   "fieldname": "review_frequency_months",
+   "fieldtype": "Int",
+   "label": "Review Every (Months)",
+   "default": "12",
+   "allow_on_submit": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Last Reviewed On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_rev",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_review_date",
+   "fieldtype": "Date",
+   "label": "Next Review",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 0,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "obsolete_on",
+   "fieldtype": "Date",
+   "label": "Withdrawn / Superseded On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "archive_until",
+   "fieldtype": "Date",
+   "label": "Keep in Archive Until",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "distribution_section",
+   "fieldtype": "Section Break",
+   "label": "Distribution"
+  },
+  {
+   "fieldname": "distribution",
+   "fieldtype": "Table",
+   "label": "Copies Issued",
+   "options": "Quality Document Distribution",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "description": "Only a current, approved version can be distributed. Withdrawn copies keep their row."
+  },
+  {
+   "fieldname": "approvals_section",
+   "fieldtype": "Section Break",
+   "label": "Approvals",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "approval_signatures",
+   "fieldtype": "Table",
+   "label": "Approval Signatures",
+   "options": "Approval Signature",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "hidden": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Quality Document",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Quality Document",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Admin Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "title_field": "title",
+ "search_fields": "doc_code,title",
+ "show_title_field_in_link": 1,
+ "description": "A controlled document of the management system (ISO/IEC 17020 8.3): code, issue and revision, sign-off, distribution and periodic review.",
+ "is_submittable": 1
+}

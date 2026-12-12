@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "holder",
+  "holder_name",
+  "holder_user",
+  "copy_type",
+  "copy_no",
+  "issued_on",
+  "received_on",
+  "withdrawn_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "holder",
+   "fieldtype": "Link",
+   "label": "Holder",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "holder_name",
+   "fieldtype": "Data",
+   "label": "Holder Name",
+   "fetch_from": "holder.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "holder_user",
+   "fieldtype": "Data",
+   "label": "Holder User",
+   "fetch_from": "holder.user_id",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "copy_type",
+   "fieldtype": "Select",
+   "label": "Copy",
+   "options": "Controlled\nUncontrolled",
+   "default": "Controlled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "copy_no",
+   "fieldtype": "Data",
+   "label": "Copy No.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Date",
+   "label": "Issued On",
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_on",
+   "fieldtype": "Date",
+   "label": "Received On",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "withdrawn_on",
+   "fieldtype": "Date",
+   "label": "Withdrawn On",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Quality Document Distribution",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

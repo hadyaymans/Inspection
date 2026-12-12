@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "record_name",
+  "record_doctype",
+  "iso_clause",
+  "cb1",
+  "custodian",
+  "storage_medium",
+  "storage_location",
+  "retention_section",
+  "retention_years",
+  "retention_starts",
+  "cb2",
+  "disposal_method",
+  "access"
+ ],
+ "fields": [
+  {
+   "fieldname": "record_name",
+   "fieldtype": "Data",
+   "label": "Record",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "record_doctype",
+   "fieldtype": "Link",
+   "label": "Kept in the system as",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "iso_clause",
+   "fieldtype": "Link",
+   "label": "ISO Clause",
+   "options": "ISO Clause"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "label": "Custodian (Role)",
+   "options": "Role",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "storage_medium",
+   "fieldtype": "Select",
+   "label": "Medium",
+   "options": "Electronic\nPaper\nElectronic and Paper",
+   "default": "Electronic"
+  },
+  {
+   "fieldname": "storage_location",
+   "fieldtype": "Data",
+   "label": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "retention_section",
+   "fieldtype": "Section Break",
+   "label": "Retention and Disposal"
+  },
+  {
+   "fieldname": "retention_years",
+   "fieldtype": "Int",
+   "label": "Keep For (Years)",
+   "reqd": 1,
+   "non_negative": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "retention_starts",
+   "fieldtype": "Select",
+   "label": "Counted From",
+   "options": "The record date\nThe employee leaving\nThe document being withdrawn\nThe equipment being retired",
+   "default": "The record date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disposal_method",
+   "fieldtype": "Select",
+   "label": "Disposal",
+   "options": "Delete electronically\nShred\nReturn to client\nKeep permanently",
+   "reqd": 1
+  },
+  {
+   "fieldname": "access",
+   "fieldtype": "Small Text",
+   "label": "Who May See It"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Record Type",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "field:record_name",
+ "allow_rename": 1,
+ "description": "One line of the records register (ISO/IEC 17020 8.4): where a kind of record is kept, who looks after it, how long it is kept and how it is disposed of.",
+ "quick_entry": 0
+}
