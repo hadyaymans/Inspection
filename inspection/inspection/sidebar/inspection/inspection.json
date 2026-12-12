@@ -961,9 +961,381 @@
    "show_arrow": 0,
    "type": "Section Break",
    "link_type": "DocType",
-   "label": "Setup",
+   "label": "Quality",
    "icon": "settings",
    "idx": 69
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Quality Document",
+   "link_to": "Quality Document",
+   "link_type": "DocType",
+   "idx": 70,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Document Change Request",
+   "link_to": "Document Change Request",
+   "link_type": "DocType",
+   "idx": 71,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Document Master List",
+   "link_to": "Document Master List",
+   "link_type": "Report",
+   "idx": 72,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Record Type",
+   "link_to": "Record Type",
+   "link_type": "DocType",
+   "idx": 73,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Complaint",
+   "link_to": "Complaint",
+   "link_type": "DocType",
+   "idx": 74,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Customer Satisfaction Survey",
+   "link_to": "Customer Satisfaction Survey",
+   "link_type": "DocType",
+   "idx": 75,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Nonconformity Report",
+   "link_to": "Nonconformity Report",
+   "link_type": "DocType",
+   "idx": 76,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Corrective Action",
+   "link_to": "Corrective Action",
+   "link_type": "DocType",
+   "idx": 77,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Audit, Risk and Impartiality",
+   "icon": "settings",
+   "idx": 78
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Internal Audit Plan",
+   "link_to": "Internal Audit Plan",
+   "link_type": "DocType",
+   "idx": 79,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Internal Audit",
+   "link_to": "Internal Audit",
+   "link_type": "DocType",
+   "idx": 80,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Management Review",
+   "link_to": "Management Review",
+   "link_type": "DocType",
+   "idx": 81,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Risk Register",
+   "link_to": "Risk",
+   "link_type": "DocType",
+   "idx": 82,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Risk Matrix",
+   "link_to": "Risk Matrix",
+   "link_type": "Report",
+   "idx": 83,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Impartiality Declaration",
+   "link_to": "Impartiality Declaration",
+   "link_type": "DocType",
+   "idx": 84,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Relationships Register",
+   "link_to": "Inspector Conflict of Interest",
+   "link_type": "DocType",
+   "idx": 85,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Staff Declarations",
+   "link_to": "Staff Declarations",
+   "link_type": "Report",
+   "idx": 86,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Surprise Visit",
+   "link_to": "Surprise Visit",
+   "link_type": "DocType",
+   "idx": 87,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Impartiality Committee Meeting",
+   "link_to": "Impartiality Committee Meeting",
+   "link_type": "DocType",
+   "idx": 88,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Policy Acknowledgement",
+   "link_to": "Policy Acknowledgement",
+   "link_type": "DocType",
+   "idx": 89,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Company Registration",
+   "link_to": "Company Registration",
+   "link_type": "DocType",
+   "idx": 90,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Setup",
+   "icon": "settings",
+   "idx": 91
   },
   {
    "added": 0,
@@ -979,7 +1351,7 @@
    "label": "Inspection Settings",
    "link_to": "Inspection Settings",
    "link_type": "DocType",
-   "idx": 70
+   "idx": 92
   },
   {
    "added": 0,
@@ -995,7 +1367,7 @@
    "label": "Department",
    "link_to": "Department",
    "link_type": "DocType",
-   "idx": 71
+   "idx": 93
   },
   {
    "added": 0,
@@ -1011,7 +1383,7 @@
    "label": "Employee",
    "link_to": "Employee",
    "link_type": "DocType",
-   "idx": 72
+   "idx": 94
   },
   {
    "added": 0,
@@ -1027,7 +1399,7 @@
    "label": "ISO Standard",
    "link_to": "ISO Standard",
    "link_type": "DocType",
-   "idx": 73
+   "idx": 95
   },
   {
    "added": 0,
@@ -1043,7 +1415,7 @@
    "label": "ISO Clause",
    "link_to": "ISO Clause",
    "link_type": "DocType",
-   "idx": 74
+   "idx": 96
   },
   {
    "added": 0,
@@ -1059,7 +1431,7 @@
    "label": "Inspection Type",
    "link_to": "Inspection Type",
    "link_type": "DocType",
-   "idx": 75
+   "idx": 97
   },
   {
    "added": 0,
@@ -1075,7 +1447,7 @@
    "label": "Accreditation Body",
    "link_to": "Accreditation Body",
    "link_type": "DocType",
-   "idx": 76
+   "idx": 98
   },
   {
    "added": 0,
@@ -1091,7 +1463,7 @@
    "label": "Equipment Category",
    "link_to": "Equipment Category",
    "link_type": "DocType",
-   "idx": 77
+   "idx": 99
   },
   {
    "added": 0,
@@ -1107,7 +1479,7 @@
    "label": "Equipment Type",
    "link_to": "Equipment Type",
    "link_type": "DocType",
-   "idx": 78
+   "idx": 100
   },
   {
    "added": 0,
@@ -1123,7 +1495,7 @@
    "label": "Inspection Activity",
    "link_to": "Inspection Activity",
    "link_type": "DocType",
-   "idx": 79
+   "idx": 101
   },
   {
    "added": 0,
@@ -1139,7 +1511,7 @@
    "label": "Reference Standard",
    "link_to": "Reference Standard",
    "link_type": "DocType",
-   "idx": 80
+   "idx": 102
   },
   {
    "added": 0,
@@ -1155,7 +1527,7 @@
    "label": "Inspection Method",
    "link_to": "Inspection Method",
    "link_type": "DocType",
-   "idx": 81
+   "idx": 103
   },
   {
    "added": 0,
@@ -1171,7 +1543,7 @@
    "label": "Inspection Procedure",
    "link_to": "Inspection Procedure",
    "link_type": "DocType",
-   "idx": 82
+   "idx": 104
   },
   {
    "added": 0,
@@ -1187,7 +1559,7 @@
    "label": "Inspection Checklist Template",
    "link_to": "Inspection Checklist Template",
    "link_type": "DocType",
-   "idx": 83
+   "idx": 105
   },
   {
    "added": 0,
@@ -1203,7 +1575,7 @@
    "label": "Inspector Category",
    "link_to": "Inspector Category",
    "link_type": "DocType",
-   "idx": 84
+   "idx": 106
   },
   {
    "added": 0,
@@ -1219,7 +1591,7 @@
    "label": "Inspector Competency",
    "link_to": "Inspector Competency",
    "link_type": "DocType",
-   "idx": 85
+   "idx": 107
   },
   {
    "added": 0,
@@ -1235,7 +1607,7 @@
    "label": "Inspector Authorization",
    "link_to": "Inspector Authorization",
    "link_type": "DocType",
-   "idx": 86
+   "idx": 108
   },
   {
    "added": 0,
@@ -1251,10 +1623,10 @@
    "label": "Conflict of Interest",
    "link_to": "Inspector Conflict of Interest",
    "link_type": "DocType",
-   "idx": 87
+   "idx": 109
   }
  ],
- "modified": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

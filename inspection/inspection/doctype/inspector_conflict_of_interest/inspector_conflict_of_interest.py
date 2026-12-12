@@ -6,6 +6,10 @@ from frappe.utils import getdate, today
 
 class InspectorConflictofInterest(Document):
 	def validate(self):
+		if self.party_type == "Supplier":
+			self.customer = None
+		else:
+			self.party_type, self.supplier = "Customer", None
 		if self.valid_to and getdate(self.valid_to) < getdate(self.declared_on):
 			frappe.throw(_("Valid To cannot be before the declaration date."))
 

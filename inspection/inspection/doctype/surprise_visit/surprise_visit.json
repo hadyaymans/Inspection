@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "visit_date",
+  "job_order",
+  "customer",
+  "cb1",
+  "inspector",
+  "inspector_name",
+  "visited_by",
+  "visited_by_name",
+  "checks_section",
+  "follows_procedure",
+  "equipment_ok",
+  "safety_ok",
+  "cb2",
+  "records_ok",
+  "conduct_ok",
+  "result_section",
+  "result",
+  "findings",
+  "cb3",
+  "action",
+  "nonconformity"
+ ],
+ "fields": [
+  {
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "label": "Visit Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "job_order",
+   "fieldtype": "Link",
+   "label": "Job Order",
+   "options": "Inspection Work Order",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "fetch_from": "job_order.customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector Visited",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "inspector_name",
+   "fieldtype": "Data",
+   "label": "Inspector Name",
+   "fetch_from": "inspector.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "visited_by",
+   "fieldtype": "Link",
+   "label": "Visited By",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "visited_by_name",
+   "fieldtype": "Data",
+   "label": "Visited By Name",
+   "fetch_from": "visited_by.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checks_section",
+   "fieldtype": "Section Break",
+   "label": "What was checked"
+  },
+  {
+   "fieldname": "follows_procedure",
+   "fieldtype": "Select",
+   "label": "Follows the approved procedure and checklist",
+   "options": "\nYes\nNo\nN.A."
+  },
+  {
+   "fieldname": "equipment_ok",
+   "fieldtype": "Select",
+   "label": "Uses the listed, calibrated test equipment",
+   "options": "\nYes\nNo\nN.A."
+  },
+  {
+   "fieldname": "safety_ok",
+   "fieldtype": "Select",
+   "label": "Works safely (PPE, permits)",
+   "options": "\nYes\nNo\nN.A."
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "records_ok",
+   "fieldtype": "Select",
+   "label": "Records results on the spot",
+   "options": "\nYes\nNo\nN.A."
+  },
+  {
+   "fieldname": "conduct_ok",
+   "fieldtype": "Select",
+   "label": "Behaves impartially and professionally with the client",
+   "options": "\nYes\nNo\nN.A."
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "\nSatisfactory\nNeeds Improvement\nUnsatisfactory",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Small Text",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Small Text",
+   "label": "Action Agreed"
+  },
+  {
+   "fieldname": "nonconformity",
+   "fieldtype": "Link",
+   "label": "Nonconformity",
+   "options": "Nonconformity Report",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Surprise Visit",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "SV-.YYYY.-.#####",
+ "title_field": "inspector_name",
+ "description": "An unannounced visit to an inspector at work (ISO/IEC 17020 6.1.8, 6.1.9). Whoever visits may not be the inspector visited."
+}

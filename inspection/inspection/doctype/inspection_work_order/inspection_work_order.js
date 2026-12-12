@@ -7,6 +7,7 @@ frappe.ui.form.on("Inspection Work Order", {
 			filters: {
 				date: frm.doc.scheduled_start,
 				equipment_types: (frm.doc.equipment || []).map((r) => r.equipment_type).filter(Boolean),
+				customer: frm.doc.customer,
 			},
 		}));
 		// expired or out-of-service test equipment is not offered (BR-P4); the server checks it again on submit

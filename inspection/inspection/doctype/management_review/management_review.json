@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "title",
+  "meeting_date",
+  "venue",
+  "chair",
+  "cb1",
+  "period_from",
+  "period_to",
+  "previous_review",
+  "months_since_previous",
+  "next_review_due",
+  "attendees_section",
+  "attendees",
+  "inputs_section",
+  "inputs",
+  "minutes_section",
+  "minutes",
+  "decisions",
+  "open_decisions",
+  "approvals_section",
+  "approval_signatures",
+  "workflow_state",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "Management Review"
+  },
+  {
+   "fieldname": "meeting_date",
+   "fieldtype": "Date",
+   "label": "Meeting Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "venue",
+   "fieldtype": "Data",
+   "label": "Venue"
+  },
+  {
+   "fieldname": "chair",
+   "fieldtype": "Link",
+   "label": "Chair",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Period From",
+   "reqd": 1,
+   "description": "The day after the previous review, by default."
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Period To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "previous_review",
+   "fieldtype": "Link",
+   "label": "Previous Review",
+   "options": "Management Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "months_since_previous",
+   "fieldtype": "Int",
+   "label": "Months Since Previous Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_review_due",
+   "fieldtype": "Date",
+   "label": "Next Review Due",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "attendees_section",
+   "fieldtype": "Section Break",
+   "label": "Attendees"
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Table",
+   "label": "Attendees",
+   "options": "Meeting Attendee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inputs_section",
+   "fieldtype": "Section Break",
+   "label": "Agenda and Data"
+  },
+  {
+   "fieldname": "inputs",
+   "fieldtype": "Table",
+   "label": "Agenda",
+   "options": "Management Review Input",
+   "description": "Use Refresh Data to gather the figures for the period again."
+  },
+  {
+   "fieldname": "minutes_section",
+   "fieldtype": "Section Break",
+   "label": "Minutes and Decisions"
+  },
+  {
+   "fieldname": "minutes",
+   "fieldtype": "Text Editor",
+   "label": "Minutes"
+  },
+  {
+   "fieldname": "decisions",
+   "fieldtype": "Table",
+   "label": "Decisions",
+   "options": "Quality Meeting Decision",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "open_decisions",
+   "fieldtype": "Int",
+   "label": "Open Decisions",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "approvals_section",
+   "fieldtype": "Section Break",
+   "label": "Approvals",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "approval_signatures",
+   "fieldtype": "Table",
+   "label": "Approval Signatures",
+   "options": "Approval Signature",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "hidden": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Management Review",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Management Review",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "MR-.YYYY.-.###",
+ "title_field": "title",
+ "description": "Management review (ISO/IEC 17020 8.5), at least once every 12 months. The data for every agenda item is gathered by the system; decisions are followed up until done.",
+ "is_submittable": 1
+}

@@ -19,6 +19,10 @@ add_to_apps_screen = [
 after_install = "inspection.install.after_install"
 after_migrate = "inspection.install.after_migrate"
 
+# Phase 7: unread policies and the yearly declaration are asked for after login
+app_include_js = "/assets/inspection/js/login_prompts.js"
+extend_bootinfo = "inspection.inspection.doctype.policy_acknowledgement.policy_acknowledgement.extend_bootinfo"
+
 doctype_js = {
 	"Address": "doctype_triggers/contacts/address/address.js",
 	"Asset": "doctype_triggers/assets/asset/asset.js",
@@ -82,6 +86,12 @@ scheduler_events = {
 		"inspection.portal.send_expiry_reminders",
 		"inspection.doctype_triggers.buying.supplier.supplier.evaluation_reminders",
 		"inspection.inspection.doctype.capability_review.capability_review.review_reminder",
+		"inspection.inspection.doctype.quality_document.quality_document.review_reminders",
+		"inspection.inspection.doctype.corrective_action.corrective_action.overdue_alerts",
+		"inspection.inspection.doctype.management_review.management_review.due_alerts",
+		"inspection.inspection.doctype.risk.risk.indicator_reminders",
+		"inspection.inspection.doctype.impartiality_declaration.impartiality_declaration.yearly_reminders",
+		"inspection.inspection.doctype.company_registration.company_registration.expiry_alerts",
 	],
 	"hourly": [
 		"inspection.inspection.doctype.inspection_work_order.inspection_work_order.flag_late_reports",

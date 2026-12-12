@@ -22,7 +22,7 @@ from inspection.doc_builder import brd, planned
 
 # Phase order, the phases already built, and the green scenario file and title of each.
 ORDER = ["P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "M"]
-BUILT = {"P0", "P1", "P2", "P2b", "P3", "P4", "P5"}
+BUILT = {"P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7"}
 GS = {
 	"P0": ("0", "المرحلة 0: الأساسيات"),
 	"P1": ("1", "المرحلة 1: البيانات الأساسية للفحص"),
@@ -171,7 +171,7 @@ def build_client_test():
 	with open(os.path.join(folder, "source", "Client-Test-Guide-AR.md"), encoding="utf-8") as handle:
 		body = markdown.markdown(handle.read(), extensions=["tables"])
 	html = f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{GUIDE_STYLE}</style></head><body>{body}</body></html>'
-	path = os.path.join(folder, "Client-Test-Guide-Phases-0-5.pdf")
+	path = os.path.join(folder, "Client-Test-Guide-Phases-0-7.pdf")
 	with open(path, "wb") as handle:
 		handle.write(_pdf(html))
 	return path

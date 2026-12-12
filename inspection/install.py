@@ -279,6 +279,111 @@ def make_inspector_appraisal_template():
 	}).insert(ignore_permissions=True)
 
 
+# Records register: (record, DocType, custodian role, location, years, counted from, disposal). Edited by the
+# Quality Manager afterwards; only missing lines are added again.
+RECORD_TYPES = [
+	("Inspection certificates and reports", "Inspection Certificate", "Technical Manager", "System", 10, "The record date", "Delete electronically"),
+	("Inspection records (filled checklists)", "Inspection Record", "Technical Manager", "System", 10, "The record date", "Delete electronically"),
+	("Job orders and schedules", "Inspection Work Order", "Technical Manager", "System", 10, "The record date", "Delete electronically"),
+	("Inspection requests, quotations and contracts", "Inspection Request", "Sales Manager", "System", 10, "The record date", "Delete electronically"),
+	("Controlled documents (obsolete versions)", "Quality Document", "Quality Manager", "System archive", 5, "The document being withdrawn", "Delete electronically"),
+	("Document change requests", "Document Change Request", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Complaints and appeals", "Complaint", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Customer satisfaction surveys", "Customer Satisfaction Survey", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Nonconformity reports", "Nonconformity Report", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Corrective and preventive actions", "Corrective Action", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Calibration records", "Calibration Record", "Technical Manager", "System", 5, "The equipment being retired", "Delete electronically"),
+	("Supplier evaluations", "Supplier Evaluation", "Purchase Manager", "System", 5, "The record date", "Delete electronically"),
+	("Employee files", "Employee", "HR Manager", "System and HR cabinet", 5, "The employee leaving", "Shred"),
+	("Training records", "Training Event", "HR Manager", "System", 5, "The employee leaving", "Delete electronically"),
+	("Inspector qualifications, competencies and authorizations", "Inspector Qualification", "Technical Manager", "System", 5, "The employee leaving", "Delete electronically"),
+]
+
+
+def make_phase6_records():
+	"""Quality (1): document sign-off and change requests, and the records register."""
+	make_workflow(
+		"Quality Document Sign-off",
+		"Quality Document",
+		states=[
+			("Draft", 0, "Quality Manager", ""),
+			("Prepared", 0, "Quality Manager", "Warning"),
+			("Reviewed", 0, "General Manager", "Info"),
+			("Approved", 1, "Quality Manager", "Success"),
+			("Withdrawn", 2, "Quality Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Prepare", "Prepared", "Quality Manager", 1),
+			("Draft", "Prepare", "Prepared", "Technical Manager", 1),
+			("Draft", "Prepare", "Prepared", "Admin Officer", 1),
+			("Prepared", "Review", "Reviewed", "Quality Manager", 0),
+			("Prepared", "Review", "Reviewed", "Technical Manager", 0),
+			("Prepared", "Send Back", "Draft", "Quality Manager", 1),
+			("Prepared", "Send Back", "Draft", "Technical Manager", 1),
+			("Reviewed", "Approve", "Approved", "General Manager", 0),
+			("Reviewed", "Approve", "Approved", "Quality Manager", 0),
+			("Reviewed", "Send Back", "Draft", "General Manager", 1),
+			("Reviewed", "Send Back", "Draft", "Quality Manager", 1),
+			("Approved", "Withdraw", "Withdrawn", "Quality Manager", 1),
+		],
+	)
+	make_workflow(
+		"Document Change Approval",
+		"Document Change Request",
+		states=[
+			("Draft", 0, "Employee", ""),
+			("Pending Approval", 0, "Quality Manager", "Warning"),
+			("Approved", 1, "Quality Manager", "Success"),
+			("Rejected", 0, "Quality Manager", "Danger"),
+		],
+		transitions=[
+			*[("Draft", "Send for Approval", "Pending Approval", role, 1) for role in (
+				"Employee", "Technical Manager", "Quality Manager", "Admin Officer", "Senior Inspection Engineer")],
+			("Pending Approval", "Approve", "Approved", "Quality Manager", 0),
+			("Pending Approval", "Approve", "Approved", "General Manager", 0),
+			("Pending Approval", "Reject", "Rejected", "Quality Manager", 1),
+			("Pending Approval", "Reject", "Rejected", "General Manager", 1),
+			("Pending Approval", "Send Back", "Draft", "Quality Manager", 1),
+			("Rejected", "Send Back", "Draft", "Quality Manager", 1),
+		],
+	)
+	make_record_types()
+
+
+def make_phase7_records():
+	"""Quality (2): the yearly audit plan and the management review minutes are prepared by the Quality Manager and
+	approved by the General Manager."""
+	for name, doctype in (("Internal Audit Plan Approval", "Internal Audit Plan"),
+						  ("Management Review Approval", "Management Review")):
+		make_workflow(
+			name,
+			doctype,
+			states=[
+				("Draft", 0, "Quality Manager", ""),
+				("Prepared", 0, "General Manager", "Warning"),
+				("Approved", 1, "General Manager", "Success"),
+			],
+			transitions=[
+				("Draft", "Prepare", "Prepared", "Quality Manager", 1),
+				("Prepared", "Approve", "Approved", "General Manager", 0),
+				("Prepared", "Send Back", "Draft", "General Manager", 1),
+				("Prepared", "Send Back", "Draft", "Quality Manager", 1),
+			],
+		)
+
+
+def make_record_types():
+	for record, doctype, role, location, years, starts, disposal in RECORD_TYPES:
+		if frappe.db.exists("Record Type", record) or not frappe.db.exists("Role", role):
+			continue
+		frappe.get_doc({
+			"doctype": "Record Type", "record_name": record,
+			"record_doctype": doctype if frappe.db.exists("DocType", doctype) else None,
+			"custodian": role, "storage_location": location, "retention_years": years,
+			"retention_starts": starts, "disposal_method": disposal,
+		}).insert(ignore_permissions=True)
+
+
 def give_permission(doctype, role, rights):
 	"""Add a role's rights on a standard DocType (Custom DocPerm), once."""
 	from frappe.permissions import add_permission, update_permission_property
@@ -299,6 +404,8 @@ def after_migrate():
 	make_phase2_records()
 	make_phase4_records()
 	make_phase5_records()
+	make_phase6_records()
+	make_phase7_records()
 	backfill_department_short_codes()
 	make_home_dashboard()
 

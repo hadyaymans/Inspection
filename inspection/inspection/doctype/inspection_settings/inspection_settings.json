@@ -25,7 +25,18 @@
   "storage_cb",
   "storage_max_humidity",
   "people_section",
-  "qualification_pass_score"
+  "qualification_pass_score",
+  "quality_section",
+  "document_review_months",
+  "review_notice_days",
+  "quality_cb",
+  "obsolete_archive_years",
+  "survey_dissatisfied_below",
+  "audit_section",
+  "management_review_months",
+  "management_review_notice_days",
+  "audit_cb",
+  "registration_notice_days"
  ],
  "fields": [
   {
@@ -129,13 +140,13 @@
   {
    "fieldname": "storage_min_temp",
    "fieldtype": "Float",
-   "label": "Minimum Temperature (\u00b0C)",
+   "label": "Minimum Temperature (°C)",
    "default": "15"
   },
   {
    "fieldname": "storage_max_temp",
    "fieldtype": "Float",
-   "label": "Maximum Temperature (\u00b0C)",
+   "label": "Maximum Temperature (°C)",
    "default": "30"
   },
   {
@@ -159,11 +170,79 @@
    "label": "Qualification Pass Score (%)",
    "default": "76",
    "description": "Lowest average supervised-job score with which a trainee may be recommended Qualified."
+  },
+  {
+   "fieldname": "quality_section",
+   "fieldtype": "Section Break",
+   "label": "Quality"
+  },
+  {
+   "fieldname": "document_review_months",
+   "fieldtype": "Int",
+   "label": "Review Documents Every (Months)",
+   "default": "12",
+   "non_negative": 1,
+   "description": "Default for a new controlled document; each document can set its own."
+  },
+  {
+   "fieldname": "review_notice_days",
+   "fieldtype": "Int",
+   "label": "Review Notice (Days Before)",
+   "default": "30",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "quality_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "obsolete_archive_years",
+   "fieldtype": "Int",
+   "label": "Archive Obsolete Documents (Years)",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "survey_dissatisfied_below",
+   "fieldtype": "Percent",
+   "label": "Survey: Dissatisfied Below (%)",
+   "default": "60"
+  },
+  {
+   "fieldname": "audit_section",
+   "fieldtype": "Section Break",
+   "label": "Audit, Risk and Impartiality (Phase 7)"
+  },
+  {
+   "fieldname": "management_review_months",
+   "fieldtype": "Int",
+   "label": "Management Review Every (Months)",
+   "default": "12",
+   "non_negative": 1,
+   "description": "ISO/IEC 17020 8.5: at least once every 12 months."
+  },
+  {
+   "fieldname": "management_review_notice_days",
+   "fieldtype": "Int",
+   "label": "Remind Before Management Review Is Due (Days)",
+   "default": "30",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "audit_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "registration_notice_days",
+   "fieldtype": "Int",
+   "label": "Alert Before a Company Registration Expires (Days)",
+   "default": "60",
+   "non_negative": 1
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Settings",

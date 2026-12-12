@@ -7,17 +7,21 @@
  "field_order": [
   "employee",
   "employee_name",
+  "party_type",
   "customer",
+  "supplier",
+  "relationship",
   "cb1",
   "declared_on",
   "valid_to",
-  "reason"
+  "reason",
+  "declaration"
  ],
  "fields": [
   {
    "fieldname": "employee",
    "fieldtype": "Link",
-   "label": "Inspector",
+   "label": "Employee",
    "options": "Employee",
    "reqd": 1,
    "in_list_view": 1,
@@ -32,13 +36,41 @@
    "read_only": 1
   },
   {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "With",
+   "options": "Customer\nSupplier",
+   "default": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "customer",
    "fieldtype": "Link",
    "label": "Customer",
    "options": "Customer",
-   "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "depends_on": "eval:doc.party_type=='Customer'",
+   "mandatory_depends_on": "eval:doc.party_type=='Customer'"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier / Subcontractor",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "depends_on": "eval:doc.party_type=='Supplier'",
+   "mandatory_depends_on": "eval:doc.party_type=='Supplier'"
+  },
+  {
+   "fieldname": "relationship",
+   "fieldtype": "Select",
+   "label": "Relationship",
+   "options": "\nFamily\nFinancial Interest\nFormer Employment\nBusiness\nOther",
+   "in_list_view": 1
   },
   {
    "fieldname": "cb1",
@@ -62,10 +94,17 @@
    "fieldtype": "Small Text",
    "label": "Reason",
    "reqd": 1
+  },
+  {
+   "fieldname": "declaration",
+   "fieldtype": "Link",
+   "label": "From Declaration",
+   "options": "Impartiality Declaration",
+   "read_only": 1
   }
  ],
  "links": [],
- "modified": "2026-12-12 21:30:00.000000",
+ "modified": "2026-12-14 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspector Conflict of Interest",
@@ -130,6 +169,12 @@
    "read": 1,
    "create": 1,
    "report": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "if_owner": 1
   }
  ],
  "sort_field": "modified",
@@ -139,5 +184,6 @@
  "autoname": "COI-.#####",
  "naming_rule": "Expression (old style)",
  "title_field": "employee_name",
- "show_title_field_in_link": 0
+ "show_title_field_in_link": 0,
+ "description": "Relationships register: family, financial or business ties of an employee with a client or a subcontractor (ISO/IEC 17020 4.1). A tie with a client keeps the employee off that client's jobs."
 }

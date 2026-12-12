@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "employee",
+  "employee_name",
+  "department",
+  "user",
+  "cb1",
+  "year",
+  "declared_on",
+  "statements_section",
+  "confidentiality",
+  "impartiality",
+  "no_pressure",
+  "will_report",
+  "relationships_section",
+  "has_relationships",
+  "relationships",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "fetch_from": "employee.department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "fetch_from": "employee.user_id",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "declared_on",
+   "fieldtype": "Date",
+   "label": "Declared On",
+   "default": "Today",
+   "read_only": 1
+  },
+  {
+   "fieldname": "statements_section",
+   "fieldtype": "Section Break",
+   "label": "I declare that"
+  },
+  {
+   "fieldname": "confidentiality",
+   "fieldtype": "Check",
+   "label": "I will keep all information obtained from clients and inspections confidential, unless the law or the client allows otherwise."
+  },
+  {
+   "fieldname": "impartiality",
+   "fieldtype": "Check",
+   "label": "I will judge only by the evidence and will not let any commercial, financial or other pressure affect my results."
+  },
+  {
+   "fieldname": "no_pressure",
+   "fieldtype": "Check",
+   "label": "I am not under any pressure, and I hold no interest that could affect my work, other than what I list below."
+  },
+  {
+   "fieldname": "will_report",
+   "fieldtype": "Check",
+   "label": "I will tell the Quality Manager at once about any new relationship or pressure."
+  },
+  {
+   "fieldname": "relationships_section",
+   "fieldtype": "Section Break",
+   "label": "Relationships"
+  },
+  {
+   "fieldname": "has_relationships",
+   "fieldtype": "Select",
+   "label": "Do you have a family, financial or business relationship with a client or subcontractor?",
+   "options": "No\nYes",
+   "default": "No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "relationships",
+   "fieldtype": "Table",
+   "label": "Relationships",
+   "options": "Impartiality Declaration Relationship",
+   "depends_on": "eval:doc.has_relationships=='Yes'"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Impartiality Declaration",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Impartiality Declaration",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "print": 1,
+   "if_owner": 1
+  }
+ ],
+ "autoname": "format:DEC-{year}-{employee}",
+ "title_field": "employee_name",
+ "description": "The yearly confidentiality and impartiality declaration of every employee (ISO/IEC 17020 4.1, 4.2). Relationships declared here go to the relationships register and bar the inspector from that client's work.",
+ "is_submittable": 1
+}

@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "topic",
+  "iso_ref",
+  "data_summary",
+  "discussion"
+ ],
+ "fields": [
+  {
+   "fieldname": "topic",
+   "fieldtype": "Data",
+   "label": "Topic",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "iso_ref",
+   "fieldtype": "Data",
+   "label": "Clause",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "data_summary",
+   "fieldtype": "Small Text",
+   "label": "Data",
+   "in_list_view": 1,
+   "columns": 4,
+   "description": "Filled by the system; can be completed by hand."
+  },
+  {
+   "fieldname": "discussion",
+   "fieldtype": "Small Text",
+   "label": "Discussion",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Management Review Input",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

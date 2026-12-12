@@ -150,12 +150,13 @@ frappe.ui.form.on("Inspection Request", {
 
 	schedule_dialog(frm) {
 		frappe.call(IR_METHOD + "get_schedule_defaults", { request: frm.doc.name }).then(({ message }) => {
-			// only inspectors authorized for this request's equipment on the start date and not on leave (BR-P5)
+			// only inspectors authorized for this request's equipment on the start date, not on leave (BR-P5), with no tie to the client (BR-P7)
 			const inspector_query = () => ({
 				query: "inspection.inspection.doctype.inspector_authorization.inspector_authorization.inspector_query",
 				filters: {
 					date: (d && d.get_value("start_all")) || message.start,
 					equipment_types: [...new Set(message.rows.map((r) => r.equipment_type).filter(Boolean))],
+					customer: frm.doc.customer,
 				},
 			});
 			const d = new frappe.ui.Dialog({

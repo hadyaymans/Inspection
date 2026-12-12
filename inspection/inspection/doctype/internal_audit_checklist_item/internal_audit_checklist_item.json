@@ -1,0 +1,75 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "iso_clause",
+  "question",
+  "evidence",
+  "result",
+  "finding",
+  "nonconformity"
+ ],
+ "fields": [
+  {
+   "fieldname": "iso_clause",
+   "fieldtype": "Link",
+   "label": "Clause",
+   "options": "ISO Clause",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "What is checked",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Small Text",
+   "label": "Evidence Seen",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "\nConforming\nNonconformity\nObservation\nNot Audited",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "finding",
+   "fieldtype": "Small Text",
+   "label": "Finding",
+   "in_list_view": 1,
+   "columns": 2,
+   "mandatory_depends_on": "eval:['Nonconformity','Observation'].includes(doc.result)"
+  },
+  {
+   "fieldname": "nonconformity",
+   "fieldtype": "Link",
+   "label": "Nonconformity",
+   "options": "Nonconformity Report",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Internal Audit Checklist Item",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

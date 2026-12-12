@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "audit_plan",
+  "plan_item",
+  "department",
+  "audited_process",
+  "iso_standard",
+  "cb1",
+  "audit_date",
+  "auditor",
+  "auditor_name",
+  "auditee",
+  "auditee_name",
+  "checklist_section",
+  "checklist",
+  "report_section",
+  "nonconformities",
+  "observations",
+  "cb2",
+  "conforming",
+  "strengths",
+  "conclusion",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "audit_plan",
+   "fieldtype": "Link",
+   "label": "Audit Plan",
+   "options": "Internal Audit Plan",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plan_item",
+   "fieldtype": "Data",
+   "label": "Plan Row",
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department Audited",
+   "options": "Department",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "audited_process",
+   "fieldtype": "Data",
+   "label": "Process / Area"
+  },
+  {
+   "fieldname": "iso_standard",
+   "fieldtype": "Link",
+   "label": "Standard",
+   "options": "ISO Standard",
+   "default": "ISO 17020:2012"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "audit_date",
+   "fieldtype": "Date",
+   "label": "Audit Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "label": "Auditor",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auditor_name",
+   "fieldtype": "Data",
+   "label": "Auditor Name",
+   "fetch_from": "auditor.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "auditee",
+   "fieldtype": "Link",
+   "label": "Auditee",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "auditee_name",
+   "fieldtype": "Data",
+   "label": "Auditee Name",
+   "fetch_from": "auditee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "Checklist"
+  },
+  {
+   "fieldname": "checklist",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "options": "Internal Audit Checklist Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "report_section",
+   "fieldtype": "Section Break",
+   "label": "Report"
+  },
+  {
+   "fieldname": "nonconformities",
+   "fieldtype": "Int",
+   "label": "Nonconformities",
+   "read_only": 1
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Int",
+   "label": "Observations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conforming",
+   "fieldtype": "Int",
+   "label": "Conforming",
+   "read_only": 1
+  },
+  {
+   "fieldname": "strengths",
+   "fieldtype": "Small Text",
+   "label": "Strengths"
+  },
+  {
+   "fieldname": "conclusion",
+   "fieldtype": "Small Text",
+   "label": "Conclusion",
+   "description": "Needed before submitting."
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Internal Audit",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Internal Audit",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "IA-.YYYY.-.#####",
+ "title_field": "department",
+ "description": "One audit: checklist, evidence and findings. Submitting it raises a nonconformity report for every nonconformity found.",
+ "is_submittable": 1
+}

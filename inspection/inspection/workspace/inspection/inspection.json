@@ -1,7 +1,7 @@
 {
  "app": "inspection",
  "charts": [],
- "content": "[{\"id\": \"idashlink1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Inspection Dashboard Link\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspector Today\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Certificate\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Behind the Scenes\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"c40\", \"type\": \"card\", \"data\": {\"card_name\": \"Client Portal\", \"col\": 4}}, {\"id\": \"c41\", \"type\": \"card\", \"data\": {\"card_name\": \"Test Equipment\", \"col\": 4}}, {\"id\": \"c42\", \"type\": \"card\", \"data\": {\"card_name\": \"Suppliers and Purchasing\", \"col\": 4}}, {\"id\": \"c43\", \"type\": \"card\", \"data\": {\"card_name\": \"Capability\", \"col\": 4}}, {\"id\": \"peoplecard1\", \"type\": \"card\", \"data\": {\"card_name\": \"People\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"idashlink1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Inspection Dashboard Link\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspector Today\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Certificate\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Behind the Scenes\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"c40\", \"type\": \"card\", \"data\": {\"card_name\": \"Client Portal\", \"col\": 4}}, {\"id\": \"c41\", \"type\": \"card\", \"data\": {\"card_name\": \"Test Equipment\", \"col\": 4}}, {\"id\": \"c42\", \"type\": \"card\", \"data\": {\"card_name\": \"Suppliers and Purchasing\", \"col\": 4}}, {\"id\": \"c43\", \"type\": \"card\", \"data\": {\"card_name\": \"Capability\", \"col\": 4}}, {\"id\": \"peoplecard1\", \"type\": \"card\", \"data\": {\"card_name\": \"People\", \"col\": 4}}, {\"id\": \"qualitycard1\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality\", \"col\": 4}}, {\"id\": \"auditriskcard1\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit, Risk and Impartiality\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-12-08 00:00:00.000000",
  "custom_blocks": [
   {
@@ -580,6 +580,198 @@
   },
   {
    "hidden": 0,
+   "label": "Quality",
+   "link_count": 8,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Quality Document",
+   "link_count": 0,
+   "link_to": "Quality Document",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Document Change Request",
+   "link_count": 0,
+   "link_to": "Document Change Request",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Document Master List",
+   "link_count": 0,
+   "link_to": "Document Master List",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Record Type",
+   "link_count": 0,
+   "link_to": "Record Type",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Complaint",
+   "link_count": 0,
+   "link_to": "Complaint",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Customer Satisfaction Survey",
+   "link_count": 0,
+   "link_to": "Customer Satisfaction Survey",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Nonconformity Report",
+   "link_count": 0,
+   "link_to": "Nonconformity Report",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Corrective Action",
+   "link_count": 0,
+   "link_to": "Corrective Action",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Audit, Risk and Impartiality",
+   "link_count": 12,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Internal Audit Plan",
+   "link_count": 0,
+   "link_to": "Internal Audit Plan",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Internal Audit",
+   "link_count": 0,
+   "link_to": "Internal Audit",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Management Review",
+   "link_count": 0,
+   "link_to": "Management Review",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Risk Register",
+   "link_count": 0,
+   "link_to": "Risk",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Risk Matrix",
+   "link_count": 0,
+   "link_to": "Risk Matrix",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Impartiality Declaration",
+   "link_count": 0,
+   "link_to": "Impartiality Declaration",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Relationships Register",
+   "link_count": 0,
+   "link_to": "Inspector Conflict of Interest",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Staff Declarations",
+   "link_count": 0,
+   "link_to": "Staff Declarations",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Surprise Visit",
+   "link_count": 0,
+   "link_to": "Surprise Visit",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Impartiality Committee Meeting",
+   "link_count": 0,
+   "link_to": "Impartiality Committee Meeting",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Policy Acknowledgement",
+   "link_count": 0,
+   "link_to": "Policy Acknowledgement",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
+   "label": "Company Registration",
+   "link_count": 0,
+   "link_to": "Company Registration",
+   "link_type": "DocType",
+   "type": "Link",
+   "is_query_report": 0
+  },
+  {
+   "hidden": 0,
    "label": "Setup",
    "link_count": 18,
    "type": "Card Break"
@@ -729,7 +921,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

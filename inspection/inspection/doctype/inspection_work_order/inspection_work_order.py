@@ -13,7 +13,11 @@ from frappe.utils import add_days, get_datetime, getdate, now_datetime, today
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
 )
-from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized, on_leave
+from inspection.inspection.doctype.inspector_authorization.inspector_authorization import (
+	is_authorized,
+	on_leave,
+	suggest_replacements,
+)
 from inspection.inspection.doctype.inspector_conflict_of_interest.inspector_conflict_of_interest import (
 	has_conflict,
 )
@@ -101,7 +105,12 @@ class InspectionWorkOrder(Document):
 				frappe.throw(_("{0} is on approved leave ({1}) during this job.").format(label, leave))
 			conflict = has_conflict(inspector.employee, self.customer, on_date)
 			if conflict:
-				frappe.throw(_("{0} has a declared conflict of interest with this customer ({1}).").format(label, conflict))
+				others = suggest_replacements(self.customer, on_date, {r.equipment_type for r in self.equipment},
+											  exclude=[i.employee for i in self.inspectors])
+				hint = (_(" Available instead: {0}.").format(", ".join(others)) if others
+						else _(" No other authorized inspector is free that day."))
+				frappe.throw(_("{0} has a declared relationship with this customer ({1}) and may not inspect for them.").format(
+					label, conflict) + hint)
 			for row in self.equipment:
 				if not is_authorized(
 					inspector.employee, row.equipment_type, row.inspection_method, row.inspection_type, on_date

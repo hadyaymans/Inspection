@@ -1,0 +1,323 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "register_type",
+  "title",
+  "category",
+  "department",
+  "cb1",
+  "status",
+  "identified_on",
+  "risk_owner",
+  "risk_owner_name",
+  "description_section",
+  "source",
+  "consequence",
+  "rating_section",
+  "likelihood",
+  "impact",
+  "cb2",
+  "score",
+  "level",
+  "treatment_section",
+  "treatment",
+  "due_date",
+  "cb3",
+  "residual_likelihood",
+  "residual_impact",
+  "residual_score",
+  "treatment_plan",
+  "indicator_section",
+  "indicator",
+  "indicator_direction",
+  "target",
+  "cb4",
+  "last_reading",
+  "next_review_date",
+  "readings"
+ ],
+ "fields": [
+  {
+   "fieldname": "register_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Risk\nOpportunity",
+   "default": "Risk",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Impartiality\nConfidentiality\nOperational\nHealth and Safety\nFinancial\nLegal and Compliance\nResources\nOther",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nUnder Treatment\nMonitoring\nClosed",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "identified_on",
+   "fieldtype": "Date",
+   "label": "Identified On",
+   "default": "Today"
+  },
+  {
+   "fieldname": "risk_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "risk_owner_name",
+   "fieldtype": "Data",
+   "label": "Owner Name",
+   "fetch_from": "risk_owner.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Small Text",
+   "label": "Source / Cause"
+  },
+  {
+   "fieldname": "consequence",
+   "fieldtype": "Small Text",
+   "label": "Consequence"
+  },
+  {
+   "fieldname": "rating_section",
+   "fieldtype": "Section Break",
+   "label": "Rating (3 x 3)"
+  },
+  {
+   "fieldname": "likelihood",
+   "fieldtype": "Select",
+   "label": "Likelihood",
+   "options": "1\n2\n3",
+   "default": "1",
+   "reqd": 1,
+   "description": "1 unlikely, 2 possible, 3 likely"
+  },
+  {
+   "fieldname": "impact",
+   "fieldtype": "Select",
+   "label": "Impact",
+   "options": "1\n2\n3",
+   "default": "1",
+   "reqd": 1,
+   "description": "1 minor, 2 moderate, 3 major"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "options": "Low\nMedium\nHigh",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "1-2 Low, 3-4 Medium, 6-9 High"
+  },
+  {
+   "fieldname": "treatment_section",
+   "fieldtype": "Section Break",
+   "label": "Treatment"
+  },
+  {
+   "fieldname": "treatment",
+   "fieldtype": "Select",
+   "label": "Treatment",
+   "options": "\nAccept\nReduce\nAvoid\nTransfer\nExploit\nEnhance\nShare"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residual_likelihood",
+   "fieldtype": "Select",
+   "label": "Likelihood After Treatment",
+   "options": "\n1\n2\n3"
+  },
+  {
+   "fieldname": "residual_impact",
+   "fieldtype": "Select",
+   "label": "Impact After Treatment",
+   "options": "\n1\n2\n3"
+  },
+  {
+   "fieldname": "residual_score",
+   "fieldtype": "Int",
+   "label": "Score After Treatment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "treatment_plan",
+   "fieldtype": "Small Text",
+   "label": "Treatment Plan"
+  },
+  {
+   "fieldname": "indicator_section",
+   "fieldtype": "Section Break",
+   "label": "Quarterly Indicator"
+  },
+  {
+   "fieldname": "indicator",
+   "fieldtype": "Data",
+   "label": "Indicator",
+   "description": "e.g. Late reports per quarter"
+  },
+  {
+   "fieldname": "indicator_direction",
+   "fieldtype": "Select",
+   "label": "Better When",
+   "options": "Lower\nHigher",
+   "default": "Lower"
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Float",
+   "label": "Target"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_reading",
+   "fieldtype": "Data",
+   "label": "Last Reading",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_review_date",
+   "fieldtype": "Date",
+   "label": "Next Review"
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings",
+   "options": "Risk Indicator Reading"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Risk",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Technical Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "RSK-.#####",
+ "title_field": "title",
+ "search_fields": "title,category",
+ "show_title_field_in_link": 1,
+ "description": "Risks and opportunities (ISO/IEC 17020 4.1.3, 8.5.2): rated on a 3x3 matrix, treated, and followed by an indicator every quarter."
+}

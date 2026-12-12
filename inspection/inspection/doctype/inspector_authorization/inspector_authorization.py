@@ -4,6 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import cint, getdate, today
 
 from inspection.inspection.doctype.inspector_competency.inspector_competency import _covers, find_competency
+from inspection.inspection.doctype.inspector_conflict_of_interest.inspector_conflict_of_interest import has_conflict
 from inspection.inspection.doctype.inspector_qualification.inspector_qualification import find_qualification
 
 
@@ -104,8 +105,17 @@ def inspector_query(doctype, txt, searchfield, start, page_len, filters):
 			continue
 		if equipment_types and not all(is_authorized(r.name, e, on_date=on_date) for e in equipment_types):
 			continue
+		if filters.get("customer") and has_conflict(r.name, filters.customer, on_date):
+			continue
 		result.append((r.name, r.employee_name))
 	return result[cint(start): cint(start) + cint(page_len)]
+
+
+def suggest_replacements(customer, on_date, equipment_types, exclude=(), limit=3):
+	"""Names of inspectors who could take the job instead: authorized, available, and with no tie to the client."""
+	rows = inspector_query("Employee", "", "name", 0, 50,
+						   {"date": str(getdate(on_date)), "equipment_types": list(equipment_types), "customer": customer})
+	return [name for emp, name in rows if emp not in set(exclude)][:limit]
 
 
 def authorization_expiry_alerts():

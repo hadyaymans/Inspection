@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "department",
+  "audited_process",
+  "iso_clauses",
+  "planned_date",
+  "auditor",
+  "auditor_name",
+  "auditee",
+  "auditee_name",
+  "status",
+  "internal_audit"
+ ],
+ "fields": [
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department Audited",
+   "options": "Department",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "audited_process",
+   "fieldtype": "Data",
+   "label": "Process / Area",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "iso_clauses",
+   "fieldtype": "Data",
+   "label": "ISO Clauses",
+   "description": "e.g. 7.1, 7.4, 8.3"
+  },
+  {
+   "fieldname": "planned_date",
+   "fieldtype": "Date",
+   "label": "Planned Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "label": "Auditor",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auditor_name",
+   "fieldtype": "Data",
+   "label": "Auditor Name",
+   "fetch_from": "auditor.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "auditee",
+   "fieldtype": "Link",
+   "label": "Auditee (Head of Area)",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auditee_name",
+   "fieldtype": "Data",
+   "label": "Auditee Name",
+   "fetch_from": "auditee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nNotified\nDone",
+   "default": "Planned",
+   "in_list_view": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "internal_audit",
+   "fieldtype": "Link",
+   "label": "Audit",
+   "options": "Internal Audit",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Internal Audit Plan Item",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}
