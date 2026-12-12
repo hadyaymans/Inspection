@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspection System — Progress Report</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; color: #1d2330; line-height: 1.45; }
+h1 { font-size: 22pt; margin: 0 0 4px; color: #12355b; }
+.sub { color: #5a6577; font-size: 10.5pt; margin-bottom: 18px; }
+h2 { font-size: 13.5pt; color: #12355b; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 14px 0 4px; color: #23466e; page-break-after: avoid; }
+p { margin: 4px 0 8px; }
+ul { margin: 3px 0 8px 18px; padding: 0; } li { margin: 2px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #c9d1dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #eaf0f7; font-weight: bold; }
+.done { color: #1b7a3a; font-weight: bold; } .next { color: #b06a00; font-weight: bold; } .plan { color: #6b7380; }
+.kpis { display: flex; gap: 10px; margin: 10px 0 6px; }
+.kpi { flex: 1; border: 1px solid #c9d1dc; border-radius: 6px; padding: 8px 10px; background: #f6f8fb; }
+.kpi b { display: block; font-size: 17pt; color: #12355b; }
+.kpi span { font-size: 8.5pt; color: #5a6577; }
+.flow { font-size: 9.5pt; background: #f6f8fb; border-left: 4px solid #12355b; padding: 7px 10px; margin: 6px 0 10px; }
+.note { font-size: 9pt; color: #5a6577; }
+.pb { page-break-before: always; }
+</style></head><body>
+
+<h1>Inspection Management System</h1>
+<div class="sub">Progress report: what has been built so far (Phases 0, 1 and 2) &nbsp;·&nbsp; 10 December 2026<br>
+Platform: Frappe v16 / ERPNext custom app <b>inspection</b> &nbsp;·&nbsp; Test site: inspection.erpnext.cloud</div>
+
+<h2>1. Summary</h2>
+<p>The system is being built in ten phases (0 to 9) plus a data-migration track, following the business requirements (BR) documents. The first three phases are finished and tested on the test site. Together they cover the core of the business: a client request can now go all the way to an approved certificate, sent to the client by email, and then an invoice.</p>
+<div class="kpis">
+ <div class="kpi"><b>3 of 10</b><span>phases finished (0, 1, 2)</span></div>
+ <div class="kpi"><b>39</b><span>DocTypes (screens and tables) in the app</span></div>
+ <div class="kpi"><b>48</b><span>automated tests (17 + 17 + 14)</span></div>
+ <div class="kpi"><b>0</b><span>failures in the green scenarios for phases 0–2</span></div>
+</div>
+
+<table>
+<tr><th style="width:9%">Phase</th><th style="width:33%">Title</th><th style="width:14%">Status</th><th>Goal</th></tr>
+<tr><td>0</td><td>Foundations</td><td class="done">Done</td><td>Roles, numbering, approval workflow, signatures, delegation, bilingual printing.</td></tr>
+<tr><td>1</td><td>Inspection master data</td><td class="done">Done</td><td>All lists a job order picks from: equipment types, methods, standards, checklists, client equipment, inspector authorizations.</td></tr>
+<tr><td>2</td><td>Request to certificate</td><td class="done">Done</td><td>From the client's call to the certificate and the invoice.</td></tr>
+<tr><td>3</td><td>Client portal</td><td class="next">Next</td><td>Clients log in to see and download certificates and request inspections.</td></tr>
+<tr><td>4</td><td>Equipment, suppliers, purchasing</td><td class="plan">Planned</td><td>Calibration, approved suppliers, capability check; independence rule for type C.</td></tr>
+<tr><td>5</td><td>People and competence</td><td class="plan">Planned</td><td>Full staff cycle: qualification, training, authorization.</td></tr>
+<tr><td>6</td><td>Quality I</td><td class="plan">Planned</td><td>ISO 17020 documents, records, complaints, corrective actions.</td></tr>
+<tr><td>7</td><td>Quality II</td><td class="plan">Planned</td><td>Internal audit, risk, impartiality and confidentiality.</td></tr>
+<tr><td>8</td><td>Plans, performance, finance</td><td class="plan">Planned</td><td>Targets against plan; closing the financial cycle.</td></tr>
+<tr><td>9</td><td>Advanced goals</td><td class="plan">Planned</td><td>Later improvements, each studied separately first.</td></tr>
+<tr><td>M</td><td>Data migration</td><td class="plan">Planned</td><td>Move data from the old system; runs alongside phases 1–3.</td></tr>
+</table>
+
+<h2>2. Phase 0 — Foundations</h2>
+<p>The rules every screen in the system follows: who does what, who signs, and how documents print.</p>
+<ul>
+ <li><b>Roles:</b> General Manager, Technical Manager, Quality Manager, Senior Inspection Engineer, Inspector, Admin Officer, Internal Auditor, plus portal roles for clients and subcontractors. Sales, accounts, purchasing and HR roles come from ERPNext/HRMS.</li>
+ <li><b>Automatic numbering</b> on every document; the number cannot be edited.</li>
+ <li><b>Approval workflow:</b> Draft → Preparation → Review → Approval. No step can be skipped, and a signed document cannot be changed (corrections go back to draft before approval, or through a formal amendment after it).</li>
+ <li><b>In-system signatures:</b> the system records who signed, their job title, and the date and time. Uploaded signature images have their white background and margins removed automatically, so they print clean and at a fixed size. Each approval keeps the signature as it was at signing time.</li>
+ <li><b>Delegation:</b> a manager can delegate a role to someone for a set period. The signature shows "on behalf of". Delegation is limited to allowed roles (never system administration), and a delegate may not review or approve a document written by the person who delegated to them.</li>
+ <li><b>Printing</b> in Arabic and English, with the form code, issue and revision number and page number on every page.</li>
+ <li><b>Audit trail:</b> every change is recorded and can be traced.</li>
+</ul>
+
+<h2>3. Phase 1 — Inspection master data</h2>
+<p>Everything a job order picks from, so a new equipment type can be added without a programmer.</p>
+<ul>
+ <li>Clients with a <b>project code</b>, their sites (addresses of type "Site", which inherit the project code automatically) and contacts.</li>
+ <li>Inspection services and prices; inspection types (design, initial, periodic, …) and inspection methods.</li>
+ <li>Equipment categories and types, each with its own attributes (for example, safe working load for a crane).</li>
+ <li>Reference standards with acceptance limits (minimum and maximum), accreditation bodies, ISO standards and clauses.</li>
+ <li>Inspection procedures and checklist templates, with versioning and approval. Only approved versions can be used, and a job order stays on the checklist version it started with.</li>
+ <li>Client equipment register: serial, model, last and next inspection.</li>
+ <li>Company test equipment (as Assets by category, e.g. Load Cell) with calibration status. Methods require a <i>category</i> of test equipment, not a specific device.</li>
+ <li>Inspector competency and authorization: what each inspector may inspect, and until when, with daily expiry alerts.</li>
+ <li>Choosing an equipment type brings in the method, standard and checklist automatically.</li>
+ <li>Codes are locked after saving; mistakes are fixed with Rename, which updates every linked document (accreditation bodies, equipment types, inspection types, methods, reference standards).</li>
+ <li>A workspace and a grouped sidebar: Operations, Approvals, Setup (including Departments), Clients &amp; Equipment, Inspection Setup, Inspectors.</li>
+</ul>
+
+<h2>4. Phase 2 — From request to certificate</h2>
+<p>The heart of the system and the source of revenue.</p>
+<div class="flow"><b>Workflow:</b> Inspection request (phone / email) → Technical review (service order) → Quotation → Client LPO → Sales order → Scheduling → Job order → On-site record → Checklist per equipment → Review → Approval → Certificate (safe) or Report (unsafe) with QR code → Email to client → Invoice</div>
+
+<h3>Request, quotation and sales order</h3>
+<ul>
+ <li>Inspection request with equipment lines. The Technical Manager sets the technical scope (inspection type per item); the request then becomes a service order and is locked.</li>
+ <li>The quotation is generated from the service order: one line per equipment, validity from settings, mandatory 15% VAT. New versions are made with Amend (-1, -2).</li>
+ <li>A sales order cannot be saved without the client's LPO number and date.</li>
+ <li>Formal change requests when the client changes the order; a change with a price difference must link to the amended quotation before approval.</li>
+</ul>
+
+<h3>Scheduling and job orders</h3>
+<ul>
+ <li>Job orders only after a sales order, with exactly one lead inspector; the current approved checklist is linked automatically.</li>
+ <li>Calendar view of inspector schedules. Scheduling closer than the minimum days in settings is refused.</li>
+ <li>The system refuses an inspector who is not authorized for the equipment, is already booked at the same time, or has a registered conflict of interest (type A rule).</li>
+ <li>The system refuses test equipment whose calibration has expired or that is out of service.</li>
+</ul>
+
+<h3>Inspection record and results</h3>
+<ul>
+ <li>The inspector records results, measurements and photos per checklist item. Mandatory items and photos must be filled before sending for review.</li>
+ <li>The result is computed: any fail, grade D, or measurement outside the limits = <b>Unsafe</b>. Only the Technical Manager can override it, with a written reason.</li>
+ <li>Inspector, reviewer and approver must be three different people.</li>
+</ul>
+
+<h3>Certificate and report</h3>
+<ul>
+ <li>Safe → certificate <b>CERT-YYYY-#####</b>; Unsafe → report <b>RPT-YYYY-#####</b>. Validity of 1, 3, 6 or 12 months.</li>
+ <li>QR code linking to a public <b>/verify-certificate</b> page where anyone can check that a certificate is genuine.</li>
+ <li>Automatic email to the request's contact (or the client). If no outgoing email is set up, a comment is added and approval is not blocked.</li>
+ <li>Approved certificates cannot be edited. A correction is issued as a new certificate that supersedes the old one; certificates can also be withdrawn.</li>
+ <li>Approval updates the client equipment: last inspection, next inspection and current certificate.</li>
+</ul>
+
+<h3>Deadlines, invoicing and reports</h3>
+<ul>
+ <li>48-hour final report deadline, counted in <b>working hours</b> (company holiday list and working day in settings) from when the inspector closes the site visit. Late reports are flagged every hour and the Technical Manager is alerted.</li>
+ <li>Expired certificates are marked "Expired" daily.</li>
+ <li>A sales invoice can only be made after all job orders of the request are finished and certified.</li>
+ <li><b>Job Order Register</b>: the Technical Manager sees it without prices; Sales, Accounts and the General Manager see amounts.</li>
+ <li><b>Inspector Performance</b> report.</li>
+</ul>
+
+<h2>5. Decisions taken</h2>
+<table>
+<tr><th style="width:32%">Topic</th><th>Decision</th></tr>
+<tr><td>Site result vs. certificate result</td><td>One result: "Fit/Unfit" on site is the same as "Safe/Unsafe". Safe gives a certificate, Unsafe gives a report.</td></tr>
+<tr><td>Review and approval</td><td>Reviewer and approver are different people, and neither may be the inspector.</td></tr>
+<tr><td>48-hour deadline</td><td>Working hours only, starting when the inspector closes the site visit.</td></tr>
+<tr><td>Numbering</td><td>CERT-YYYY-##### and RPT-YYYY-#####.</td></tr>
+<tr><td>Signature</td><td>In-system signature (who and when) is enough for now; no certified e-signature.</td></tr>
+<tr><td>Inspection body type</td><td>The company may act as type A, B and C. Type A rule (conflict of interest) is live; type B needs no rule; type C rule (whoever repaired, maintained or sold equipment may not inspect it) moved to Phase 4.</td></tr>
+<tr><td>Outgoing email</td><td>Working on the test site through a Gmail account with an app password; a test email was sent on 9 Dec 2026.</td></tr>
+</table>
+
+<h2>6. Quality and documentation</h2>
+<ul>
+ <li><b>Automated tests:</b> 48 integration tests across phases 0, 1 and 2 (they roll back and leave no data behind).</li>
+ <li><b>Green scenarios:</b> each phase has an end-to-end scenario that runs on the test site and produces a PDF with screenshots. Phases 0, 1 and 2 all pass with no failures.</li>
+ <li><b>User guide</b> for phases 0–2, in English and Arabic (PDF).</li>
+ <li><b>Business requirements</b> (Arabic) for all phases 0–9 and migration, kept updated as decisions are made.</li>
+</ul>
+
+<h2>7. Open items and next steps</h2>
+<ul>
+ <li><b>Phase 3 — Client portal</b> is next. It builds on the public verification page and client emails already done in Phase 2.</li>
+ <li><b>Phase 4</b> must add the type C independence rule. First decision needed: where repairs and maintenance are recorded (in the system, or a "who worked on it" table on the client equipment).</li>
+ <li><b>Phase 1 decisions still open:</b> the final list of inspection types, and the grading of checklist items (A/B/C/D or Pass/Fail/N.A.).</li>
+ <li><b>Email:</b> move from the personal Gmail account to a company mailbox when available (Gmail allows about 500 emails a day). Only the Email Account setting changes; no code change.</li>
+ <li><b>Code:</b> the Phase 2 work is committed but not yet pushed to GitHub.</li>
+ <li><b>Go-live:</b> settings stored only in the test database must be set up again on production: company email account, Inspection Settings (holiday list, working hours), holiday list, users and roles, and master data.</li>
+</ul>
+<p class="note">Reference documents in the repository: docs/business_requirements_ar/ (BR), docs/green_scenarios/pdf/ (scenarios), docs/user_guide/ (user guide).</p>
+</body></html>

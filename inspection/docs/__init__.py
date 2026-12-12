@@ -13,10 +13,10 @@ from frappe.utils import add_days, formatdate, now_datetime, today
 from frappe.utils.pdf import get_chrome_pdf
 from pypdf import PdfReader, PdfWriter
 
-from inspection.docs import phase_0, phase_1, phase_2
+from inspection.docs import phase_0, phase_1, phase_2, phase_2b
 from inspection.docs.routes import ROUTES
 
-SCENARIOS = {"0": phase_0, "1": phase_1, "2": phase_2}
+SCENARIOS = {"0": phase_0, "1": phase_1, "2": phase_2, "2b": phase_2b}
 
 
 def build_green_scenario(phase="0"):

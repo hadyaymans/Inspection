@@ -106,3 +106,77 @@ Inspector Performance,أداء المفتشين
 Start Job,بدء العمل
 Complete Site Visit,إنهاء الزيارة الميدانية
 Checklist,قائمة الفحص
+Request,الطلب
+This request is cancelled.,هذا الطلب ملغى.
+Not scheduled,غير مجدول
+Not registered,غير مسجل
+Equipment,المعدة
+Certificate / Report,الشهادة / التقرير
+Next: Send to Technical,التالي: الإحالة إلى المدير الفني
+Next: Approve Scope,التالي: اعتماد النطاق
+Next: Create Quotation,التالي: إنشاء عرض السعر
+Next: Finish the Quotation,التالي: إكمال عرض السعر
+Next: Client Accepted,التالي: وافق العميل
+Next: Schedule,التالي: الجدولة
+Next: Create Invoice,التالي: إنشاء الفاتورة
+Waiting for the inspectors' records and their approval.,بانتظار سجلات المفتشين واعتمادها.
+Client accepted the quotation,وافق العميل على عرض السعر
+LPO Date,تاريخ أمر الشراء
+LPO Copy,نسخة أمر الشراء
+LPO,أمر الشراء
+The Sales Order is created and submitted automatically.,يُنشأ أمر البيع ويُعتمد تلقائيًا.
+Sales Order {0} created,تم إنشاء أمر البيع {0}
+Schedule the inspection,جدولة الفحص
+"Rows with the same inspectors and times become one job order. Every check (authorization, availability, conflict of interest, calibration) runs when you confirm.",الصفوف التي لها المفتشون والمواعيد نفسها تصبح أمر عمل واحدًا. تُطبَّق جميع الضوابط (التفويض، والتوفر، وتعارض المصالح، والمعايرة) عند التأكيد.
+Lead inspector for all rows,المفتش الرئيسي لجميع الصفوف
+Start for all rows,البداية لجميع الصفوف
+End for all rows,النهاية لجميع الصفوف
+Lead Inspector,المفتش الرئيسي
+Assistant,مساعد
+Test equipment (taken on every job),معدات القياس (تُستخدم في كل أمر عمل)
+Checking inspectors and equipment...,جارٍ التحقق من المفتشين والمعدات...
+Scheduled: {0},تمت الجدولة: {0}
+Site Name,اسم الموقع
+New Site,موقع جديد
+Model,الطراز
+New Equipment,معدة جديدة
+{0} added to the request,أُضيفت {0} إلى الطلب
+Inspector Today,عمل المفتش اليوم
+Your user is not linked to an Employee record.,المستخدم غير مرتبط بسجل موظف.
+No open jobs. Enjoy your day.,لا توجد مهام مفتوحة.
+Coming up,القادم
+Start checklist,بدء قائمة الفحص
+Site Conditions,ظروف الموقع
+Preliminary Findings,الملاحظات الأولية
+Preliminary site report,التقرير الميداني الأولي
+Full form,النموذج الكامل
+Back to my jobs,العودة إلى مهامي
+Result so far,النتيجة حتى الآن
+Findings,الملاحظات
+Send this checklist for review? You cannot edit it afterwards.,إرسال قائمة الفحص للمراجعة؟ لن يمكنك تعديلها بعد ذلك.
+Limits,الحدود
+Out of limits,خارج الحدود
+Replace photo,استبدال الصورة
+Add photo,إضافة صورة
+Sent for review,أُرسلت للمراجعة
+Nothing is waiting for you.,لا يوجد ما ينتظر اعتمادك.
+Inspection records,سجلات الفحص
+Other documents waiting for you,مستندات أخرى بانتظارك
+limits,الحدود
+All {0} checks passed.,اجتازت جميع البنود ({0}).
+Result changed from {0} to {1},تغيّرت النتيجة من {0} إلى {1}
+Certificate period,مدة الشهادة
+months,شهرًا
+{0} {1}?,{0} {1}؟
+Approved. {0} issued and emailed.,تم الاعتماد. صدرت {0} وأُرسلت بالبريد.
+Daily Work,العمل اليومي
+Behind the Scenes,خلف الكواليس
+All Workflow Actions,جميع إجراءات سير العمل
+Enter the customer's purchase order (LPO) number and date.,أدخل رقم أمر شراء العميل وتاريخه.
+Sales Order {0} already exists for this request.,أمر البيع {0} موجود بالفعل لهذا الطلب.
+Submit the quotation before recording the client's acceptance.,اعتمد عرض السعر قبل تسجيل موافقة العميل.
+Add at least one piece of equipment to schedule.,أضف معدة واحدة على الأقل للجدولة.
+"Row {0}: equipment, lead inspector, start and end are required.",الصف {0}: المعدة والمفتش الرئيسي والبداية والنهاية مطلوبة.
+{0} is not on this request.,{0} ليست ضمن هذا الطلب.
+Sales Invoice {0} already exists for this request.,فاتورة المبيعات {0} موجودة بالفعل لهذا الطلب.
+You cannot do {0} on {1} now.,لا يمكنك تنفيذ {0} على {1} الآن.

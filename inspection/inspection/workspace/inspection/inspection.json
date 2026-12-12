@@ -1,7 +1,7 @@
 {
  "app": "inspection",
  "charts": [],
- "content": "[{\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Order\", \"col\": 4}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Approvals\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"p1c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"p1c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Inspection Setup\", \"col\": 4}}, {\"id\": \"p1c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Inspectors\", \"col\": 4}}]",
+ "content": "[{\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Request\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspector Today\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Approvals\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Certificate\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Behind the Scenes\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and Equipment\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-12-08 00:00:00.000000",
  "custom_blocks": [],
  "doctype": "Workspace",
@@ -11,8 +11,8 @@
  "links": [
   {
    "hidden": 0,
-   "label": "Operations",
-   "link_count": 10,
+   "label": "Daily Work",
+   "link_count": 5,
    "type": "Card Break"
   },
   {
@@ -20,6 +20,84 @@
    "label": "Inspection Request",
    "link_count": 0,
    "link_to": "Inspection Request",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Today",
+   "link_count": 0,
+   "link_to": "inspector-today",
+   "link_type": "Page",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "My Approvals",
+   "link_count": 0,
+   "link_to": "inspection-approvals",
+   "link_type": "Page",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Certificate",
+   "link_count": 0,
+   "link_to": "Inspection Certificate",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Change Request",
+   "link_count": 0,
+   "link_to": "Inspection Change Request",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Job Order Register",
+   "link_count": 0,
+   "link_to": "Job Order Register",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Inspector Performance",
+   "link_count": 0,
+   "link_to": "Inspector Performance",
+   "link_type": "Report",
+   "type": "Link",
+   "is_query_report": 1
+  },
+  {
+   "hidden": 0,
+   "label": "Behind the Scenes",
+   "link_count": 7,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Quotation",
+   "link_count": 0,
+   "link_to": "Quotation",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
    "link_type": "DocType",
    "type": "Link"
   },
@@ -37,43 +115,7 @@
    "link_count": 0,
    "link_to": "Inspection Record",
    "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Inspection Certificate",
-   "link_count": 0,
-   "link_to": "Inspection Certificate",
-   "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Change Request",
-   "link_count": 0,
-   "link_to": "Inspection Change Request",
-   "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Quotation",
-   "link_count": 0,
-   "link_to": "Quotation",
-   "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
+   "type": "Link"
   },
   {
    "hidden": 0,
@@ -81,53 +123,11 @@
    "link_count": 0,
    "link_to": "Sales Order",
    "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
+   "type": "Link"
   },
   {
    "hidden": 0,
-   "label": "Sales Invoice",
-   "link_count": 0,
-   "link_to": "Sales Invoice",
-   "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Job Order Register",
-   "link_count": 0,
-   "link_to": "Job Order Register",
-   "link_type": "Report",
-   "type": "Link",
-   "is_query_report": 1,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Inspector Performance",
-   "link_count": 0,
-   "link_to": "Inspector Performance",
-   "link_type": "Report",
-   "type": "Link",
-   "is_query_report": 1,
-   "onboard": 0,
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "label": "Approvals",
-   "link_count": 2,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "label": "My Approvals",
+   "label": "All Workflow Actions",
    "link_count": 0,
    "link_to": "Workflow Action",
    "link_type": "DocType",
@@ -139,46 +139,6 @@
    "link_count": 0,
    "link_to": "Approval Delegation",
    "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "Setup",
-   "link_count": 4,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "label": "Inspection Settings",
-   "link_count": 0,
-   "link_to": "Inspection Settings",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "ISO Standard",
-   "link_count": 0,
-   "link_to": "ISO Standard",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "label": "ISO Clause",
-   "link_count": 0,
-   "link_to": "ISO Clause",
-   "link_type": "DocType",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Department",
-   "link_count": 0,
-   "link_to": "Department",
-   "link_type": "DocType",
-   "onboard": 0,
    "type": "Link"
   },
   {
@@ -201,9 +161,8 @@
    "link_count": 0,
    "link_to": "Site Addresses",
    "link_type": "Report",
-   "is_query_report": 0,
-   "report_ref_doctype": "Address",
-   "type": "Link"
+   "type": "Link",
+   "report_ref_doctype": "Address"
   },
   {
    "hidden": 0,
@@ -223,9 +182,17 @@
   },
   {
    "hidden": 0,
-   "label": "Inspection Setup",
-   "link_count": 8,
+   "label": "Setup",
+   "link_count": 18,
    "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "label": "Inspection Settings",
+   "link_count": 0,
+   "link_to": "Inspection Settings",
+   "link_type": "DocType",
+   "type": "Link"
   },
   {
    "hidden": 0,
@@ -293,12 +260,6 @@
   },
   {
    "hidden": 0,
-   "label": "Inspectors",
-   "link_count": 6,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
    "label": "Employee",
    "link_count": 0,
    "link_to": "Employee",
@@ -343,13 +304,34 @@
    "link_count": 0,
    "link_to": "Inspector Conflict of Interest",
    "link_type": "DocType",
-   "type": "Link",
-   "is_query_report": 0,
-   "onboard": 0,
-   "dependencies": ""
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Standard",
+   "link_count": 0,
+   "link_to": "ISO Standard",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "ISO Clause",
+   "link_count": 0,
+   "link_to": "ISO Clause",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "label": "Department",
+   "link_count": 0,
+   "link_to": "Department",
+   "link_type": "DocType",
+   "type": "Link"
   }
  ],
- "modified": "2026-12-09 20:00:00.000000",
+ "modified": "2026-12-10 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",
@@ -361,19 +343,23 @@
  "sequence_id": 1.0,
  "shortcuts": [
   {
-   "label": "My Approvals",
-   "link_to": "Workflow Action",
-   "stats_filter": "{\"status\": \"Open\"}",
-   "type": "DocType"
-  },
-  {
    "label": "Inspection Request",
    "link_to": "Inspection Request",
    "type": "DocType"
   },
   {
-   "label": "Job Order",
-   "link_to": "Inspection Work Order",
+   "label": "Inspector Today",
+   "link_to": "inspector-today",
+   "type": "Page"
+  },
+  {
+   "label": "My Approvals",
+   "link_to": "inspection-approvals",
+   "type": "Page"
+  },
+  {
+   "label": "Inspection Certificate",
+   "link_to": "Inspection Certificate",
    "type": "DocType"
   }
  ],

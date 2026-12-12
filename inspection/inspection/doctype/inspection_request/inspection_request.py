@@ -1,9 +1,28 @@
-"""Customer inspection request: intake (sales), then the service order (technical scope), then the quotation."""
+"""Customer inspection request: intake (sales), then the service order (technical scope), then the quotation.
+
+The request is also the hub of the job (phase 2b): from it the client's acceptance creates the Sales Order,
+one dialog schedules every piece of equipment, and the invoice is raised, without opening those documents.
+"""
+
+import json
 
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, flt, getdate, today
+from frappe.utils import add_days, add_to_date, flt, get_datetime, getdate, today
+
+STAGES = ("Request", "Service Order", "Quoted", "Ordered", "Scheduled", "Certified", "Invoiced")
+STAGE_OF_STATUS = {
+	"Draft": "Request",
+	"Technical Review": "Request",
+	"Service Order": "Service Order",
+	"Quoted": "Quoted",
+	"Ordered": "Ordered",
+	"Scheduled": "Scheduled",
+	"Inspected": "Scheduled",
+	"Certified": "Certified",
+	"Invoiced": "Invoiced",
+}
 
 
 class InspectionRequest(Document):
@@ -123,3 +142,192 @@ def make_work_order(source_name):
 				},
 			)
 	return job
+
+
+# ---------------------------------------------------------------------- the hub (phase 2b)
+@frappe.whitelist()
+def get_progress(name):
+	"""Everything the request's hub shows: the stage, the linked documents and each machine's progress."""
+	request = frappe.get_doc("Inspection Request", name)
+	request.check_permission("read")
+	stage = STAGE_OF_STATUS.get(request.status)
+	quotation = frappe.db.get_value(
+		"Quotation", {"inspection_request": name, "docstatus": ("<", 2)}, ["name", "docstatus", "valid_till"],
+		as_dict=True, order_by="creation desc",
+	)
+	jobs = frappe.get_all(
+		"Inspection Work Order",
+		{"inspection_request": name, "docstatus": ("<", 2)},
+		["name", "status", "docstatus", "scheduled_start", "lead_inspector_name", "report_status"],
+		order_by="scheduled_start",
+	)
+	rows = []
+	scheduled = {}
+	for job in jobs:
+		for row in frappe.get_all(
+			"Job Order Equipment",
+			{"parent": job.name, "parenttype": "Inspection Work Order"},
+			["client_equipment", "inspection_record"],
+		):
+			scheduled[row.client_equipment] = (job, row.inspection_record)
+	for item in request.items:
+		job, record_name = scheduled.get(item.client_equipment, (None, None))
+		record = certificate = None
+		if record_name:
+			record = frappe.db.get_value(
+				"Inspection Record", record_name, ["name", "workflow_state", "result", "certificate"], as_dict=True
+			)
+			if record and record.certificate:
+				certificate = frappe.db.get_value(
+					"Inspection Certificate", record.certificate, ["name", "document_type", "status"], as_dict=True
+				)
+		rows.append(
+			{
+				"equipment_type": item.equipment_type,
+				"client_equipment": item.client_equipment,
+				"qty": item.qty,
+				"inspection_type": item.inspection_type,
+				"job": job,
+				"record": record,
+				"certificate": certificate,
+			}
+		)
+	return {
+		"stages": STAGES,
+		"stage": stage,
+		"status": request.status,
+		"quotation": quotation,
+		"sales_order": request.sales_order,
+		"po_no": request.po_no,
+		"sales_invoice": request.sales_invoice,
+		"jobs": jobs,
+		"rows": rows,
+		"unscheduled": [
+			r["client_equipment"] for r in rows if r["client_equipment"] and not r["job"]
+		],
+		"unregistered": sum(1 for r in rows if not r["client_equipment"]),
+	}
+
+
+def submitted_quotation(request_name):
+	return frappe.db.get_value(
+		"Quotation", {"inspection_request": request_name, "docstatus": 1}, "name", order_by="creation desc"
+	)
+
+
+@frappe.whitelist()
+def accept_quotation(request, po_no, po_date, po_file=None):
+	"""The client accepted: record their purchase order (LPO) and create the Sales Order behind the scenes."""
+	doc = frappe.get_doc("Inspection Request", request)
+	doc.check_permission("read")
+	frappe.has_permission("Sales Order", "create", throw=True)
+	if doc.sales_order:
+		frappe.throw(_("Sales Order {0} already exists for this request.").format(doc.sales_order))
+	if not (po_no or "").strip() or not po_date:
+		frappe.throw(_("Enter the customer's purchase order (LPO) number and date."))
+	quotation = submitted_quotation(doc.name)
+	if not quotation:
+		frappe.throw(_("Submit the quotation before recording the client's acceptance."))
+
+	from erpnext.selling.doctype.quotation.quotation import make_sales_order
+
+	order = make_sales_order(quotation)
+	order.po_no = po_no.strip()
+	order.po_date = po_date
+	order.inspection_request = doc.name
+	due = doc.requested_due and getdate(doc.requested_due)
+	order.delivery_date = due if due and due >= getdate(today()) else add_days(today(), 30)
+	order.insert()
+	order.submit()
+	if po_file:
+		frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_url": po_file,
+				"attached_to_doctype": "Sales Order",
+				"attached_to_name": order.name,
+			}
+		).insert()
+	return order.name
+
+
+@frappe.whitelist()
+def get_schedule_defaults(request):
+	"""Rows for the scheduling dialog: the registered equipment not yet on a job order."""
+	progress = get_progress(request)
+	lead_days = frappe.get_cached_doc("Inspection Settings").min_scheduling_lead_days or 0
+	start = add_to_date(getdate(add_days(today(), max(lead_days, 1))), hours=9)
+	types = {r["client_equipment"]: r for r in progress["rows"]}
+	return {
+		"start": str(start),
+		"end": str(add_to_date(start, hours=4)),
+		"rows": [
+			{
+				"client_equipment": name,
+				"equipment_type": types[name]["equipment_type"],
+				"serial_no": frappe.db.get_value("Client Equipment", name, "serial_no"),
+			}
+			for name in progress["unscheduled"]
+		],
+	}
+
+
+@frappe.whitelist()
+def schedule_jobs(request, rows, test_equipment=None):
+	"""One dialog, every machine: rows sharing inspectors and times become one scheduled job order.
+
+	Each job order is inserted and submitted, so every phase 2 check (authorization, double booking,
+	conflict of interest, calibration, lead days) still applies. Any refusal rolls the whole dialog back.
+	"""
+	rows = json.loads(rows) if isinstance(rows, str) else rows
+	test_equipment = json.loads(test_equipment) if isinstance(test_equipment, str) else (test_equipment or [])
+	frappe.has_permission("Inspection Work Order", "submit", throw=True)
+	if not rows:
+		frappe.throw(_("Add at least one piece of equipment to schedule."))
+
+	groups = {}
+	for idx, row in enumerate(rows, 1):
+		row = frappe._dict(row)
+		if not (row.client_equipment and row.lead_inspector and row.scheduled_start and row.scheduled_end):
+			frappe.throw(_("Row {0}: equipment, lead inspector, start and end are required.").format(idx))
+		if row.assistant == row.lead_inspector:
+			row.assistant = None
+		key = (row.lead_inspector, row.assistant or "", str(get_datetime(row.scheduled_start)),
+			   str(get_datetime(row.scheduled_end)))
+		groups.setdefault(key, []).append(row.client_equipment)
+
+	assets = [a.get("asset") if isinstance(a, dict) else a for a in test_equipment]
+	created = []
+	for (lead, assistant, start, end), equipment in groups.items():
+		job = make_work_order(request)
+		job.equipment = [r for r in job.equipment if r.client_equipment in equipment]
+		missing = set(equipment) - {r.client_equipment for r in job.equipment}
+		if missing:
+			frappe.throw(_("{0} is not on this request.").format(", ".join(sorted(missing))))
+		job.scheduled_start, job.scheduled_end = start, end
+		job.append("inspectors", {"employee": lead, "team_role": "Lead"})
+		if assistant:
+			job.append("inspectors", {"employee": assistant, "team_role": "Assistant"})
+		for asset in filter(None, assets):
+			job.append("test_equipment", {"asset": asset})
+		job.insert()
+		job.submit()
+		created.append(job.name)
+	return created
+
+
+@frappe.whitelist()
+def make_sales_invoice(source_name):
+	"""Invoice from the hub: built from the Sales Order once every job order is reported."""
+	request = frappe.get_doc("Inspection Request", source_name)
+	request.check_permission("read")
+	if request.sales_invoice:
+		frappe.throw(_("Sales Invoice {0} already exists for this request.").format(request.sales_invoice))
+	if request.status != "Certified":
+		frappe.throw(_("Invoice the inspection after its certificates or reports are issued."))
+
+	from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice as from_order
+
+	invoice = from_order(request.sales_order)
+	invoice.inspection_request = request.name
+	return invoice

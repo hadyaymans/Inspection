@@ -1,0 +1,27 @@
+{
+ "content": null,
+ "creation": "2026-12-10 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "check",
+ "idx": 0,
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "inspection-approvals",
+ "owner": "Administrator",
+ "page_name": "inspection-approvals",
+ "roles": [
+  {"role": "Technical Manager"},
+  {"role": "Senior Inspection Engineer"},
+  {"role": "General Manager"},
+  {"role": "Quality Manager"},
+  {"role": "Sales User"},
+  {"role": "System Manager"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "My Approvals"
+}
