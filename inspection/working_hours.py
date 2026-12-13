@@ -37,3 +37,25 @@ def add_working_hours(start, hours, calendar=None):
 			remaining -= closes - moment
 		moment = datetime.combine(moment.date() + timedelta(days=1), day_start)
 	frappe.throw(frappe._("The working calendar has no working days."))
+
+
+def working_hours_between(start, end, calendar=None):
+	"""Hours worked between two moments. Within one day it is the time itself (site work can run late); across
+	days it is the working day from the start, full working days between (holidays skipped), and the last
+	morning up to the end."""
+	start, end = get_datetime(start), get_datetime(end)
+	if end <= start:
+		return 0.0
+	if start.date() == end.date():
+		return (end - start).total_seconds() / 3600
+	holidays, day_start, day_end = calendar or _calendar()
+	total = timedelta()
+	day = start.date()
+	while day <= end.date():
+		if day not in holidays:
+			opens = datetime.combine(day, day_start) if day != start.date() else start
+			closes = datetime.combine(day, day_end) if day != end.date() else end
+			if closes > opens:
+				total += closes - opens
+		day += timedelta(days=1)
+	return total.total_seconds() / 3600

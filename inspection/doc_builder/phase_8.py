@@ -17,7 +17,7 @@ FILE_NAME = "GS-P8-Plans-Finance.pdf"
 SCOPE = ("BR-P8: annual plan broken down into quarterly, monthly, half-monthly and weekly plans; daily activity "
 		 "logged by each employee and approved by their manager, which updates the progress of every plan up to the "
 		 "annual one; plan performance (planned against achieved, deviation and its reason); sales target against "
-		 "invoiced, sales by service and by customer that match the invoices; accounts and payroll in ERPNext and "
+		 "invoiced, sales, inspection cost and profit by service and by customer that match the invoices; accounts and payroll in ERPNext and "
 		 "HRMS as they are. E-invoicing (ZATCA) is out of scope by decision.")
 
 GM, SALES, HEAD, OTHER, STAFF, ACCOUNTS = (
@@ -260,6 +260,33 @@ def run():
 
 	step("Accounts", "Accounts and Payroll › General Ledger; Salary Structure, Payroll Entry",
 		 "The invoice posts balanced entries; payroll runs in HRMS as it is", ledger)
+
+	# ------------------------------------------------------------------ 11. cost and profit, nothing typed on the job
+	def profit():
+		from inspection import costing
+
+		frappe.db.set_value("Inspector Category", "Senior", "hourly_cost", 90)
+		frappe.db.set_value("Item", "GS8-SVC", "equipment_cost", 120)
+		inv = frappe.get_doc({"doctype": "Sales Invoice", "customer": ctx.customer, "company": company,
+							  "posting_date": today(), "due_date": today(), "set_posting_time": 1,
+							  "items": [{"item_code": "GS8-SVC", "qty": 2, "rate": 2500}]})
+		as_user(ACCOUNTS, inv.insert)
+		as_user(ACCOUNTS, inv.submit)
+		inv.reload()
+		_c, rows, _m, _chart, cards = analysis.execute({"company": company, "from_date": today(), "to_date": today(),
+														"group_by": "Service"})
+		svc = next(r for r in rows if r.key == "GS8-SVC")
+		margin = next(c["value"] for c in cards if c["label"] == "Margin")
+		return (f"{inv.name}: net {inv.base_net_total:g}, inspection cost {inv.inspection_cost:g} (2 x equipment 120), "
+				f"profit {inv.inspection_profit:g}; GS8-SVC this day: sales {flt(svc.net_amount):g}, cost {flt(svc.cost):g}, "
+				f"profit {flt(svc.profit):g} ({svc.margin}%); overall margin {margin}%; Senior hour costs 90, used for "
+				f"job orders from their recorded times"), (
+			inv.inspection_cost == 240 and inv.inspection_profit == 4760
+			and flt(svc.profit) == flt(svc.net_amount) - flt(svc.cost))
+
+	step("Accounts, General Manager", "Inspector Category › Hourly Cost; Item › Equipment Cost; Sales Invoice › Submit; "
+		 "Inspection Sales Analysis › Order By Profit",
+		 "Each invoice keeps its inspection cost and profit; the services are ranked by profit", profit)
 
 	frappe.set_user("Administrator")
 	return steps, []

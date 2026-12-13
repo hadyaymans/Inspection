@@ -5,8 +5,9 @@ approves the day; the sales reports match the invoices. Everything rolls back.""
 import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, flt, getdate, today
+from frappe.utils import add_days, add_to_date, flt, getdate, today
 
+from inspection.tests import test_phase2
 from inspection.tests.test_phase1 import insert, make_user
 from inspection.tests.test_phase2 import as_user
 
@@ -43,6 +44,9 @@ class TestPhase8(IntegrationTestCase):
 		self.head = self.employee("P8 Head", HEAD)
 		self.staff = self.employee("P8 Staff", STAFF, reports_to=self.head)
 		self.employee("P8 Quality", OTHER)
+		# its own department, so the tests never clash with the company's real plans on the site
+		self.department = frappe.db.get_value("Department", {"department_name": "P8 Operations"}) or insert({
+			"doctype": "Department", "department_name": "P8 Operations", "company": self.company}).name
 		group = frappe.db.get_value("Item Group", {"is_group": 0}) or "All Item Groups"
 		insert({"doctype": "Item", "item_code": "P8-SVC", "item_name": "P8 Crane inspection", "item_group": group,
 				"is_stock_item": 0, "stock_uom": "Nos"})
@@ -60,7 +64,7 @@ class TestPhase8(IntegrationTestCase):
 
 	def annual(self, rows=None):
 		doc = as_user(SALES, insert, {"doctype": "Operational Plan", "plan_type": "Annual", "year": YEAR,
-									  "company": self.company, "objectives": "P8 grow periodic inspections",
+									  "company": self.company, "department": self.department, "objectives": "P8 grow periodic inspections",
 									  "activities": rows or [
 										  {"activity_code": "V01", "activity": "Client visits", "unit": "visits",
 										   "responsible": self.staff, "target": 96},
@@ -189,6 +193,7 @@ class TestPhase8(IntegrationTestCase):
 		self.assertIn("already logged", self.refused(self.day, month.name))
 		draft = as_user(SALES, insert, {
 			"doctype": "Operational Plan", "plan_type": "Annual", "year": YEAR + 1, "company": self.company,
+			"department": self.department,
 			"activities": [{"activity_code": "V01", "activity": "Client visits", "target": 10}]})
 		self.assertIn("not an approved plan", self.refused(as_user, HEAD, insert, {
 			"doctype": "Daily Activity", "activity_date": today(),
@@ -216,3 +221,69 @@ class TestPhase8(IntegrationTestCase):
 		self.assertEqual(cards[1]["value"], "Yes")
 		_c, rows, _m, _chart, _cards = analysis.execute({**filters, "group_by": "Service", "top": 1})
 		self.assertEqual(len(rows), 1)
+
+
+class TestInspectionCost(IntegrationTestCase):
+	"""Cost and profit from what the system already records: the job's times, the inspectors' category rate, the
+	site's travel cost and the service's equipment cost. Nobody types a cost on a job."""
+
+	setUp = test_phase2.TestPhase2.setUp
+	tearDown = test_phase2.TestPhase2.tearDown
+	inspector = test_phase2.TestPhase2.inspector
+	ordered_request = test_phase2.TestPhase2.ordered_request
+	job = test_phase2.TestPhase2.job
+
+	def test_working_hours_between(self):
+		from datetime import time
+
+		from inspection.working_hours import working_hours_between
+
+		calendar = (set(), time(8), time(17))
+		self.assertEqual(working_hours_between("2027-01-05 09:00", "2027-01-05 19:30", calendar), 10.5)  # late on site
+		self.assertEqual(working_hours_between("2027-01-05 15:00", "2027-01-06 10:00", calendar), 4)  # 2 + 2, no night
+		self.assertEqual(working_hours_between("2027-01-05 15:00", "2027-01-07 10:00",
+											   ({getdate("2027-01-06")}, time(8), time(17))), 4)  # holiday skipped
+		self.assertEqual(working_hours_between("2027-01-05 10:00", "2027-01-05 09:00", calendar), 0)
+
+	def test_job_cost_and_invoice_profit(self):
+		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+
+		from inspection import costing
+
+		frappe.db.set_value("Inspector Category", "Senior", "hourly_cost", 100)
+		frappe.db.set_value("Address", self.site, "travel_cost", 300)
+		frappe.db.set_value("Item", "P2-SVC", "equipment_cost", 50)
+		request = self.ordered_request()
+		job = self.job(request)  # planned 4 hours, the lead inspector is Senior
+		self.assertEqual(costing.job_cost(job.name), (4, 400, 300))  # visit not closed: the plan is used
+		frappe.db.set_value("Inspection Work Order", job.name, {
+			"started_on": self.start, "completed_on": add_to_date(self.start, hours=3)})
+		self.assertEqual(costing.job_cost(job.name), (3, 300, 300))  # the recorded time
+		frappe.db.set_value("Inspection Work Order", job.name, "completed_on", add_to_date(self.start, hours=13))
+		self.assertEqual(costing.job_cost(job.name)[0], 4)  # 13 hours for a 4-hour plan: Complete was forgotten
+
+		frappe.db.set_value("Inspection Work Order", job.name, "completed_on", add_to_date(self.start, hours=3))
+		invoice = make_sales_invoice(request.sales_order)
+		invoice.inspection_request = request.name
+		self.assertEqual(costing.line_costs(invoice), [650])  # 3 h x 100 + travel 300 + equipment 50
+
+		# a plain invoice: equipment cost per unit only; kept on the invoice and its line when submitted
+		manual = frappe.get_doc({"doctype": "Sales Invoice", "customer": self.customer, "company": self.company,
+								 "posting_date": today(), "due_date": today(), "set_posting_time": 1,
+								 "items": [{"item_code": "P2-SVC", "qty": 2, "rate": 1500}]}).insert()
+		manual.submit()
+		manual.reload()
+		self.assertEqual((manual.inspection_cost, manual.inspection_profit, manual.items[0].inspection_cost),
+						 (100, 2900, 100))
+		frappe.db.set_value("Item", "P2-SVC", "equipment_cost", 500)  # a later rate does not rewrite the past
+		costing.backfill()
+		self.assertEqual(frappe.db.get_value("Sales Invoice", manual.name, "inspection_cost"), 100)
+
+		from inspection.inspection.report.inspection_sales_analysis import inspection_sales_analysis as analysis
+
+		_c, rows, _m, _chart, cards = analysis.execute({"company": self.company, "from_date": today(),
+														"to_date": today(), "group_by": "Customer"})
+		ours = next(r for r in rows if r.key == self.customer)
+		self.assertEqual((ours.cost, ours.profit, ours.margin), (100, 2900, 96.7))
+		self.assertEqual([flt(r.profit) for r in rows], sorted((flt(r.profit) for r in rows), reverse=True))
+		self.assertIn("Profit", [c["label"] for c in cards])

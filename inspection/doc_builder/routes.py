@@ -127,6 +127,7 @@ ROUTES = {
 		f"Sales Invoice › Submit; {W} › Plans and Performance › Sales Target vs Actual — /app/query-report/Sales Target vs Actual",
 		f"{W} › Plans and Performance › Inspection Sales Analysis › Group By — /app/query-report/Inspection Sales Analysis",
 		f"{W} › Accounts and Payroll › General Ledger, Payroll Entry — /app/query-report/General Ledger",
+		f"{W} › Setup › Inspector Category › Hourly Cost; Item › Equipment Cost per Inspection; Inspection Sales Analysis › Order By Profit — /app/query-report/Inspection Sales Analysis",
 	],
 	"9": [
 		"Mobile app › My Jobs (planned)",

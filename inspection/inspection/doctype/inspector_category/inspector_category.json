@@ -6,7 +6,8 @@
  "field_order": [
   "category_name",
   "level",
-  "description"
+  "description",
+  "hourly_cost"
  ],
  "fields": [
   {
@@ -29,10 +30,17 @@
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "Description"
+  },
+  {
+   "fieldname": "hourly_cost",
+   "fieldtype": "Currency",
+   "label": "Hourly Cost",
+   "description": "What one hour of an inspector in this category costs the company (salary, allowances, insurance). Set by Accounts; used for inspection profit.",
+   "permlevel": 1
   }
  ],
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-15 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspector Category",
@@ -94,6 +102,36 @@
    "read": 1,
    "report": 1,
    "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "General Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "General Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
   }
  ],
  "track_changes": 1,

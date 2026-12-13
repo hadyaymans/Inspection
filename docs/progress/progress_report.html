@@ -32,7 +32,7 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
 <div class="kpis">
  <div class="kpi"><b>9 of 10</b><span>phases finished (0–8), plus 2b</span></div>
  <div class="kpi"><b>99</b><span>DocTypes (screens and tables) in the app</span></div>
- <div class="kpi"><b>138</b><span>automated integration tests</span></div>
+ <div class="kpi"><b>140</b><span>automated integration tests</span></div>
  <div class="kpi"><b>0</b><span>failures in the green scenarios for phases 0–8</span></div>
 </div>
 
@@ -132,6 +132,7 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
  <li>Each activity is measured by approved <b>daily activities</b>, by the <b>invoiced amount</b> of the period (optionally for one service) or by the <b>certificates issued</b>; the last two are read from the system by themselves.</li>
  <li><b>Daily Activity</b>: what each employee did on the day, against the plans that cover it or as unplanned work, sent to the manager they report to. Approval adds the quantities to every plan up to the annual one.</li>
  <li>Reports: <b>Plan Performance</b> (target, achieved, progress, deviation and its reason), <b>Sales Target vs Actual</b> and <b>Inspection Sales Analysis</b> (by service, customer or month, largest first, total checked against the invoices).</li>
+ <li><b>Inspection cost and profit</b> with nothing typed by the inspector: the job order's recorded hours (Start Job to Complete Site Visit, or the plan when the visit was not closed) times each inspector category's hourly cost, plus a fixed travel cost per site and an equipment cost per service. Each invoice keeps its cost and profit when submitted, and the sales analysis ranks services and customers by profit.</li>
  <li><b>Accounts and payroll</b> in ERPNext and Frappe HR as they are, gathered in an «Accounts and Payroll» card. ZATCA e-invoicing is not included, by decision.</li>
 </ul>
 
@@ -148,11 +149,12 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
 <tr><td>Record retention</td><td>Certificates, reports and checklists 10 years; quality records, complaints and corrective actions 5 years; HR and training files until the employee leaves, then 5 years. Editable by the Quality Manager.</td></tr>
 <tr><td>Accounting (Phase 8)</td><td>ERPNext and Frappe HR accounting and payroll as they are, plus plans, activity and plan-against-actual reports.</td></tr>
 <tr><td>E-invoicing</td><td>ZATCA / ETA not now.</td></tr>
+<tr><td>Inspection profit</td><td>Cost from the job order's recorded hours × the inspector category's hourly cost, plus a fixed travel cost per site and an equipment cost per service; inspectors enter nothing extra.</td></tr>
 </table>
 
 <h2>12. Quality and documentation</h2>
 <ul>
- <li><b>Automated tests:</b> 138 integration tests (phases 0–8, 2b and the dashboard); they roll back and leave no data behind.</li>
+ <li><b>Automated tests:</b> 140 integration tests (phases 0–8, 2b and the dashboard); they roll back and leave no data behind.</li>
  <li><b>Green scenarios:</b> an end-to-end scenario per phase that runs on the test site, collected in one PDF.</li>
  <li><b>User guide</b> in English and Arabic; <b>business requirements</b> (Arabic) for all phases; <b>client acceptance test guide</b> (Arabic) with test cycles for every built phase.</li>
 </ul>
@@ -160,7 +162,6 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
 <h2>13. Open items and next steps</h2>
 <ul>
  <li><b>Phase 9</b> (advanced goals) is on hold by the client's decision; each item needs its own study first. The data-migration track was dropped.</li>
- <li><b>Service profit:</b> services carry no cost in the system, so «best services» are ranked by net sales; real profit needs an agreed way to cost an inspection.</li>
  <li><b>Email:</b> move from the personal Gmail account to a company mailbox; only the Email Account setting changes.</li>
  <li><b>Code:</b> committed locally, not yet pushed to GitHub.</li>
  <li><b>Go-live:</b> settings kept only in the test database (email account, Inspection Settings, holiday list, users, master data) must be set up again on production.</li>

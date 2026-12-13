@@ -931,6 +931,44 @@ def run_phase8(dry=False):
 	return LOG
 
 
+def inspection_costs():
+	"""Phase 8 costing, set once: what an inspector's hour, a visit to each site and the equipment of each service
+	cost the company. Then the invoices raised so far get their cost and profit."""
+	from inspection.costing import backfill
+
+	for category, rate in (("Junior", 55), ("Senior", 85), ("Manager", 120)):
+		if frappe.db.exists("Inspector Category", category):
+			frappe.db.set_value("Inspector Category", category, "hourly_cost", rate)
+	for title, travel in (("Kiln Line 2 — Yanbu plant", 450), ("Export Jetty — Yanbu port", 450)):
+		frappe.db.set_value("Address", {"address_title": title}, "travel_cost", travel)
+	for address in frappe.get_all("Address", filters={"address_type": "Site", "travel_cost": 0}, pluck="name"):
+		frappe.db.set_value("Address", address, "travel_cost", 250)  # the other client sites, nearer
+	for item, cost in (("SVC-CRANE-INSP", 180), ("SVC-FLT-INSP", 60)):
+		if frappe.db.exists("Item", item):
+			frappe.db.set_value("Item", item, "equipment_cost", cost)
+	done = backfill()
+	note(f"Phase 8 costing: hourly cost Junior 55, Senior 85, Manager 120; Yanbu sites 450 a visit, others 250; "
+		 f"equipment 180 a crane, 60 a forklift; {done} invoices given their cost and profit. See Inspection Sales "
+		 "Analysis (Order By Profit)")
+
+
+def run_costing(dry=False):
+	"""Adds the costing rates to a site seeded with run_phase8(). Kept on the site; running it again only fills
+	invoices that still have no cost."""
+	frappe.set_user("Administrator")
+	try:
+		inspection_costs()
+		if dry:
+			frappe.db.rollback()
+			note("Dry run: everything rolled back")
+		else:
+			frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		raise
+	return LOG
+
+
 # ====================================================================== run
 def run(dry=False):
 	"""dry=True rehearses everything and rolls it back."""

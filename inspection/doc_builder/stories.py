@@ -111,6 +111,7 @@ STORIES = {
 		"Accounts invoices four crane inspections. The sales target moves by exactly the invoiced amount.",
 		"The General Manager looks at the best-selling services and the biggest customers. The total is checked against the invoices and agrees.",
 		"The invoice posts balanced entries to the ledger, and payroll is run in HRMS as it is.",
+		"Accounts sets once what an inspector's hour and the equipment cost. From then on every invoice carries its own cost and profit, without the inspector typing anything, and the General Manager sees which services really earn the most.",
 	],
 	"9": [
 		"The inspector opens the day's job in the office, then drives to a site with no network.",
@@ -240,6 +241,7 @@ STORIES_AR = {
 		"يصدر قسم الحسابات فاتورة بأربعة فحوص للرافعات، فيتحرك هدف المبيعات بقيمة الفاتورة تمامًا.",
 		"يطّلع المدير العام على أكثر الخدمات مبيعًا وأكبر العملاء، ويُطابَق الإجمالي مع الفواتير فيتفقان.",
 		"تُرحَّل الفاتورة بقيود متوازنة إلى دفتر الأستاذ، وتُدار الرواتب في نظام الموارد البشرية كما هو.",
+		"يحدد قسم الحسابات مرة واحدة تكلفة ساعة المفتش وتكلفة الأجهزة. ومن بعدها تحمل كل فاتورة تكلفتها وربحها دون أن يكتب المفتش شيئًا، ويرى المدير العام الخدمات الأعلى ربحًا فعلًا.",
 	],
 	"9": [
 		"يفتح المفتش مهمة اليوم في المكتب ثم يتوجه إلى موقع لا تتوفر فيه شبكة.",
