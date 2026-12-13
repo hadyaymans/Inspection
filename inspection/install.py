@@ -372,6 +372,47 @@ def make_phase7_records():
 		)
 
 
+PLAN_ROLES = ("General Manager", "Technical Manager", "Quality Manager", "Sales Manager", "Accounts Manager", "HR Manager")
+
+
+def make_phase8_records():
+	"""Plans and performance: a head of department prepares a plan and the General Manager approves it; an employee
+	sends the day for approval and a manager approves it (the controller checks it is the employee's own manager)."""
+	make_workflow(
+		"Operational Plan Approval",
+		"Operational Plan",
+		states=[
+			*[("Draft", 0, role, "") for role in PLAN_ROLES],
+			("Prepared", 0, "General Manager", "Warning"),
+			*[("Approved", 1, role, "Success") for role in PLAN_ROLES],  # reasons for deviation are written later
+			("Cancelled", 2, "General Manager", "Danger"),
+		],
+		transitions=[
+			*[("Draft", "Prepare", "Prepared", role, 1) for role in PLAN_ROLES],
+			("Prepared", "Approve", "Approved", "General Manager", 1),
+			("Prepared", "Send Back", "Draft", "General Manager", 1),
+			("Approved", "Cancel", "Cancelled", "General Manager", 1),
+		],
+	)
+	managers = [role for role in PLAN_ROLES if role != "General Manager"]
+	make_workflow(
+		"Daily Activity Approval",
+		"Daily Activity",
+		states=[
+			("Draft", 0, "Employee", ""),
+			*[("Pending Approval", 0, role, "Warning") for role in ("General Manager", *managers)],
+			("Approved", 1, "General Manager", "Success"),
+			("Cancelled", 2, "General Manager", "Danger"),
+		],
+		transitions=[
+			("Draft", "Send for Approval", "Pending Approval", "Employee", 1),
+			("Approved", "Cancel", "Cancelled", "General Manager", 1),  # takes the quantities out of the plans
+			*[("Pending Approval", "Approve", "Approved", role, 0) for role in ("General Manager", *managers)],
+			*[("Pending Approval", "Send Back", "Draft", role, 0) for role in ("General Manager", *managers)],
+		],
+	)
+
+
 def make_record_types():
 	for record, doctype, role, location, years, starts, disposal in RECORD_TYPES:
 		if frappe.db.exists("Record Type", record) or not frappe.db.exists("Role", role):
@@ -406,6 +447,7 @@ def after_migrate():
 	make_phase5_records()
 	make_phase6_records()
 	make_phase7_records()
+	make_phase8_records()
 	backfill_department_short_codes()
 	make_home_dashboard()
 

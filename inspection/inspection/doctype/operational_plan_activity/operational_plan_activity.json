@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "activity_code",
+  "activity",
+  "objective",
+  "responsible",
+  "responsible_name",
+  "cb1",
+  "measure",
+  "service",
+  "unit",
+  "target",
+  "budget",
+  "sb1",
+  "achieved",
+  "progress",
+  "cb2",
+  "deviation_reason",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "activity_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "The same code in the annual plan and in every plan under it, e.g. S01."
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Data",
+   "label": "Activity",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Data",
+   "label": "Objective"
+  },
+  {
+   "fieldname": "responsible",
+   "fieldtype": "Link",
+   "label": "Responsible",
+   "options": "Employee",
+   "in_list_view": 1,
+   "columns": 2,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "responsible_name",
+   "fieldtype": "Data",
+   "label": "Responsible Name",
+   "fetch_from": "responsible.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "measure",
+   "fieldtype": "Select",
+   "label": "Measured By",
+   "options": "Daily Activities\nInvoiced Amount\nCertificates Issued",
+   "default": "Daily Activities",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Daily Activities: approved daily logs count. Invoiced Amount and Certificates Issued: read from the submitted invoices and issued certificates of the period."
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "Item",
+   "depends_on": "eval:doc.measure=='Invoiced Amount'",
+   "description": "Leave empty for all services."
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "description": "e.g. visits, SAR, certificates"
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Float",
+   "label": "Target",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Currency",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "sb1",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "achieved",
+   "fieldtype": "Float",
+   "label": "Achieved",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deviation_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Deviation",
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 10:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Operational Plan Activity",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": []
+}

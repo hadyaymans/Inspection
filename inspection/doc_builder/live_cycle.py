@@ -836,6 +836,101 @@ def run_phase5(dry=False):
 	return LOG
 
 
+# ====================================================================== phase 8
+def plans_and_performance(company):
+	"""The year's plan down to this week, two inspectors' days (one approved, one waiting) and the reason for a
+	deviation. The sales target reads the invoices raised in phase 2."""
+	from inspection.inspection.doctype.operational_plan.operational_plan import break_down, refresh_plan
+
+	khaled, yousef, ahmed = (frappe.db.get_value("Employee", {"user_id": u}) for u in (TM, YOUSEF, AHMED))
+	for inspector in (yousef, ahmed):  # the inspectors report to the Technical Manager, who approves their days
+		doc = frappe.get_doc("Employee", inspector)
+		doc.reports_to = khaled
+		doc.save(ignore_permissions=True)
+	day = getdate(today())
+
+	def approve(name):
+		doc = frappe.get_doc("Operational Plan", name)
+		act(TM, doc, "Prepare")
+		act(GM, doc, "Approve")
+		return frappe.get_doc("Operational Plan", name)
+
+	def current(names):
+		return next(n for n in names if getdate(frappe.db.get_value("Operational Plan", n, "from_date")) <= day
+					<= getdate(frappe.db.get_value("Operational Plan", n, "to_date")))
+
+	annual = new(TM, {
+		"doctype": "Operational Plan", "plan_type": "Annual", "year": day.year, "company": company,
+		"objectives": "Grow periodic inspections of lifting equipment in Yanbu and Jubail; every key client visited "
+					  "at least once a month; certificates out within 48 hours of the visit.",
+		"activities": [
+			{"activity_code": "V01", "activity": "Client site visits", "objective": "Keep every key client visited",
+			 "responsible": yousef, "unit": "visits", "target": 240},
+			{"activity_code": "S01", "activity": "Crane inspection sales", "objective": "Grow periodic inspections",
+			 "measure": "Invoiced Amount", "service": "SVC-CRANE-INSP", "unit": "SAR", "target": 180000},
+			{"activity_code": "S02", "activity": "All inspection sales", "measure": "Invoiced Amount", "unit": "SAR",
+			 "target": 300000},
+			{"activity_code": "C01", "activity": "Certificates issued", "measure": "Certificates Issued",
+			 "unit": "certificates", "target": 400},
+			{"activity_code": "T01", "activity": "Internal training sessions", "responsible": khaled,
+			 "unit": "sessions", "target": 12}]})
+	annual = approve(annual.name)
+	quarter = approve(current(as_(TM, break_down, annual.name)))
+	month = approve(current(as_(TM, break_down, quarter.name)))
+	week = approve(current(as_(TM, break_down, month.name, "Weekly")))
+	note(f"Phase 8: plan {annual.name} ({annual.title}) broken down to {quarter.title}, {month.title} and {week.title}; "
+		 "the other quarters, months and weeks are left as drafts")
+
+	day1 = new(YOUSEF, {"doctype": "Daily Activity", "activity_date": today(), "entries": [
+		{"operational_plan": week.name, "activity_code": "V01", "quantity": 2, "hours": 6,
+		 "notes": "Al Noor kiln line 2 and the export jetty"},
+		{"activity": "Wrote up the jetty crane findings", "hours": 2}]})
+	act(YOUSEF, day1, "Send for Approval")
+	act(TM, day1, "Approve")
+	day2 = new(AHMED, {"doctype": "Daily Activity", "activity_date": today(), "entries": [
+		{"operational_plan": week.name, "activity_code": "V01", "quantity": 1, "hours": 5,
+		 "notes": "Gulf Coast Steel, forklift fleet"},
+		{"operational_plan": month.name, "activity_code": "T01", "quantity": 1, "hours": 2,
+		 "notes": "Toolbox talk on rigging"}]})
+	act(AHMED, day2, "Send for Approval")
+	doc = frappe.get_doc("Operational Plan", week.name)
+	next(r for r in doc.activities if r.activity_code == "V01").deviation_reason = (
+		"Two client visits moved to next week at the clients' request (plant shutdown).")
+	as_(TM, doc.save)
+	refresh_plan(week.name)
+	progress = frappe.db.get_value("Operational Plan", annual.name, "progress")
+	note(f"Phase 8: Yousef's day {day1.name} approved by Khaled (2 visits counted up to {annual.name}, progress "
+		 f"{progress}%); Ahmed's day {day2.name} waits for Khaled's approval. See Plans and Performance › Plan "
+		 "Performance, Sales Target vs Actual and Inspection Sales Analysis")
+
+
+def run_phase8(dry=False):
+	"""Adds the phase 8 cycle to a site already seeded with run() and run_phase5(). Kept on the site."""
+	year = getdate(today()).year
+	if frappe.db.exists("Operational Plan", {"plan_type": "Annual", "year": year, "docstatus": ("<", 2),
+											 "department": ("is", "not set")}):
+		print(f"Phase 8 already seeded: an annual plan for {year} exists. Nothing done.")
+		return LOG
+	frappe.set_user("Administrator")
+	company = frappe.defaults.get_global_default("company")
+	frappe.flags.mute_emails = True
+	try:
+		plans_and_performance(company)
+		if dry:
+			frappe.db.rollback()
+			note("Dry run: everything rolled back")
+		else:
+			frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		frappe.set_user("Administrator")
+		raise
+	finally:
+		frappe.flags.mute_emails = False
+	note(f"Phase 8 {'rehearsed' if dry else 'kept on the site'}")
+	return LOG
+
+
 # ====================================================================== run
 def run(dry=False):
 	"""dry=True rehearses everything and rolls it back."""

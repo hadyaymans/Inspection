@@ -51,19 +51,6 @@ SCENARIOS = [
 		],
 	},
 	{
-		"code": "M", "file": "GS-M-Migration.pdf",
-		"title": "Workstream M: Data migration", "title_ar": "ترحيل البيانات من النظام الحالي",
-		"scope": "Move masters, client equipment and issued certificates. Open decisions: D14, D15, D16.",
-		"preconditions": "An export or authorized read-only access to the current system.",
-		"steps": [
-			("Admin", "Run a dry-run import on the test site", "Completes with an error list"),
-			("Admin", "Compare record counts per entity with the source", "Counts match"),
-			("Technical Manager", "Compare a sample of customers, equipment and certificates", "Fields match"),
-			("Admin", "Run the import a second time", "No duplicates"),
-			("Anyone", "Verify a legacy certificate by number and serial", "Found, with correct status"),
-		],
-	},
-	{
 		"code": "3", "file": "GS-P3-Client-Portal.pdf",
 		"title": "Phase 3: Client portal", "title_ar": "المرحلة 3: بوابة العملاء",
 		"scope": "BR4 (portal), BR15 (client account). Open decisions: D7, D8.",
@@ -133,20 +120,6 @@ SCENARIOS = [
 			("Quality Manager", "Register, score and treat a risk; measure its KPI", "Risk on the matrix with follow-up"),
 			("Employee", "Sign the impartiality declaration", "Signed and dated"),
 			("Employee", "Acknowledge the quality policy at login", "Acknowledgement recorded"),
-		],
-	},
-	{
-		"code": "8", "file": "GS-P8-Plans-Finance.pdf",
-		"title": "Phase 8: Plans and finance", "title_ar": "المرحلة 8: الخطط والمالية",
-		"scope": "BR14 (plans and reports), BR15 (sales and accounts). Open decision: D11.",
-		"preconditions": "Company VAT and CR numbers entered; ZATCA sandbox onboarded.",
-		"steps": [
-			("General Manager", "Create annual, quarterly, monthly and weekly plans", "Child plans linked to parents"),
-			("Inspector", "Log daily activities; manager approves", "Percentage rolls up to the annual plan"),
-			("General Manager", "Open the performance report", "Planned and achieved shown with deviations"),
-			("Accounts", "Submit a sales invoice with 15% VAT", "Posted to the Saudi chart of accounts"),
-			("Accounts", "Send the invoice to the ZATCA sandbox", "Cleared or reported, with QR code"),
-			("Sales", "Compare sales plan with actual", "Matches the invoices"),
 		],
 	},
 	{

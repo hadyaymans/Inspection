@@ -92,6 +92,7 @@ scheduler_events = {
 		"inspection.inspection.doctype.risk.risk.indicator_reminders",
 		"inspection.inspection.doctype.impartiality_declaration.impartiality_declaration.yearly_reminders",
 		"inspection.inspection.doctype.company_registration.company_registration.expiry_alerts",
+		"inspection.inspection.doctype.operational_plan.operational_plan.refresh_all",
 	],
 	"hourly": [
 		"inspection.inspection.doctype.inspection_work_order.inspection_work_order.flag_late_reports",

@@ -24,16 +24,16 @@ th { background: #eaf0f7; font-weight: bold; }
 </style></head><body>
 
 <h1>Inspection Management System</h1>
-<div class="sub">Progress report: what has been built so far (Phases 0 to 7) &nbsp;·&nbsp; 12 December 2026<br>
+<div class="sub">Progress report: what has been built so far (Phases 0 to 8) &nbsp;·&nbsp; 13 December 2026<br>
 Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;·&nbsp; Test site: inspection.erpnext.cloud</div>
 
 <h2>1. Summary</h2>
-<p>The system is built in ten phases (0 to 9) plus a data-migration track, following the business requirements (BR) documents. Phases 0 to 7, and the extra Phase 2b that cut the daily work down to three screens, are finished and tested on the test site. A client request goes all the way to an approved certificate, the email to the client and the invoice. Clients have their own portal. Test equipment, suppliers and purchasing are controlled. Only qualified, authorized inspectors can be scheduled. Controlled documents, complaints and corrective actions follow ISO/IEC 17020, and so do internal audits, management reviews, the risk register and the impartiality controls.</p>
+<p>The system is built in ten phases (0 to 9), following the business requirements (BR) documents. Phases 0 to 8, and the extra Phase 2b that cut the daily work down to three screens, are finished and tested on the test site. A client request goes all the way to an approved certificate, the email to the client and the invoice. Clients have their own portal. Test equipment, suppliers and purchasing are controlled. Only qualified, authorized inspectors can be scheduled. Controlled documents, complaints and corrective actions follow ISO/IEC 17020, and so do internal audits, management reviews, the risk register and the impartiality controls. The annual plan is broken down to weeks, approved daily work moves it forward, and the sales reports match the invoices.</p>
 <div class="kpis">
- <div class="kpi"><b>8 of 10</b><span>phases finished (0–7), plus 2b</span></div>
- <div class="kpi"><b>96</b><span>DocTypes (screens and tables) in the app</span></div>
- <div class="kpi"><b>134</b><span>automated integration tests</span></div>
- <div class="kpi"><b>0</b><span>failures in the green scenarios for phases 0–7</span></div>
+ <div class="kpi"><b>9 of 10</b><span>phases finished (0–8), plus 2b</span></div>
+ <div class="kpi"><b>99</b><span>DocTypes (screens and tables) in the app</span></div>
+ <div class="kpi"><b>138</b><span>automated integration tests</span></div>
+ <div class="kpi"><b>0</b><span>failures in the green scenarios for phases 0–8</span></div>
 </div>
 
 <table>
@@ -47,9 +47,8 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
 <tr><td>5</td><td>People and competence</td><td class="done">Done</td><td>From hiring to training, qualification and authorization; only authorized inspectors are scheduled.</td></tr>
 <tr><td>6</td><td>Quality I</td><td class="done">Done</td><td>Controlled documents, records register, complaints, satisfaction surveys, nonconformities and corrective actions.</td></tr>
 <tr><td>7</td><td>Quality II</td><td class="done">Done</td><td>Internal audit, management review, risk, impartiality and confidentiality.</td></tr>
-<tr><td>8</td><td>Plans, performance, finance</td><td class="next">Next</td><td>Plans from annual to weekly, daily activity, plan against actual, sales reports.</td></tr>
-<tr><td>9</td><td>Advanced goals</td><td class="plan">Planned</td><td>Later improvements, each studied separately first.</td></tr>
-<tr><td>M</td><td>Data migration</td><td class="plan">Planned</td><td>Move data from the old system.</td></tr>
+<tr><td>8</td><td>Plans, performance, sales reports</td><td class="done">Done</td><td>Plans from annual to weekly, daily activity, plan against actual, sales reports matching the invoices.</td></tr>
+<tr><td>9</td><td>Advanced goals</td><td class="plan">On hold</td><td>Later improvements, each studied separately first.</td></tr>
 </table>
 
 <h2>2. Phase 0 — Foundations</h2>
@@ -126,7 +125,17 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
  <li><b>Surprise Visit</b> to inspectors at work, <b>Impartiality Committee Meeting</b> minutes, <b>quality policy</b> read and acknowledged by every employee at login (again for every new version), <b>Staff Declarations</b> report, and <b>Company Registration</b> with expiry alerts 60 days ahead.</li>
 </ul>
 
-<h2>10. Decisions taken</h2>
+<h2>10. Phase 8 — Plans, performance and sales reports</h2>
+<div class="flow"><b>Example that runs end to end:</b> Annual plan approved → broken down into quarters, months and weeks → an inspector logs three client visits and sends the day → only their own manager approves it → the visits count in the week, month, quarter and year → the General Manager reads planned against achieved and the reason for the deviation → an invoice moves the sales target → the sales analysis matches the invoices.</div>
+<ul>
+ <li><b>Operational Plan</b>: annual plan with objectives and activities (code, owner, unit, target, budget), prepared by a head of department and approved by the General Manager. <b>Break Down</b> drafts the quarters, months, and half-months or weeks below it, sharing out each target.</li>
+ <li>Each activity is measured by approved <b>daily activities</b>, by the <b>invoiced amount</b> of the period (optionally for one service) or by the <b>certificates issued</b>; the last two are read from the system by themselves.</li>
+ <li><b>Daily Activity</b>: what each employee did on the day, against the plans that cover it or as unplanned work, sent to the manager they report to. Approval adds the quantities to every plan up to the annual one.</li>
+ <li>Reports: <b>Plan Performance</b> (target, achieved, progress, deviation and its reason), <b>Sales Target vs Actual</b> and <b>Inspection Sales Analysis</b> (by service, customer or month, largest first, total checked against the invoices).</li>
+ <li><b>Accounts and payroll</b> in ERPNext and Frappe HR as they are, gathered in an «Accounts and Payroll» card. ZATCA e-invoicing is not included, by decision.</li>
+</ul>
+
+<h2>11. Decisions taken</h2>
 <table>
 <tr><th style="width:32%">Topic</th><th>Decision</th></tr>
 <tr><td>Site result vs. certificate</td><td>One result: Safe gives a certificate, Unsafe gives a report.</td></tr>
@@ -141,16 +150,17 @@ Platform: Frappe v16 / ERPNext / Frappe HR, custom app <b>inspection</b> &nbsp;�
 <tr><td>E-invoicing</td><td>ZATCA / ETA not now.</td></tr>
 </table>
 
-<h2>11. Quality and documentation</h2>
+<h2>12. Quality and documentation</h2>
 <ul>
- <li><b>Automated tests:</b> 134 integration tests (phases 0–7, 2b and the dashboard); they roll back and leave no data behind.</li>
+ <li><b>Automated tests:</b> 138 integration tests (phases 0–8, 2b and the dashboard); they roll back and leave no data behind.</li>
  <li><b>Green scenarios:</b> an end-to-end scenario per phase that runs on the test site, collected in one PDF.</li>
  <li><b>User guide</b> in English and Arabic; <b>business requirements</b> (Arabic) for all phases; <b>client acceptance test guide</b> (Arabic) with test cycles for every built phase.</li>
 </ul>
 
-<h2>12. Open items and next steps</h2>
+<h2>13. Open items and next steps</h2>
 <ul>
- <li><b>Phase 8</b> is next: plans from annual down to weekly, daily activity approval, plan-against-actual and sales reports matching the invoices.</li>
+ <li><b>Phase 9</b> (advanced goals) is on hold by the client's decision; each item needs its own study first. The data-migration track was dropped.</li>
+ <li><b>Service profit:</b> services carry no cost in the system, so «best services» are ranked by net sales; real profit needs an agreed way to cost an inspection.</li>
  <li><b>Email:</b> move from the personal Gmail account to a company mailbox; only the Email Account setting changes.</li>
  <li><b>Code:</b> committed locally, not yet pushed to GitHub.</li>
  <li><b>Go-live:</b> settings kept only in the test database (email account, Inspection Settings, holiday list, users, master data) must be set up again on production.</li>

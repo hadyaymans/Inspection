@@ -38,13 +38,6 @@ STORIES = {
 		"The Technical Manager approves both from the same page. The certificates are issued and sent to the client by themselves.",
 		"Accounts opens the request one last time and raises the invoice with one button. The request shows the whole journey, crane by crane, from call to invoice.",
 	],
-	"M": [
-		"The company is leaving its old system but not its history. The administrator first rehearses the move on the test site and collects every error.",
-		"The administrator counts what arrived against what was there before: customers, equipment, certificates.",
-		"The Technical Manager opens a handful of records and compares them field by field with the old system.",
-		"Mistakes happen, so the import is run again to prove that it does not create a second copy of anything.",
-		"A client holds a certificate printed long ago. They enter its number and serial, and the new system still recognises it.",
-	],
 	"3": [
 		"A client wants to stop calling for copies of certificates. Sales gives the client's buyer a login to the portal; it is tied to that client and to nothing else.",
 		"The buyer signs in. The portal opens on their certificates and highlights the one expiring in 20 days, so renewal is not forgotten.",
@@ -108,12 +101,16 @@ STORIES = {
 		"Weeks before the commercial register expires, the General Manager is warned, and again before 12 months pass without a management review.",
 	],
 	"8": [
-		"The General Manager sets the year's goals and breaks them into quarters, months and weeks.",
-		"At the end of each day the inspector notes what was done. Once approved, it moves the annual plan forward.",
-		"The General Manager compares what was planned with what was achieved and sees where they differ.",
-		"The accountant invoices a completed job with 15% VAT, and the entries land in the right accounts.",
-		"The invoice is sent to the ZATCA test environment and comes back accepted, with its QR code.",
-		"Sales checks its target against reality, and the numbers agree with the invoices.",
+		"The Sales Manager sets the year's targets: client visits, sales of crane inspections and certificates issued. The General Manager approves the plan.",
+		"The year is shared out into four quarters with one click, each with a quarter of every target; asking again does not make a second set.",
+		"The quarter becomes three months. When someone tries to slip a new activity into a month that the year never planned, the system refuses it.",
+		"The current month is broken down into weeks, ready for the work of the days.",
+		"At the end of the day the inspector writes down the three plants visited and an unplanned write-up, and sends the day to the manager, who is told at once.",
+		"Another manager cannot approve someone else's team. The inspector's own manager approves, and the three visits appear in the week, the month, the quarter and the year.",
+		"The General Manager reads planned against achieved. The week's visits are ahead of target, and the Sales Manager writes why next to them.",
+		"Accounts invoices four crane inspections. The sales target moves by exactly the invoiced amount.",
+		"The General Manager looks at the best-selling services and the biggest customers. The total is checked against the invoices and agrees.",
+		"The invoice posts balanced entries to the ledger, and payroll is run in HRMS as it is.",
 	],
 	"9": [
 		"The inspector opens the day's job in the office, then drives to a site with no network.",
@@ -169,13 +166,6 @@ STORIES_AR = {
 		"في المكتب يفتح المراجع صفحة «اعتماداتي». يصل كل سجل ومعه ما يهم: البنود الراسبة، والقراءات الخارجة عن الحدود، ومعاينة للمستند. أما المفتش فلا يجد في الصفحة نفسها شيئًا من عمله ليعتمده.",
 		"يعتمد المدير الفني السجلين من الصفحة نفسها، فتصدر الشهادتان وتُرسلان إلى العميل تلقائيًا.",
 		"يفتح قسم الحسابات الطلب للمرة الأخيرة ويُصدر الفاتورة بزر واحد. ويعرض الطلب الرحلة كاملة، رافعة رافعة، من المكالمة إلى الفاتورة.",
-	],
-	"M": [
-		"تترك الشركة نظامها القديم دون أن تترك تاريخها. يجري مدير النظام أولًا تجربة للنقل على موقع الاختبار ويجمع كل الأخطاء.",
-		"يقارن مدير النظام أعداد ما وصل بما كان موجودًا: العملاء والمعدات والشهادات.",
-		"يفتح المدير الفني عينة من السجلات ويقارنها بالنظام القديم حقلًا بحقل.",
-		"الأخطاء واردة، لذلك يُعاد تشغيل الاستيراد لإثبات أنه لا ينشئ نسخة ثانية من أي سجل.",
-		"يحمل عميل شهادة طُبعت منذ زمن. يدخل رقمها والرقم التسلسلي فيتعرف عليها النظام الجديد."
 	],
 	"3": [
 		"يريد العميل التوقف عن الاتصال لطلب نسخ الشهادات. يمنح موظف المبيعات مسؤولَ المشتريات لدى العميل حسابًا على البوابة، مرتبطًا بهذا العميل وحده.",
@@ -240,12 +230,16 @@ STORIES_AR = {
 		"قبل انتهاء السجل التجاري بأسابيع يُنبَّه المدير العام، ويُنبَّه كذلك قبل مرور 12 شهرًا دون مراجعة للإدارة.",
 	],
 	"8": [
-		"يحدد المدير العام أهداف العام ويقسمها إلى أرباع وأشهر وأسابيع.",
-		"في نهاية كل يوم يدوّن المفتش ما أنجزه، وبعد اعتماده تتقدم نسبة الخطة السنوية.",
-		"يقارن المدير العام بين المخطط والمنجز ويرى مواضع الاختلاف.",
-		"يصدر المحاسب فاتورة لمهمة منجزة بضريبة 15% فتُرحَّل القيود إلى الحسابات الصحيحة.",
-		"تُرسل الفاتورة إلى بيئة الاختبار في هيئة الزكاة والضريبة والجمارك فتعود مقبولة مع رمز الاستجابة السريعة.",
-		"تقارن المبيعات هدفها بالواقع، فتتطابق الأرقام مع الفواتير."
+		"يحدد مدير المبيعات أهداف العام: زيارات العملاء، ومبيعات فحص الرافعات، وعدد الشهادات الصادرة، ويعتمد المدير العام الخطة.",
+		"تُقسَّم السنة إلى أربعة أرباع بضغطة واحدة، ولكل ربع نصيبه من كل هدف، ولا يُنشئ تكرار الطلب مجموعة ثانية.",
+		"يُقسَّم الربع إلى ثلاثة أشهر. وعندما يحاول أحدهم إضافة نشاط جديد إلى شهر لم تخطط له السنة، يرفض النظام ذلك.",
+		"يُقسَّم الشهر الحالي إلى أسابيع استعدادًا لعمل الأيام.",
+		"في نهاية اليوم يسجل المفتش المصانع الثلاثة التي زارها ومهمة غير مخططة، ويرسل اليوم إلى مديره الذي يصله إشعار فورًا.",
+		"لا يستطيع مدير آخر اعتماد يوم موظف من فريق غيره. يعتمده مدير المفتش نفسه، فتظهر الزيارات الثلاث في الأسبوع والشهر والربع والسنة.",
+		"يقرأ المدير العام المخطط مقابل المنجز. زيارات الأسبوع تجاوزت المستهدف، فيكتب مدير المبيعات سبب الانحراف بجانبها.",
+		"يصدر قسم الحسابات فاتورة بأربعة فحوص للرافعات، فيتحرك هدف المبيعات بقيمة الفاتورة تمامًا.",
+		"يطّلع المدير العام على أكثر الخدمات مبيعًا وأكبر العملاء، ويُطابَق الإجمالي مع الفواتير فيتفقان.",
+		"تُرحَّل الفاتورة بقيود متوازنة إلى دفتر الأستاذ، وتُدار الرواتب في نظام الموارد البشرية كما هو.",
 	],
 	"9": [
 		"يفتح المفتش مهمة اليوم في المكتب ثم يتوجه إلى موقع لا تتوفر فيه شبكة.",

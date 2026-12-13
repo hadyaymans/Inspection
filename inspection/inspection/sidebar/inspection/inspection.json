@@ -1333,9 +1333,313 @@
    "show_arrow": 0,
    "type": "Section Break",
    "link_type": "DocType",
+   "label": "Plans and Performance",
+   "icon": "bar-chart",
+   "idx": 91
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Operational Plan",
+   "link_to": "Operational Plan",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 92
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Daily Activity",
+   "link_to": "Daily Activity",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 93
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Plan Performance",
+   "link_to": "Plan Performance",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 94
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Sales Target vs Actual",
+   "link_to": "Sales Target vs Actual",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 95
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Inspection Sales Analysis",
+   "link_to": "Inspection Sales Analysis",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 96
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "link_type": "DocType",
+   "label": "Accounts and Payroll",
+   "icon": "book-open",
+   "idx": 97
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 98
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 99
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Journal Entry",
+   "link_to": "Journal Entry",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 100
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Chart of Accounts",
+   "link_to": "Account",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 101
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "General Ledger",
+   "link_to": "General Ledger",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 102
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Accounts Receivable",
+   "link_to": "Accounts Receivable",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 103
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Profit and Loss Statement",
+   "link_to": "Profit and Loss Statement",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 104
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Balance Sheet",
+   "link_to": "Balance Sheet",
+   "link_type": "Report",
+   "icon": null,
+   "idx": 105
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Salary Structure",
+   "link_to": "Salary Structure",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 106
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Payroll Entry",
+   "link_to": "Payroll Entry",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 107
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Salary Slip",
+   "link_to": "Salary Slip",
+   "link_type": "DocType",
+   "icon": null,
+   "idx": 108
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "link_type": "DocType",
    "label": "Setup",
    "icon": "settings",
-   "idx": 91
+   "idx": 109
   },
   {
    "added": 0,
@@ -1351,7 +1655,7 @@
    "label": "Inspection Settings",
    "link_to": "Inspection Settings",
    "link_type": "DocType",
-   "idx": 92
+   "idx": 110
   },
   {
    "added": 0,
@@ -1367,7 +1671,7 @@
    "label": "Department",
    "link_to": "Department",
    "link_type": "DocType",
-   "idx": 93
+   "idx": 111
   },
   {
    "added": 0,
@@ -1383,7 +1687,7 @@
    "label": "Employee",
    "link_to": "Employee",
    "link_type": "DocType",
-   "idx": 94
+   "idx": 112
   },
   {
    "added": 0,
@@ -1399,7 +1703,7 @@
    "label": "ISO Standard",
    "link_to": "ISO Standard",
    "link_type": "DocType",
-   "idx": 95
+   "idx": 113
   },
   {
    "added": 0,
@@ -1415,7 +1719,7 @@
    "label": "ISO Clause",
    "link_to": "ISO Clause",
    "link_type": "DocType",
-   "idx": 96
+   "idx": 114
   },
   {
    "added": 0,
@@ -1431,7 +1735,7 @@
    "label": "Inspection Type",
    "link_to": "Inspection Type",
    "link_type": "DocType",
-   "idx": 97
+   "idx": 115
   },
   {
    "added": 0,
@@ -1447,7 +1751,7 @@
    "label": "Accreditation Body",
    "link_to": "Accreditation Body",
    "link_type": "DocType",
-   "idx": 98
+   "idx": 116
   },
   {
    "added": 0,
@@ -1463,7 +1767,7 @@
    "label": "Equipment Category",
    "link_to": "Equipment Category",
    "link_type": "DocType",
-   "idx": 99
+   "idx": 117
   },
   {
    "added": 0,
@@ -1479,7 +1783,7 @@
    "label": "Equipment Type",
    "link_to": "Equipment Type",
    "link_type": "DocType",
-   "idx": 100
+   "idx": 118
   },
   {
    "added": 0,
@@ -1495,7 +1799,7 @@
    "label": "Inspection Activity",
    "link_to": "Inspection Activity",
    "link_type": "DocType",
-   "idx": 101
+   "idx": 119
   },
   {
    "added": 0,
@@ -1511,7 +1815,7 @@
    "label": "Reference Standard",
    "link_to": "Reference Standard",
    "link_type": "DocType",
-   "idx": 102
+   "idx": 120
   },
   {
    "added": 0,
@@ -1527,7 +1831,7 @@
    "label": "Inspection Method",
    "link_to": "Inspection Method",
    "link_type": "DocType",
-   "idx": 103
+   "idx": 121
   },
   {
    "added": 0,
@@ -1543,7 +1847,7 @@
    "label": "Inspection Procedure",
    "link_to": "Inspection Procedure",
    "link_type": "DocType",
-   "idx": 104
+   "idx": 122
   },
   {
    "added": 0,
@@ -1559,7 +1863,7 @@
    "label": "Inspection Checklist Template",
    "link_to": "Inspection Checklist Template",
    "link_type": "DocType",
-   "idx": 105
+   "idx": 123
   },
   {
    "added": 0,
@@ -1575,7 +1879,7 @@
    "label": "Inspector Category",
    "link_to": "Inspector Category",
    "link_type": "DocType",
-   "idx": 106
+   "idx": 124
   },
   {
    "added": 0,
@@ -1591,7 +1895,7 @@
    "label": "Inspector Competency",
    "link_to": "Inspector Competency",
    "link_type": "DocType",
-   "idx": 107
+   "idx": 125
   },
   {
    "added": 0,
@@ -1607,7 +1911,7 @@
    "label": "Inspector Authorization",
    "link_to": "Inspector Authorization",
    "link_type": "DocType",
-   "idx": 108
+   "idx": 126
   },
   {
    "added": 0,
@@ -1623,10 +1927,10 @@
    "label": "Conflict of Interest",
    "link_to": "Inspector Conflict of Interest",
    "link_type": "DocType",
-   "idx": 109
+   "idx": 127
   }
  ],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-15 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

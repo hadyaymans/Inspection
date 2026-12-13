@@ -21,8 +21,8 @@ from inspection.doc_builder import _pdf
 from inspection.doc_builder import brd, planned
 
 # Phase order, the phases already built, and the green scenario file and title of each.
-ORDER = ["P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "M"]
-BUILT = {"P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7"}
+ORDER = ["P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7", "P8", "P9"]
+BUILT = {"P0", "P1", "P2", "P2b", "P3", "P4", "P5", "P6", "P7", "P8"}
 GS = {
 	"P0": ("0", "المرحلة 0: الأساسيات"),
 	"P1": ("1", "المرحلة 1: البيانات الأساسية للفحص"),
@@ -33,9 +33,8 @@ GS = {
 	"P5": ("5", "المرحلة 5: الموارد البشرية والكفاءة"),
 	"P6": ("6", "المرحلة 6: ضبط الوثائق والشكاوى"),
 	"P7": ("7", "المرحلة 7: التدقيق والمراجعة والمخاطر"),
-	"P8": ("8", "المرحلة 8: الخطط والمالية"),
+	"P8": ("8", "المرحلة 8: الخطط والأداء وتقارير المبيعات"),
 	"P9": ("9", "المرحلة 9: الأهداف المتقدمة"),
-	"M": ("M", "مسار M: ترحيل البيانات من النظام الحالي"),
 	"ALL": ("ALL", "السيناريو الشامل للنظام"),
 }
 
@@ -171,7 +170,7 @@ def build_client_test():
 	with open(os.path.join(folder, "source", "Client-Test-Guide-AR.md"), encoding="utf-8") as handle:
 		body = markdown.markdown(handle.read(), extensions=["tables"])
 	html = f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{GUIDE_STYLE}</style></head><body>{body}</body></html>'
-	path = os.path.join(folder, "Client-Test-Guide-Phases-0-7.pdf")
+	path = os.path.join(folder, "Client-Test-Guide-Phases-0-8.pdf")
 	with open(path, "wb") as handle:
 		handle.write(_pdf(html))
 	return path
