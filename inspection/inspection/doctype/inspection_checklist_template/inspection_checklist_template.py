@@ -124,6 +124,11 @@ def get_current_template(equipment_type, inspection_method=None):
 	return names[0] if names else None
 
 
+def template_method(template):
+	"""The inspection method a checklist template is written for, if it names one."""
+	return frappe.db.get_value("Inspection Checklist Template", template, "inspection_method") if template else None
+
+
 # --- pick lists for the form ---------------------------------------------------
 
 

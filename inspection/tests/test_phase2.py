@@ -307,6 +307,51 @@ class TestPhase2(IntegrationTestCase):
 		frappe.db.set_value("Asset", asset.name, "service_status", "In Service")
 		self.job(request, test_equipment=[{"asset": asset.name}])
 
+	def test_lead_inspector_is_named(self):
+		job = self.job(self.ordered_request())
+		self.assertEqual(frappe.db.get_value("Inspection Work Order", job.name, "lead_inspector_name"), "P2 Lead")
+
+	def test_equipment_brings_the_method_of_its_checklist(self):
+		request = as_user(SALES, insert, {
+			"doctype": "Inspection Request", "customer": self.customer, "address": self.site, "request_source": "Phone",
+			"items": [{"equipment_type": "P2-CRN", "client_equipment": self.crane}],
+		})
+		self.assertEqual(request.items[0].inspection_method, "P2-VT")
+
+	def test_method_needs_its_test_equipment(self):
+		frappe.get_doc({"doctype": "Asset Category", "name": "P2 Load Cells",
+						"asset_category_name": "P2 Load Cells"}).db_insert()
+		method = frappe.get_doc("Inspection Method", "P2-VT")
+		method.append("test_equipment_categories", {"asset_category": "P2 Load Cells"})
+		method.save()
+		request = self.ordered_request()
+		with self.assertRaises(frappe.ValidationError):
+			self.job(request)
+		asset = frappe.get_doc({"doctype": "Asset", "asset_name": "P2 Load cell", "item_code": "P2-SVC",
+								"asset_category": "P2 Load Cells", "company": self.company,
+								"service_status": "In Service"})
+		asset.db_insert()
+		self.job(request, test_equipment=[{"asset": asset.name}])
+
+	def test_inspector_sees_only_the_jobs_they_are_on(self):
+		job = self.job(self.ordered_request(), inspectors=[])
+		record = self.inspected_record(job)
+		outsider = "p2-inspector2@example.com"
+		for doctype, name in (("Inspection Work Order", job.name), ("Inspection Record", record.name)):
+			self.assertIn(name, as_user(INSPECTOR, frappe.get_list, doctype, pluck="name"))
+			self.assertNotIn(name, as_user(outsider, frappe.get_list, doctype, pluck="name"))
+			self.assertFalse(frappe.has_permission(doctype, "read", name, user=outsider))
+			self.assertTrue(frappe.has_permission(doctype, "read", name, user=INSPECTOR))
+			self.assertIn(name, as_user(TM, frappe.get_list, doctype, pluck="name"))
+
+	def test_inspector_performance_includes_the_to_day(self):
+		from inspection.inspection.report.inspector_performance.inspector_performance import execute
+
+		self.job(self.ordered_request())
+		day = str(getdate(self.start))
+		rows = execute({"from_date": day, "to_date": day})[1]
+		self.assertIn(self.lead, [r.employee for r in rows])
+
 	def test_job_needs_a_sales_order(self):
 		request = self.ordered_request()
 		frappe.db.set_value("Inspection Request", request.name, "sales_order", None)

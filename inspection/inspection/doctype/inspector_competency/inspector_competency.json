@@ -103,7 +103,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-12 21:30:00.000000",
+ "modified": "2026-12-13 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspector Competency",
@@ -165,6 +165,20 @@
    "read": 1,
    "report": 1,
    "print": 1
+  },
+  {
+   "role": "General Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
   }
  ],
  "track_changes": 1,

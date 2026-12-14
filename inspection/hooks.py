@@ -20,7 +20,7 @@ after_install = "inspection.install.after_install"
 after_migrate = "inspection.install.after_migrate"
 
 # Phase 7: unread policies and the yearly declaration are asked for after login
-app_include_js = "/assets/inspection/js/login_prompts.js"
+app_include_js = ["/assets/inspection/js/login_prompts.js", "/assets/inspection/js/employee_link.js"]
 extend_bootinfo = "inspection.inspection.doctype.policy_acknowledgement.policy_acknowledgement.extend_bootinfo"
 
 doctype_js = {
@@ -36,6 +36,15 @@ portal_menu_items = [{"title": "Inspection Portal", "route": "/client", "role": 
 override_doctype_dashboards = {"Asset": "inspection.doctype_triggers.assets.asset.asset.get_dashboard_data"}
 
 # Sign-off applies to every DocType that carries an "Approval Signature" table.
+permission_query_conditions = {
+	"Inspection Work Order": "inspection.inspection.doctype.inspection_work_order.inspection_work_order.get_permission_query_conditions",
+	"Inspection Record": "inspection.inspection.doctype.inspection_record.inspection_record.get_permission_query_conditions",
+}
+has_permission = {
+	"Inspection Work Order": "inspection.inspection.doctype.inspection_work_order.inspection_work_order.has_permission",
+	"Inspection Record": "inspection.inspection.doctype.inspection_record.inspection_record.has_permission",
+}
+
 doc_events = {
 	"User": {
 		"validate": "inspection.doctype_triggers.core.user.user.clear_signature_background",

@@ -4,13 +4,13 @@
 <div style="max-width: 600px; margin: 40px auto;">
 	<h2>Certificate Verification / التحقق من الشهادة</h2>
 	<form method="get" action="/verify-certificate" style="display:flex; gap:8px; flex-wrap:wrap; margin:18px 0;">
-		<input name="certificate" value="{{ number }}" placeholder="Certificate No / رقم الشهادة" class="form-control" style="flex:1; min-width:180px" required>
-		<input name="serial" value="{{ serial }}" placeholder="Equipment serial / الرقم التسلسلي" class="form-control" style="flex:1; min-width:180px" required>
+		<input name="q" value="{{ q }}" placeholder="Certificate No or serial / رقم الشهادة أو الرقم التسلسلي" class="form-control" style="flex:1; min-width:220px" required>
 		<button class="btn btn-primary">Verify / تحقق</button>
 	</form>
 	{% if limited %}
 	<p style="color: #b91c1c; font-weight: bold;">Too many checks from this address. Try again in an hour. / محاولات كثيرة، حاول بعد ساعة.</p>
-	{% elif certificate %}
+	{% elif certificates %}
+	{% for certificate in certificates %}
 	{% set ok = certificate.status == "Valid" %}
 	<p style="font-size: 20px; font-weight: bold; color: {{ '#15803d' if ok else '#b91c1c' }};">
 		{{ certificate.name }}: {{ certificate.status }} / {{ certificate.status_ar }}
@@ -23,8 +23,9 @@
 		<tr><th>Valid Until / صالحة حتى</th><td>{{ frappe.utils.formatdate(certificate.valid_until) if certificate.valid_until else "—" }}</td></tr>
 		{% if certificate.superseded_by %}<tr><th>Replaced By / استُبدلت بـ</th><td>{{ certificate.superseded_by }}</td></tr>{% endif %}
 	</table>
+	{% endfor %}
 	{% elif searched %}
-	<p style="color: #b91c1c; font-weight: bold;">No certificate matches. Check the number and the serial. / لا توجد شهادة مطابقة. تأكد من الرقم والرقم التسلسلي.</p>
+	<p style="color: #b91c1c; font-weight: bold;">No certificate matches. Check the certificate number or the serial. / لا توجد شهادة مطابقة. تأكد من رقم الشهادة أو الرقم التسلسلي.</p>
 	{% endif %}
 </div>
 {% endblock %}

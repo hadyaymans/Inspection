@@ -65,7 +65,7 @@ ROUTES = {
 		"Client portal › Reports › Project follow-up / Defective / Due › Excel — /client?tab=reports",
 		"Client portal › Documents › Download — /client?tab=documents",
 		"Daily scheduled job inspection.portal.send_expiry_reminders (no screen) — Email Queue: /app/email-queue",
-		"Public page — /verify-certificate?certificate=<no>&serial=<serial>",
+		"Public page — /verify-certificate?q=<certificate no or serial>",
 	],
 	"4": [
 		"Inspection workspace › Suppliers and Purchasing › Supplier Evaluation › + Add › Submit — /app/supplier-evaluation/new",

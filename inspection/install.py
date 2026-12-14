@@ -376,6 +376,8 @@ PLAN_ROLES = ("General Manager", "Technical Manager", "Quality Manager", "Sales 
 
 
 def make_phase8_records():
+	# Inspection Sales Analysis reports on Sales Invoice
+	give_permission("Sales Invoice", "General Manager", ("read", "report", "print", "export"))
 	"""Plans and performance: a head of department prepares a plan and the General Manager approves it; an employee
 	sends the day for approval and a manager approves it (the controller checks it is the employee's own manager)."""
 	make_workflow(

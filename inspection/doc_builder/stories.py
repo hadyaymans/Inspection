@@ -49,7 +49,7 @@ STORIES = {
 		"Before the plant meeting the buyer opens the project follow-up: every crane with its state, the defective one and the one due soon.",
 		"The buyer downloads our accreditation certificate and their own inspection programme from the documents library.",
 		"Thirty days before a certificate expires, the system e-mails the client once; it does not repeat the next day.",
-		"A safety officer at the gate scans the QR on a crane, or types the certificate number and serial: the status shows, and nothing about the client.",
+		"A safety officer at the gate scans the QR on a crane, or types the certificate number or the serial: the status shows, and nothing about the client.",
 	],
 	"4": [
 		"Before buying anything, the Quality Manager evaluates the suppliers. The score decides: approved, approved under watch, or not approved.",
@@ -179,7 +179,7 @@ STORIES_AR = {
 		"قبل اجتماع المصنع يفتح المستخدم تقرير متابعة المشروع: كل رافعة وحالتها، والمعيبة، والتي اقترب موعدها.",
 		"ينزّل المستخدم شهادة اعتمادنا وبرنامج الفحص الخاص به من مكتبة المستندات.",
 		"قبل انتهاء الشهادة بثلاثين يومًا يرسل النظام بريدًا إلى العميل مرة واحدة، ولا يكرره في اليوم التالي.",
-		"يمسح مسؤول السلامة عند البوابة رمز QR على الرافعة، أو يكتب رقم الشهادة والرقم التسلسلي، فتظهر الحالة دون أي بيانات عن العميل.",
+		"يمسح مسؤول السلامة عند البوابة رمز QR على الرافعة، أو يكتب رقم الشهادة أو الرقم التسلسلي، فتظهر الحالة دون أي بيانات عن العميل.",
 	],
 	"4": [
 		"قبل أي شراء، يقيّم مدير الجودة الموردين، والدرجة هي التي تحدد: معتمد، أو معتمد تحت المتابعة، أو غير معتمد.",

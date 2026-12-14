@@ -12,6 +12,7 @@ from frappe.utils import add_days, get_datetime, getdate, now_datetime, today
 
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
+	template_method,
 )
 from inspection.inspection.doctype.inspector_authorization.inspector_authorization import (
 	is_authorized,
@@ -83,6 +84,7 @@ class InspectionWorkOrder(Document):
 		if len(set(employees)) != len(employees):
 			frappe.throw(_("An inspector is listed twice."))
 		self.lead_inspector = leads[0].employee
+		self.lead_inspector_name = frappe.db.get_value("Employee", self.lead_inspector, "employee_name")
 
 	def set_templates(self):
 		for row in self.equipment:
@@ -92,6 +94,7 @@ class InspectionWorkOrder(Document):
 				frappe.throw(
 					_("Row {0}: no approved checklist template for {1}.").format(row.idx, row.equipment_type)
 				)
+			row.inspection_method = row.inspection_method or template_method(row.checklist_template)
 
 	def validate_inspectors(self):
 		on_date = getdate(self.scheduled_start)
@@ -161,6 +164,21 @@ class InspectionWorkOrder(Document):
 					)
 				)
 			row.calibration_expiry = asset.calibration_expiry
+		self.validate_required_equipment()
+
+	def validate_required_equipment(self):
+		"""Each instrument category a row's method requires must be on the job."""
+		attached = {frappe.db.get_value("Asset", row.asset, "asset_category") for row in self.test_equipment}
+		for method in sorted({row.inspection_method for row in self.equipment if row.inspection_method}):
+			required = frappe.get_all(
+				"Inspection Method Asset Category", {"parent": method, "parenttype": "Inspection Method"},
+				pluck="asset_category", order_by="idx",
+			)
+			missing = [category for category in required if category not in attached]
+			if missing:
+				frappe.throw(
+					_("Inspection Method {0} needs test equipment of: {1}.").format(method, ", ".join(missing))
+				)
 
 	# ---------------------------------------------------------------- field work
 	def check_team_member(self):
@@ -240,6 +258,42 @@ class InspectionWorkOrder(Document):
 			from inspection.inspection.doctype.inspection_request.inspection_request import set_status
 
 			set_status(self.inspection_request, "Certified")
+
+
+# A user whose only inspection role is Inspector sees the jobs, and their records, that they are on.
+SEES_ALL_JOBS = {
+	"System Manager", "Technical Manager", "General Manager", "Senior Inspection Engineer", "Quality Manager",
+	"Internal Auditor", "Sales User", "Sales Manager", "Accounts User", "Accounts Manager",
+}
+
+
+def own_jobs_only(user):
+	roles = set(frappe.get_roles(user))
+	return "Inspector" in roles and not roles & SEES_ALL_JOBS
+
+
+def own_jobs_sql(user):
+	return (
+		"select parent from `tabJob Order Inspector` where parenttype = 'Inspection Work Order' "
+		f"and user_id = {frappe.db.escape(user)}"
+	)
+
+
+def is_on_job(user, job):
+	return bool(frappe.db.exists(
+		"Job Order Inspector", {"parent": job, "parenttype": "Inspection Work Order", "user_id": user}
+	))
+
+
+def get_permission_query_conditions(user=None, doctype=None):
+	user = user or frappe.session.user
+	if own_jobs_only(user):
+		return f"`tabInspection Work Order`.name in ({own_jobs_sql(user)})"
+
+
+def has_permission(doc, ptype=None, user=None, debug=False):
+	user = user or frappe.session.user
+	return not own_jobs_only(user) or doc.is_new() or is_on_job(user, doc.name)
 
 
 def worked_on(employee, client_equipment):

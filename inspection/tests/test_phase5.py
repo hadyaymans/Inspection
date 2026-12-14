@@ -257,6 +257,16 @@ class TestPhase5(IntegrationTestCase):
 		row = next(r for r in data if r["employee"] == self.lead)
 		self.assertEqual(row[frappe.scrub("P2-CRN")], "A")
 
+	def test_reports_show_every_inspector_to_the_managers(self):
+		"""HRMS limits a manager who is an employee to their own staff; these management reports still list all."""
+		from frappe.desk.query_report import run
+
+		frappe.permissions.add_user_permission("Employee", self.assistant, TM)
+		for user in (TM, GM, "p2-quality@example.com"):
+			for report in ("Qualified Inspectors", "Competency Matrix"):
+				rows = as_user(user, run, report, filters={})["result"]
+				self.assertIn(self.lead, [r["employee"] for r in rows], (user, report))
+
 	def test_setup(self):
 		self.assertTrue(frappe.db.exists("Workflow", "Training Request Approval"))
 		self.assertTrue(frappe.db.exists("Appraisal Template", "Inspector Appraisal"))

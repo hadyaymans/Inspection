@@ -2,13 +2,14 @@
 
 import frappe
 from frappe import _
-from frappe.utils import flt, time_diff_in_hours
+from frappe.utils import add_days, flt, time_diff_in_hours
 
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	columns = [
-		{"fieldname": "employee", "label": _("Inspector"), "fieldtype": "Link", "options": "Employee", "width": 130},
+		# Data, not Link: a Link lets HRMS user permissions hide other inspectors from this report
+		{"fieldname": "employee", "label": _("Inspector"), "fieldtype": "Data", "width": 130},
 		{"fieldname": "employee_name", "label": _("Name"), "fieldtype": "Data", "width": 160},
 		{"fieldname": "jobs", "label": _("Jobs"), "fieldtype": "Int", "width": 70},
 		{"fieldname": "inspections", "label": _("Approved Inspections"), "fieldtype": "Int", "width": 110},
@@ -24,8 +25,8 @@ def execute(filters=None):
 		date_filter = " and wo.scheduled_start >= %(from_date)s"
 		values["from_date"] = filters.from_date
 	if filters.get("to_date"):
-		date_filter += " and wo.scheduled_start <= %(to_date)s"
-		values["to_date"] = filters.to_date
+		date_filter += " and wo.scheduled_start < %(day_after)s"  # the whole To day
+		values["day_after"] = add_days(filters.to_date, 1)
 	jobs = frappe.db.sql(
 		f"""select i.employee, i.employee_name, wo.name, wo.status, wo.report_status, wo.completed_on, wo.reported_on
 		from `tabJob Order Inspector` i join `tabInspection Work Order` wo on wo.name = i.parent

@@ -1,18 +1,17 @@
-"""Home dashboard of the Inspection workspace (Odoo-style): KPI tiles, charts and to-do lists by role.
+"""Home dashboard of the Inspection app: KPI tiles, charts, pipeline, activity and to-do lists by role.
 
 `get_dashboard` returns only the sections the current user's roles call for. A tile carries the list it opens
-(doctype + filters), so every number leads to the documents behind it. The block that draws it lives in
-block.html / block.js / block.css next to this file and is installed as the Custom HTML Block
-"Inspection Dashboard" by `install_block` (run on every migrate).
+(doctype + filters) and every chart point carries its own, so each number leads to the documents behind it.
+It is drawn by the Desk page `inspection-dashboard` (inspection/page/inspection_dashboard). This module also
+installs the banner block that opens the page from the Inspection workspace.
 """
 
 import os
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_months, flt, get_first_day, getdate, now_datetime, nowdate, today
+from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day, getdate, now_datetime, today
 
-BLOCK = "Inspection Dashboard"
 ALL = {"System Manager", "Administrator"}
 
 # section key -> roles that see it
@@ -30,8 +29,8 @@ HOME_ROLES = set().union(*SECTIONS.values()) | {"Admin Officer", "Internal Audit
 
 PERIODS = {"month": _("This month"), "quarter": _("This quarter"), "year": _("This year"), "30": _("Last 30 days")}
 
-COLORS = {"blue": "#2f80ed", "green": "#27ae60", "orange": "#f2994a", "red": "#eb5757", "purple": "#9b51e0",
-		  "teal": "#17a2b8", "gray": "#828282"}
+COLORS = {"blue": "#2a78d6", "green": "#0ca30c", "orange": "#eb6834", "red": "#d03b3b", "purple": "#4a3aa7",
+		  "teal": "#1baf7a", "yellow": "#fab219", "gray": "#8a8a85"}
 
 
 # ------------------------------------------------------------------ entry point
@@ -57,6 +56,8 @@ def get_dashboard(period="month"):
 		"periods": PERIODS,
 		"period_label": f"{frappe.utils.formatdate(start)} – {frappe.utils.formatdate(end)}",
 		"currency": ctx.currency,
+		"pipeline": _pipeline() if everything or roles & PIPELINE_ROLES else [],
+		"activity": _activity(),
 		"sections": [s for s in sections if s and (s.get("tiles") or s.get("charts") or s.get("lists"))],
 	}
 
@@ -84,6 +85,40 @@ def _currency():
 	company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(
 		"Global Defaults", "default_company")
 	return (company and frappe.get_cached_value("Company", company, "default_currency")) or "SAR"
+
+
+# ------------------------------------------------------------------ across sections
+PIPELINE_ROLES = {"General Manager", "Sales User", "Sales Manager", "Technical Manager", "Admin Officer"}
+
+
+def _pipeline():
+	"""How many requests sit at each stage; every stage opens its list."""
+	by_status = grouped("Inspection Request", "status", {"status": ("in", PIPELINE)})
+	return [{"label": _(s), "value": by_status.get(s, 0),
+			 "route": ["List", "Inspection Request", {"status": s}]} for s in PIPELINE]
+
+
+ACTIVITY = (("Inspection Request", "customer_name", "blue"), ("Inspection Work Order", "customer", "teal"),
+			("Inspection Certificate", None, "green"), ("Sales Invoice", "customer_name", "purple"))
+
+
+def _activity(limit=10):
+	"""Latest changes to the documents this user may read (get_list applies permissions)."""
+	rows = []
+	for doctype, title, color in ACTIVITY:
+		if not frappe.has_permission(doctype, "read"):
+			continue
+		fields = ["name", "modified", "docstatus"] + ([title] if title else [])
+		for r in frappe.get_list(doctype, fields=fields, order_by="modified desc", limit=limit):
+			rows.append({"doctype": _(doctype), "title": (title and r.get(title)) or r.name, "name": r.name,
+						 "when": str(r.modified), "color": COLORS[color], "route": ["Form", doctype, r.name]})
+	return sorted(rows, key=lambda r: r["when"], reverse=True)[:limit]
+
+
+def month_routes(doctype, date_field, keys, filters):
+	"""One list route per month, for the points of a monthly chart."""
+	return [["List", doctype, {**filters, date_field: ["between", [f"{k}-01", str(get_last_day(f"{k}-01"))]]}]
+			for k in keys]
 
 
 # ------------------------------------------------------------------ building blocks
@@ -207,11 +242,13 @@ def _management(ctx):
 	bad = monthly("Inspection Certificate", "issue_date", filters=unsafe)
 	income = monthly("Sales Invoice", "posting_date", value="base_net_total", filters=revenue)
 	charts = [
-		{"title": _("Certificates and unsafe reports by month"), "type": "bar", "colors": [COLORS["green"], COLORS["red"]],
-		 "stacked": 1, "data": {"labels": labels, "datasets": [
+		{"title": _("Certificates and unsafe reports by month"), "type": "bar", "colors": [COLORS["blue"], COLORS["red"]],
+		 "links": [month_routes("Inspection Certificate", "issue_date", keys, f) for f in (issued, unsafe)],
+		 "data": {"labels": labels, "datasets": [
 			 {"name": _("Certificates"), "values": [safe.get(k, 0) for k in keys]},
 			 {"name": _("Unsafe reports"), "values": [bad.get(k, 0) for k in keys]}]}},
 		{"title": _("Revenue by month (before VAT)"), "type": "line", "colors": [COLORS["blue"]], "currency": ctx.currency,
+		 "links": [month_routes("Sales Invoice", "posting_date", keys, {"docstatus": 1})],
 		 "data": {"labels": labels, "datasets": [{"name": _("Revenue"), "values": [income.get(k, 0) for k in keys]}]}},
 	]
 	top = frappe.db.sql(
@@ -244,10 +281,12 @@ def _sales(ctx):
 			 color="green", icon="trophy", currency=ctx.currency,
 			 previous=total("Sales Order", "base_net_total", {"docstatus": 1, "transaction_date": between(ctx, True)})),
 	]
-	by_status = grouped("Inspection Request", "status", {"status": ("in", PIPELINE)})
-	charts = [{"title": _("Requests by stage"), "type": "bar", "colors": [COLORS["blue"]],
-			   "data": {"labels": [_(s) for s in PIPELINE],
-						"datasets": [{"name": _("Requests"), "values": [by_status.get(s, 0) for s in PIPELINE]}]}}]
+	sources = grouped("Inspection Request", "request_source", {"docstatus": ("<", 2)})
+	names = sorted(sources, key=lambda k: -sources[k])
+	charts = [{"title": _("Requests by source"), "type": "bar", "colors": [COLORS["blue"]],
+			   "links": [[["List", "Inspection Request", {"request_source": k or ["is", "not set"]}] for k in names]],
+			   "data": {"labels": [_(k or "Not set") for k in names],
+						"datasets": [{"name": _("Requests"), "values": [sources[k] for k in names]}]}}]
 	rows = frappe.get_all("Inspection Request", {"docstatus": 0, "status": "Draft"},
 						  ["name", "customer_name", "request_source", "request_date"], order_by="creation desc", limit=6)
 	lists = [{"title": _("Latest new requests"), "empty": _("No new requests"), "items": [
@@ -289,11 +328,14 @@ def _technical(ctx):
 			 icon="tool"),
 	]
 	load = frappe.db.sql(
-		"""select i.employee_name, count(distinct w.name) from `tabInspection Work Order` w
+		"""select i.employee_name, count(distinct w.name), i.employee from `tabInspection Work Order` w
 		join `tabJob Order Inspector` i on i.parent = w.name and i.parenttype = 'Inspection Work Order'
 		where w.docstatus = 1 and w.status in ('Scheduled', 'In Progress') and w.scheduled_start < %s
-		group by i.employee_name order by 2 desc limit 10""", add_days(ctx.today, 14))
+		group by i.employee, i.employee_name order by 2 desc limit 10""", add_days(ctx.today, 14))
 	charts = [{"title": _("Jobs per inspector, next 14 days"), "type": "bar", "colors": [COLORS["teal"]],
+			   "links": [[["List", "Inspection Work Order", {"name": ["in", frappe.get_all(
+				   "Job Order Inspector", {"employee": r[2], "parenttype": "Inspection Work Order"}, pluck="parent")],
+				   "docstatus": 1, "status": ["in", ["Scheduled", "In Progress"]]}] for r in load]],
 			   "data": {"labels": [r[0] or "-" for r in load], "datasets": [{"name": _("Jobs"),
 																		   "values": [r[1] for r in load]}]}}]
 	assets = frappe.get_all("Asset", {"docstatus": 1, "requires_calibration": 1,
@@ -358,7 +400,10 @@ def _accounts(ctx):
 	billed = monthly("Sales Invoice", "posting_date", value="base_grand_total", filters={"docstatus": 1, "is_return": 0})
 	paid = monthly("Payment Entry", "posting_date", value="base_received_amount", filters=received)
 	charts = [{"title": _("Invoiced and collected by month"), "type": "bar", "currency": ctx.currency,
-			   "colors": [COLORS["blue"], COLORS["green"]], "data": {"labels": labels, "datasets": [
+			   "colors": [COLORS["blue"], COLORS["teal"]],
+			   "links": [month_routes("Sales Invoice", "posting_date", keys, {"docstatus": 1}),
+						 month_routes("Payment Entry", "posting_date", keys, {"docstatus": 1, "payment_type": "Receive"})],
+			   "data": {"labels": labels, "datasets": [
 				   {"name": _("Invoiced"), "values": [billed.get(k, 0) for k in keys]},
 				   {"name": _("Collected"), "values": [paid.get(k, 0) for k in keys]}]}}]
 	rows = frappe.get_all("Sales Invoice", overdue, ["name", "customer_name", "outstanding_amount", "due_date"],
@@ -396,7 +441,8 @@ def _quality(ctx):
 	statuses = grouped("Supplier", "approval_status", {"disabled": 0})
 	order = ("Approved", "Conditional", "Pending", "Not Approved")
 	charts = [{"title": _("Suppliers by approval"), "type": "donut",
-			   "colors": [COLORS["green"], COLORS["orange"], COLORS["gray"], COLORS["red"]],
+			   "colors": [COLORS["green"], COLORS["yellow"], COLORS["gray"], COLORS["red"]],
+			   "links": [[["List", "Supplier", {"approval_status": s, "disabled": 0}] for s in order]],
 			   "data": {"labels": [_(s) for s in order], "datasets": [{"values": [statuses.get(s, 0) for s in order]}]}}]
 	return {"key": "quality", "title": _("Quality"), "tiles": tiles, "charts": charts}
 
@@ -427,29 +473,28 @@ LINK_BLOCK = "Inspection Dashboard Link"
 
 
 def install_block():
-	"""Create or refresh the dashboard block and the banner that opens it from the Inspection workspace,
-	from the files next to this module (code is the source)."""
-	_install(BLOCK, "block")
-	_install(LINK_BLOCK, "link")
+	"""Create or refresh the banner that opens the dashboard page from the Inspection workspace (code is the
+	source), and remove the workspace and block the dashboard used to live in."""
+	for doctype in ("Workspace", "Custom HTML Block"):
+		if frappe.db.exists(doctype, "Inspection Dashboard"):
+			frappe.delete_doc(doctype, "Inspection Dashboard", force=True, ignore_permissions=True)
 
-
-def _install(name, stem):
 	here = os.path.dirname(__file__)
 
 	def read(ext):
-		with open(os.path.join(here, f"{stem}.{ext}"), encoding="utf-8") as f:
+		with open(os.path.join(here, f"link.{ext}"), encoding="utf-8") as f:
 			return f.read()
 
 	values = {"html": read("html"), "script": read("js"), "style": read("css"), "private": 0}
-	if frappe.db.exists("Custom HTML Block", name):
-		doc = frappe.get_doc("Custom HTML Block", name)
+	if frappe.db.exists("Custom HTML Block", LINK_BLOCK):
+		doc = frappe.get_doc("Custom HTML Block", LINK_BLOCK)
 		if all(doc.get(k) == v for k, v in values.items()):
 			return
 		doc.update(values)
 		doc.save(ignore_permissions=True)
 	else:
-		frappe.get_doc({"doctype": "Custom HTML Block", "__newname": name, **values}).insert(
-			ignore_permissions=True, set_name=name)
+		frappe.get_doc({"doctype": "Custom HTML Block", "__newname": LINK_BLOCK, **values}).insert(
+			ignore_permissions=True, set_name=LINK_BLOCK)
 
 
 def set_home_workspace(user=None):

@@ -1,0 +1,63 @@
+{
+ "content": null,
+ "creation": "2026-12-13 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "bar-chart",
+ "idx": 0,
+ "modified": "2026-12-13 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "inspection-dashboard",
+ "owner": "Administrator",
+ "page_name": "inspection-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "General Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Technical Manager"
+  },
+  {
+   "role": "Inspector"
+  },
+  {
+   "role": "Senior Inspection Engineer"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Quality Manager"
+  },
+  {
+   "role": "Purchase User"
+  },
+  {
+   "role": "Purchase Manager"
+  },
+  {
+   "role": "Admin Officer"
+  },
+  {
+   "role": "Internal Auditor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Dashboard"
+}

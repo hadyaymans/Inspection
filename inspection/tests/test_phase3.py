@@ -181,6 +181,12 @@ class TestPhase3(IntegrationTestCase):
 		by_no = self.verify(certificate=self.a_valid.lower(), serial=" p3a-sn-1 ").certificate
 		self.assertEqual(by_no.name, self.a_valid)
 		self.assertIsNone(self.verify(certificate=self.a_valid, serial="P3A-SN-2").certificate)  # wrong serial
+		# one thing is enough: the number (full or short) or the serial alone
+		year, number = self.a_valid.split("-")[1:]
+		for q in (self.a_valid.lower(), f"{year}-{int(number)}", f"{year}{int(number)}"):
+			self.assertEqual(self.verify(q=q).certificate.name, self.a_valid)
+		self.assertIn(self.a_valid, [c.name for c in self.verify(q="p3a sn1").certificates])
+		self.assertIsNone(self.verify(q="P3A-SN").certificate)  # part of a serial matches nothing
 		shown = set(by_qr)
 		self.assertFalse(shown & {"customer", "customer_name", "findings", "result"})
 

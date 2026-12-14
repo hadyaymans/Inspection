@@ -215,15 +215,16 @@ def run():
 			by_qr = check(key=key)
 			by_no = check(certificate=data.valid, serial="GS3A-SN-1")
 			wrong = check(certificate=data.valid, serial="GS3A-SN-2")
+			alone = check(q="gs3asn1")
 		finally:
 			frappe.form_dict = saved  # later scenarios print documents and read form_dict
 		hidden = {"customer", "customer_name", "findings", "result"} & set(by_qr)
 		return (f"QR: {by_qr.name} {by_qr.status} {by_qr.type_name}; number+serial: {by_no.name}; wrong serial: "
-				f"{'no match' if not wrong else wrong.name}; client data shown: {sorted(hidden) or 'none'}"), (
-			by_qr.status == "Valid" and by_no.name == data.valid and not wrong and not hidden)
+				f"{'no match' if not wrong else wrong.name}; serial alone: {alone.name if alone else 'no match'}; client data shown: {sorted(hidden) or 'none'}"), (
+			by_qr.status == "Valid" and by_no.name == data.valid and not wrong and bool(alone) and not hidden)
 
-	step("Anyone", "Scan the QR, or open /verify-certificate and type the number and serial",
-		 "Number, status, dates, equipment type and serial only; a wrong serial matches nothing", verify)
+	step("Anyone", "Scan the QR, or open /verify-certificate and type the certificate number or the serial",
+		 "Number, status, dates, equipment type and serial only; a wrong serial matches nothing; number (or 20262) or serial alone is enough", verify)
 
 	frappe.set_user("Administrator")
 	return steps, []

@@ -73,14 +73,20 @@ class TestDashboard(IntegrationTestCase):
 		for email in USERS:
 			self.assertEqual(frappe.db.get_value("User", email, "default_workspace"), "Inspection")
 
-	def test_block_installed(self):
+	def test_page_installed(self):
 		install_block()
-		block = frappe.get_doc("Custom HTML Block", "Inspection Dashboard")
-		self.assertIn("get_dashboard", block.script)
-		dashboard = frappe.get_doc("Workspace", "Inspection Dashboard")
-		self.assertEqual([b.custom_block_name for b in dashboard.custom_blocks], ["Inspection Dashboard"])
+		self.assertTrue(frappe.db.exists("Page", "inspection-dashboard"))
+		self.assertFalse(frappe.db.exists("Workspace", "Inspection Dashboard"))
 		# reached from the Inspection workspace (banner) and its sidebar
 		inspection = frappe.get_doc("Workspace", "Inspection")
 		self.assertIn("Inspection Dashboard Link", [b.custom_block_name for b in inspection.custom_blocks])
-		self.assertNotIn("Inspection Dashboard", [b.custom_block_name for b in inspection.custom_blocks])
-		self.assertTrue(frappe.db.exists("Sidebar Item", {"parent": "Inspection", "link_to": "Inspection Dashboard"}))
+		self.assertTrue(frappe.db.exists("Sidebar Item", {"parent": "Inspection", "link_to": "inspection-dashboard"}))
+
+	def test_chart_points_and_pipeline_open_lists(self):
+		data = get_dashboard("month")
+		self.assertTrue(data["pipeline"])
+		self.assertTrue(all(stage["route"] for stage in data["pipeline"]))
+		for section in data["sections"]:
+			for chart in section.get("charts", []):
+				for links, dataset in zip(chart["links"], chart["data"]["datasets"]):
+					self.assertEqual(len(links), len(dataset["values"]), chart["title"])

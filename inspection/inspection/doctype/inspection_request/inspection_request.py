@@ -11,6 +11,11 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, add_to_date, flt, get_datetime, getdate, today
 
+from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
+	get_current_template,
+	template_method,
+)
+
 STAGES = ("Request", "Service Order", "Quoted", "Ordered", "Scheduled", "Certified", "Invoiced")
 STAGE_OF_STATUS = {
 	"Draft": "Request",
@@ -53,6 +58,9 @@ class InspectionRequest(Document):
 				row.qty = 1
 			if not row.service_item:
 				row.service_item = frappe.db.get_value("Equipment Type", row.equipment_type, "service_item")
+			# the current approved checklist of the type brings its method; the Technical Manager may change it
+			if not row.inspection_method:
+				row.inspection_method = template_method(get_current_template(row.equipment_type))
 
 	def before_submit(self):
 		"""Leaving technical review: the service order must be complete."""

@@ -11,6 +11,12 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
+from inspection.inspection.doctype.inspection_work_order.inspection_work_order import (
+	is_on_job,
+	own_jobs_only,
+	own_jobs_sql,
+)
+
 FAILING = {"Fail", "D"}
 
 
@@ -147,3 +153,14 @@ class InspectionRecord(Document):
 
 	def after_insert(self):
 		frappe.db.set_value("Job Order Equipment", self._job_row_name(), "inspection_record", self.name)
+
+
+def get_permission_query_conditions(user=None, doctype=None):
+	user = user or frappe.session.user
+	if own_jobs_only(user):
+		return f"`tabInspection Record`.work_order in ({own_jobs_sql(user)})"
+
+
+def has_permission(doc, ptype=None, user=None, debug=False):
+	user = user or frappe.session.user
+	return not own_jobs_only(user) or not doc.work_order or is_on_job(user, doc.work_order)

@@ -18,7 +18,8 @@ def execute(filters=None):
 		order_by="employee_name",
 	)
 	columns = [
-		{"fieldname": "employee", "label": _("Inspector"), "fieldtype": "Link", "options": "Employee", "width": 120},
+		# Data, not Link: a Link lets HRMS user permissions hide other inspectors from this report
+		{"fieldname": "employee", "label": _("Inspector"), "fieldtype": "Data", "width": 120},
 		{"fieldname": "employee_name", "label": _("Name"), "fieldtype": "Data", "width": 160},
 		{"fieldname": "inspector_category", "label": _("Category"), "fieldtype": "Data", "width": 90},
 	]

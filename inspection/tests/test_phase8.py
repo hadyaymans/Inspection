@@ -222,6 +222,11 @@ class TestPhase8(IntegrationTestCase):
 		_c, rows, _m, _chart, _cards = analysis.execute({**filters, "group_by": "Service", "top": 1})
 		self.assertEqual(len(rows), 1)
 
+		from frappe.desk.query_report import run
+
+		result = as_user(GM, run, "Inspection Sales Analysis", filters={"company": self.company})
+		self.assertTrue(result["result"])
+
 
 class TestInspectionCost(IntegrationTestCase):
 	"""Cost and profit from what the system already records: the job's times, the inspectors' category rate, the
