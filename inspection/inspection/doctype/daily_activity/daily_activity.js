@@ -23,7 +23,13 @@ frappe.ui.form.on("Daily Activity", {
 	},
 });
 
+function set_total_quantity(frm) {
+	frm.set_value("total_quantity", (frm.doc.entries || []).reduce((t, r) => t + flt(r.quantity), 0));
+}
+
 frappe.ui.form.on("Daily Activity Entry", {
+	quantity: set_total_quantity,
+	entries_remove: set_total_quantity,
 	operational_plan(frm, cdt, cdn) {
 		load_codes(frm, locals[cdt][cdn].operational_plan);
 	},

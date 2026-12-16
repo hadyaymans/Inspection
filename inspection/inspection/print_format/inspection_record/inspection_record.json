@@ -1,0 +1,21 @@
+{
+ "creation": "2026-12-16 18:00:00.000000",
+ "custom_format": 1,
+ "disabled": 0,
+ "doc_type": "Inspection Record",
+ "doctype": "Print Format",
+ "html": "{% from \"inspection/templates/print/control_box.html\" import control_box, signature_block %}\n{% set safe = doc.result == \"Safe\" %}\n{{ control_box(\"Inspection Record\", \"سجل الفحص\", doc.name, issue_no=\"01\", revision_date=frappe.utils.formatdate(doc.inspection_date, \"dd-MM-yyyy\")) }}\n{% if doc.docstatus == 0 %}\n<div style=\"border: 2px solid #b45309; color: #b45309; text-align: center; font-weight: bold; padding: 3px; margin-bottom: 8px;\">DRAFT — NOT ISSUED / مسودة — لم تصدر بعد</div>\n{% endif %}\n<table style=\"width: 100%; font-size: 11px; margin-bottom: 10px;\">\n\t<tr><td><b>Record / السجل:</b> {{ doc.name }}</td><td><b>Job Order / أمر العمل:</b> {{ doc.work_order or \"\" }}</td></tr>\n\t<tr><td><b>Customer / العميل:</b> {{ frappe.db.get_value(\"Customer\", doc.customer, \"customer_name\") or doc.customer or \"\" }}</td><td><b>Inspection Date / تاريخ الفحص:</b> {{ frappe.utils.formatdate(doc.inspection_date) }}</td></tr>\n\t<tr><td><b>Equipment / المعدة:</b> {{ doc.equipment_type or \"\" }} — {{ doc.client_equipment or \"\" }}</td><td><b>Serial No. / الرقم التسلسلي:</b> {{ doc.serial_no or \"\" }}</td></tr>\n\t<tr><td><b>Inspection Type / نوع الفحص:</b> {{ doc.inspection_type or \"\" }}</td><td><b>Method / طريقة الفحص:</b> {{ doc.inspection_method or \"\" }}</td></tr>\n\t<tr><td><b>Inspector / المفتش:</b> {{ frappe.db.get_value(\"Employee\", doc.inspector, \"employee_name\") or doc.inspector or \"\" }}</td>\n\t\t<td><b>Result / النتيجة:</b> {% if doc.result %}<span style=\"font-weight: bold; color: {{ '#15803d' if safe else '#b91c1c' }};\">{{ \"SAFE / آمن\" if safe else \"UNSAFE / غير آمن\" }}</span>{% endif %}</td></tr>\n</table>\n<p style=\"font-size: 11px;\"><b>Checks / بنود الفحص</b></p>\n<table class=\"sign-table\" style=\"font-size: 10px; margin-top: 4px;\">\n\t<tr><th>#</th><th>Section / القسم</th><th>Check / البند</th><th>Result / النتيجة</th><th>Measured / القياس</th><th>Limits / الحدود</th><th>Photo / صورة</th></tr>\n\t{% for row in doc.items %}\n\t<tr{% if row.out_of_limits or row.result in (\"Fail\", \"D\") %} style=\"color: #b91c1c;\"{% endif %}>\n\t\t<td>{{ row.idx }}</td><td>{{ row.section or \"\" }}</td><td style=\"text-align: left;\">{{ row.item_text }}{% if row.remarks %}<br><i>{{ row.remarks }}</i>{% endif %}</td>\n\t\t<td>{{ row.result or row.text_value or \"\" }}</td>\n\t\t<td>{% if row.result_type == \"Measured Value\" %}{{ row.measured_value }} {{ row.unit or \"\" }}{% endif %}</td>\n\t\t<td>{% if row.result_type == \"Measured Value\" %}{{ row.min_value if row.min_value is not none else \"\" }} – {{ row.max_value if row.max_value is not none else \"\" }}{% endif %}</td>\n\t\t<td>{% if row.photo %}<img src=\"{{ row.photo }}\" style=\"max-height: 60px; max-width: 90px;\">{% endif %}</td>\n\t</tr>\n\t{% endfor %}\n</table>\n{% if doc.findings %}<p style=\"font-size: 11px; margin-top: 10px;\"><b>Findings / الملاحظات:</b><br>{{ doc.findings }}</p>{% endif %}\n{% if doc.override_reason %}<p style=\"font-size: 11px;\"><b>Result changed by the Technical Manager / تعديل النتيجة من المدير الفني:</b> {{ doc.override_reason }}</p>{% endif %}\n{{ signature_block(doc.approval_signatures) }}",
+ "margin_bottom": 10.0,
+ "margin_left": 10.0,
+ "margin_right": 10.0,
+ "margin_top": 10.0,
+ "modified": "2026-12-16 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inspection",
+ "name": "Inspection Record",
+ "owner": "Administrator",
+ "pdf_generator": "chrome",
+ "print_format_type": "Jinja",
+ "standard": "Yes",
+ "default_print_language": "en"
+}

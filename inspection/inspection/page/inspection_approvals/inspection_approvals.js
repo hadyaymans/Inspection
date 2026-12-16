@@ -53,7 +53,7 @@ class InspectionApprovals {
 				${f.remarks ? `<span class="text-muted">— ${this.esc(f.remarks)}</span>` : ""}
 				${f.photo ? ` <a href="${encodeURI(f.photo)}" target="_blank">📷</a>` : ""}</li>`).join("")}</ul>`
 			: `<div class="text-muted small">${__("All {0} checks passed.", [r.checks])}</div>`;
-		const preview = `/printview?doctype=${encodeURIComponent("Inspection Record")}&name=${encodeURIComponent(r.name)}`;
+		const preview = `/printview?doctype=${encodeURIComponent("Inspection Record")}&name=${encodeURIComponent(r.name)}&format=${encodeURIComponent("Inspection Record")}&no_letterhead=1`;
 		const $card = $(`<div class="border rounded p-3 mb-3" style="background:var(--card-bg)">
 			<div class="d-flex justify-content-between flex-wrap">
 				<div><h5 class="mb-1">${this.esc(r.client_equipment)} · ${this.esc(r.customer)}</h5>

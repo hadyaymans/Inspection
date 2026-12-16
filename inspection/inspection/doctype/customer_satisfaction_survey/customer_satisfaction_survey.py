@@ -51,6 +51,12 @@ class CustomerSatisfactionSurvey(Document):
 
 
 @frappe.whitelist()
+def get_questions():
+	"""The survey's questions, so a new form shows them before the first save."""
+	return list(QUESTIONS)
+
+
+@frappe.whitelist()
 def make_complaint(name):
 	survey = frappe.get_doc("Customer Satisfaction Survey", name)
 	survey.check_permission("read")

@@ -9,7 +9,7 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, add_to_date, flt, get_datetime, getdate, today
+from frappe.utils import add_days, add_to_date, cint, flt, get_datetime, getdate, today
 
 from inspection.inspection.doctype.inspection_checklist_template.inspection_checklist_template import (
 	get_current_template,
@@ -34,10 +34,16 @@ class InspectionRequest(Document):
 	def validate(self):
 		self.validate_requested_dates()
 		self.validate_items()
+		self.set_totals()
 		if self.contact_person and not self.contact_email:
 			self.contact_email = frappe.db.get_value("Contact", self.contact_person, "email_id")
 		if self.docstatus == 0:
 			self.status = "Technical Review" if self.get("workflow_state") == "Technical Review" else "Draft"
+
+	def set_totals(self):
+		self.total_qty = sum(cint(row.qty) for row in self.items)
+		self.total_rate = sum(flt(row.rate) for row in self.items)
+		self.total_amount = sum(cint(row.qty) * flt(row.rate) for row in self.items)
 
 	def validate_requested_dates(self):
 		if self.requested_start and self.requested_due:

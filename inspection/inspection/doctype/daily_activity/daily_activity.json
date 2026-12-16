@@ -15,6 +15,9 @@
   "total_hours",
   "entries_section",
   "entries",
+  "totals_section",
+  "total_quantity",
+  "notes_section",
   "notes",
   "approvals_section",
   "approval_signatures",
@@ -97,6 +100,21 @@
    "reqd": 1
   },
   {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_quantity",
+   "fieldtype": "Float",
+   "label": "Total Quantity",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
@@ -137,7 +155,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 10:00:00.000000",
+ "modified": "2026-12-15 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Daily Activity",

@@ -45,6 +45,12 @@ has_permission = {
 	"Inspection Record": "inspection.inspection.doctype.inspection_record.inspection_record.has_permission",
 }
 
+# ksa_compliance asks for the ZATCA status of unsaved invoices too, which shows "Not found" on every new invoice
+override_whitelisted_methods = {
+	"ksa_compliance.ksa_compliance.doctype.sales_invoice_additional_fields.sales_invoice_additional_fields.get_zatca_integration_status":
+		"inspection.doctype_triggers.accounting.sales_invoice.sales_invoice.zatca_integration_status",
+}
+
 doc_events = {
 	"User": {
 		"validate": "inspection.doctype_triggers.core.user.user.clear_signature_background",

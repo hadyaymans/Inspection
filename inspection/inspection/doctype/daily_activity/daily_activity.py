@@ -42,6 +42,7 @@ class DailyActivity(Document):
 		for row in self.entries:
 			self.check_entry(row)
 		self.total_hours = sum(flt(row.hours) for row in self.entries)
+		self.total_quantity = sum(flt(row.quantity) for row in self.entries)
 
 	def check_entry(self, row):
 		if flt(row.quantity) < 0:

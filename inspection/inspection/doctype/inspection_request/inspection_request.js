@@ -16,6 +16,10 @@ frappe.ui.form.on("Inspection Request", {
 		frm.set_query("client_equipment", "items", () => ({ filters: { customer: frm.doc.customer } }));
 	},
 
+	customer(frm) {
+		frm.events.add_quick_buttons(frm);
+	},
+
 	refresh(frm) {
 		frm.events.add_quick_buttons(frm);
 		if (frm.is_new()) return;
@@ -268,28 +272,77 @@ frappe.ui.form.on("Inspection Request", {
 	},
 
 	quick_equipment(frm) {
-		frappe.prompt(
-			[
-				{ fieldname: "equipment_type", fieldtype: "Link", options: "Equipment Type", label: __("Equipment Type"), reqd: 1 },
-				{ fieldname: "serial_no", fieldtype: "Data", label: __("Serial No."), reqd: 1 },
-				{ fieldname: "manufacturer", fieldtype: "Data", label: __("Manufacturer") },
-				{ fieldname: "model", fieldtype: "Data", label: __("Model") },
-			],
-			(v) =>
-				frappe.db.insert({
-					doctype: "Client Equipment", customer: frm.doc.customer, site_address: frm.doc.address, ...v,
-				}).then((doc) => {
-					const row = frm.add_child("items", { client_equipment: doc.name, equipment_type: doc.equipment_type, qty: 1 });
-					frm.refresh_field("items");
-					frappe.show_alert({ message: __("{0} added to the request", [doc.name]), indicator: "green" });
-					return row;
-				}),
-			__("New Equipment"),
-		);
+		// the equipment type brings its own attributes (some mandatory, e.g. Safe Working Load): ask for them here
+		let attributes = [];
+		const base = [
+			{ fieldname: "equipment_type", fieldtype: "Link", options: "Equipment Type", label: __("Equipment Type"), reqd: 1,
+			  onchange: () => load_attributes() },
+			{ fieldname: "serial_no", fieldtype: "Data", label: __("Serial No."), reqd: 1 },
+			{ fieldname: "manufacturer", fieldtype: "Data", label: __("Manufacturer") },
+			{ fieldname: "model", fieldtype: "Data", label: __("Model") },
+		];
+		let d;
+		let shown_type = null;
+		const show = (values, extra) => {
+			d = new frappe.ui.Dialog({
+				title: __("New Equipment"),
+				fields: base.concat(extra),
+				primary_action_label: __("Add"),
+				primary_action(v) {
+					frappe.db.insert({
+						doctype: "Client Equipment", customer: frm.doc.customer, site_address: frm.doc.address,
+						equipment_type: v.equipment_type, serial_no: v.serial_no, manufacturer: v.manufacturer, model: v.model,
+						attributes: attributes.map((a) => ({ attribute_key: a.attribute_key, value: v["attr_" + a.attribute_key] })),
+					}).then((doc) => {
+						d.hide();
+						// the new form starts with one empty row: fill it rather than add a second
+						const row = (frm.doc.items || []).find((r) => !r.client_equipment && !r.equipment_type)
+							|| frm.add_child("items");
+						Object.assign(row, { client_equipment: doc.name, equipment_type: doc.equipment_type, qty: 1 });
+						frm.refresh_field("items");
+						set_totals(frm);
+						frm.dirty();
+						frappe.show_alert({ message: __("{0} added to the request", [doc.name]), indicator: "green" });
+					});
+				},
+			});
+			d.set_values(values);
+			d.show();
+		};
+		const load_attributes = () => {
+			const type = d.get_value("equipment_type");
+			if (!type || type === shown_type) return;
+			shown_type = type;
+			frappe.call({
+				method: "inspection.inspection.doctype.client_equipment.client_equipment.get_attribute_rows",
+				args: { equipment_type: type },
+			}).then(({ message }) => {
+				attributes = message || [];
+				const values = d.get_values(true);
+				d.hide();
+				show(values, attributes.map((a) => ({
+					fieldname: "attr_" + a.attribute_key,
+					fieldtype: a.data_type === "Date" ? "Date" : "Data",
+					label: a.unit ? `${__(a.label)} (${a.unit})` : __(a.label),
+					reqd: a.is_mandatory,
+				})));
+			});
+		};
+		show({}, []);
 	},
 });
 
+function set_totals(frm) {
+	const rows = frm.doc.items || [];
+	frm.set_value("total_qty", rows.reduce((t, r) => t + cint(r.qty), 0));
+	frm.set_value("total_rate", rows.reduce((t, r) => t + flt(r.rate), 0));
+	frm.set_value("total_amount", rows.reduce((t, r) => t + cint(r.qty) * flt(r.rate), 0));
+}
+
 frappe.ui.form.on("Inspection Request Item", {
+	qty: set_totals,
+	rate: set_totals,
+	items_remove: set_totals,
 	client_equipment(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
 		if (row.client_equipment) {
