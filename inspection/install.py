@@ -116,8 +116,23 @@ def make_phase1_records():
 	)
 
 
+# Sales picks one when the client declines a quotation (Set as Lost); the field is mandatory there
+QUOTATION_LOST_REASONS = (
+	"Client postponed the work",
+	"Price too high",
+	"Chose another inspection body",
+	"No response from the client",
+	"Schedule not acceptable to the client",
+)
+
+
 def make_phase2_records():
 	give_permission("Asset", "Technical Manager", [])  # picks the test equipment when scheduling
+	for reason in QUOTATION_LOST_REASONS:
+		if not frappe.db.exists("Quotation Lost Reason", reason):
+			frappe.get_doc({"doctype": "Quotation Lost Reason", "order_lost_reason": reason}).insert(
+				ignore_permissions=True
+			)
 	make_workflow(
 		"Inspection Request Approval",
 		"Inspection Request",
