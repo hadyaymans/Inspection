@@ -187,6 +187,8 @@ def make_phase4_records():
 		give_permission("Item", role, ("read",))
 	give_permission("Supplier", "Technical Manager", ("read",))  # picks the calibration lab on a Calibration Record
 	give_permission("Asset Category", "Technical Manager", ("read",))  # the Asset form reads it on open (test equipment)
+	for role in ("Inspector", "Senior Inspection Engineer"):  # they log faults and checks on test equipment
+		give_permission("Asset", role, ("read",))
 	make_workflow(
 		"Purchase Request Approval",
 		"Material Request",

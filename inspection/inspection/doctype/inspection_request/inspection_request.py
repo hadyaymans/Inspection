@@ -78,6 +78,23 @@ class InspectionRequest(Document):
 		check_request(self)
 		self.status = "Service Order"
 
+	def before_cancel(self):
+		# The request and its quotation link to each other, so neither could ever be cancelled.
+		# A quotation the client declined (Lost) no longer holds the request.
+		quotation = frappe.db.get_value(
+			"Quotation",
+			{"inspection_request": self.name, "docstatus": 1, "status": ("!=", "Lost")},
+			["name", "status"],
+			as_dict=True,
+		)
+		if quotation:
+			frappe.throw(
+				_("Quotation {0} is {1}. Only a request whose quotation the client declined (Lost) can be cancelled.").format(
+					quotation.name, _(quotation.status)
+				)
+			)
+		self.ignore_linked_doctypes = ("Quotation",)
+
 	def on_cancel(self):
 		self.db_set("status", "Cancelled")
 

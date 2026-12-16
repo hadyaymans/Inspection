@@ -6,6 +6,9 @@ from frappe.model.document import Document
 
 
 class InspectionChangeRequest(Document):
+	# the Technical Manager records his decision while the request waits for him (after Sales signed it)
+	editable_after_signing = ("decision_notes",)
+
 	def validate(self):
 		if frappe.db.get_value("Inspection Request", self.inspection_request, "docstatus") != 1:
 			frappe.throw(_("Changes are raised against an approved service order."))

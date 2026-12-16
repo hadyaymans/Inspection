@@ -385,6 +385,54 @@ class TestPhase2(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			act(change, TM, "Approve")
 
+	def test_technical_manager_writes_decision_notes_on_a_signed_change(self):
+		request = self.ordered_request()
+		change = as_user(SALES, insert, {"doctype": "Inspection Change Request", "inspection_request": request.name,
+			"change_type": "Schedule", "description": "Move the visit to next week"})
+		act(change, SALES, "Submit for Approval")
+		frappe.set_user(TM)
+		doc = frappe.get_doc("Inspection Change Request", change.name)
+		doc.decision_notes = "Agreed after the shutdown date is confirmed."
+		doc.save()  # the decision is not a change of the signed content
+		doc.description = "Something else"
+		with self.assertRaises(frappe.ValidationError):
+			doc.save()  # what Sales signed stays as it was
+		frappe.set_user("Administrator")
+		act(change, TM, "Approve")
+		self.assertEqual(frappe.db.get_value("Inspection Change Request", change.name, "decision_notes"),
+						 "Agreed after the shutdown date is confirmed.")
+
+	def test_a_declined_quotation_lets_the_request_be_cancelled(self):
+		from inspection.inspection.doctype.inspection_request.inspection_request import make_quotation
+
+		request = as_user(SALES, insert, {
+			"doctype": "Inspection Request", "customer": self.customer, "address": self.site,
+			"request_source": "Phone", "items": [{"equipment_type": "P2-CRN", "client_equipment": self.crane, "rate": 1000}],
+		})
+		act(request, SALES, "Send to Technical")
+		frappe.db.set_value("Inspection Request Item", request.items[0].name, {"inspection_type": "PER", "inspection_method": "P2-VT"})
+		act(request, TM, "Approve Scope")
+		quotation = as_user(SALES, make_quotation, request.name)
+		quotation.insert()
+		quotation.submit()
+		with self.assertRaises(frappe.ValidationError):
+			act(request, TM, "Cancel")  # the quotation is still open
+		frappe.set_user("Administrator")
+		if not frappe.db.exists("Quotation Lost Reason", "P2 Postponed"):
+			insert({"doctype": "Quotation Lost Reason", "order_lost_reason": "P2 Postponed"})
+		as_user(SALES, frappe.get_doc("Quotation", quotation.name).declare_enquiry_lost, [{"lost_reason": "P2 Postponed"}], [])
+		act(request, TM, "Cancel")
+		self.assertEqual(frappe.db.get_value("Inspection Request", request.name, ["status", "docstatus"]), ("Cancelled", 2))
+
+	def test_an_ordered_request_cannot_be_cancelled(self):
+		request = self.ordered_request()
+		with self.assertRaises(frappe.ValidationError):
+			act(request, TM, "Cancel")
+
+	def test_inspector_can_pick_the_equipment_for_a_service_log(self):
+		frappe.set_user(INSPECTOR)
+		self.assertTrue(frappe.has_permission("Asset", "read"))
+
 	def test_register_hides_prices_from_technical_manager(self):
 		from inspection.inspection.report.job_order_register.job_order_register import execute
 
