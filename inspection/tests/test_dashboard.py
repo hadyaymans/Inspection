@@ -90,3 +90,42 @@ class TestDashboard(IntegrationTestCase):
 			for chart in section.get("charts", []):
 				for links, dataset in zip(chart["links"], chart["data"]["datasets"]):
 					self.assertEqual(len(links), len(dataset["values"]), chart["title"])
+
+	def test_only_inspection_documents_are_counted(self):
+		"""The company's other sales and purchases on the same site stay out of the dashboard."""
+		def value(key, label):
+			section = next(s for s in get_dashboard("month")["sections"] if s["key"] == key)
+			return next(t["value"] for t in section["tiles"] if t["label"] == label)
+
+		def add(doctype, **values):  # stored as is: only the counted fields matter here
+			doc = frappe.get_doc({"doctype": doctype, "company": frappe.defaults.get_global_default("company"),
+								  "docstatus": 1, **values})
+			doc.name = frappe.generate_hash(length=12)
+			doc.db_insert()
+
+		unpaid, to_receive = value("accounts", "Unpaid invoices"), value("purchasing", "Orders to receive")
+		add("Sales Invoice", customer_name="Dash other client", posting_date=frappe.utils.today(), outstanding_amount=700)
+		add("Purchase Order", per_received=0, status="To Receive and Bill", transaction_date=frappe.utils.today())
+		self.assertEqual((value("accounts", "Unpaid invoices"), value("purchasing", "Orders to receive")),
+						 (unpaid, to_receive))
+		request = frappe.get_all("Inspection Request", limit=1, pluck="name")[0]
+		add("Sales Invoice", customer_name="Dash client", posting_date=frappe.utils.today(), outstanding_amount=700,
+			inspection_request=request)
+		add("Purchase Order", per_received=0, status="To Receive and Bill", transaction_date=frappe.utils.today(),
+			for_inspection=1)
+		self.assertEqual((value("accounts", "Unpaid invoices"), value("purchasing", "Orders to receive")),
+						 (unpaid + 700, to_receive + 1))
+
+	def test_supplier_chart_counts_only_evaluated_suppliers(self):
+		def donut():
+			quality = next(s for s in get_dashboard("month")["sections"] if s["key"] == "quality")
+			chart = next(c for c in quality["charts"] if c["title"] == "Suppliers by approval")
+			return dict(zip(chart["data"]["labels"], chart["data"]["datasets"][0]["values"]))
+
+		before = donut()
+		self.assertNotIn("Pending", before)
+		group = frappe.db.get_value("Supplier Group", {"is_group": 0}) or "All Supplier Groups"
+		for name, evaluation in (("Dash ordinary supplier", None), ("Dash evaluated supplier", "SE-DASH-1")):
+			frappe.get_doc({"doctype": "Supplier", "supplier_name": name, "supplier_group": group}).insert()
+			frappe.db.set_value("Supplier", name, {"approval_status": "Approved", "last_evaluation": evaluation})
+		self.assertEqual(donut()["Approved"], before["Approved"] + 1)

@@ -27,6 +27,21 @@ SECTIONS = {
 # roles that get the Inspection workspace as their first page
 HOME_ROLES = set().union(*SECTIONS.values()) | {"Admin Officer", "Internal Auditor"}
 
+# Only inspection documents are counted: the app runs on the company's live site, beside its other business.
+# Quotations, sales orders and invoices are inspection ones when they come from an Inspection Request.
+INSP = {"inspection_request": ("is", "set")}
+INSP_ROUTE = {"inspection_request": ["is", "set"]}
+
+
+def inspection_payments():
+	"""Received payments that settle at least one inspection invoice."""
+	return frappe.db.sql_list(
+		"""select distinct per.parent from `tabPayment Entry Reference` per
+		join `tabSales Invoice` si on si.name = per.reference_name
+		where per.reference_doctype = 'Sales Invoice' and per.docstatus = 1 and ifnull(si.inspection_request, '') != ''"""
+	) or [""]
+
+
 PERIODS = {"month": _("This month"), "quarter": _("This quarter"), "year": _("This year"), "30": _("Last 30 days")}
 
 COLORS = {"blue": "#2a78d6", "green": "#0ca30c", "orange": "#eb6834", "red": "#d03b3b", "purple": "#4a3aa7",
@@ -100,6 +115,7 @@ def _pipeline():
 
 ACTIVITY = (("Inspection Request", "customer_name", "blue"), ("Inspection Work Order", "customer", "teal"),
 			("Inspection Certificate", None, "green"), ("Sales Invoice", "customer_name", "purple"))
+ACTIVITY_FILTERS = {"Sales Invoice": INSP}
 
 
 def _activity(limit=10):
@@ -109,7 +125,8 @@ def _activity(limit=10):
 		if not frappe.has_permission(doctype, "read"):
 			continue
 		fields = ["name", "modified", "docstatus"] + ([title] if title else [])
-		for r in frappe.get_list(doctype, fields=fields, order_by="modified desc", limit=limit):
+		for r in frappe.get_list(doctype, filters=ACTIVITY_FILTERS.get(doctype), fields=fields,
+								 order_by="modified desc", limit=limit):
 			rows.append({"doctype": _(doctype), "title": (title and r.get(title)) or r.name, "name": r.name,
 						 "when": str(r.modified), "color": COLORS[color], "route": ["Form", doctype, r.name]})
 	return sorted(rows, key=lambda r: r["when"], reverse=True)[:limit]
@@ -215,7 +232,7 @@ def _todo(ctx):
 def _management(ctx):
 	issued = {"docstatus": 1, "document_type": "Certificate"}
 	unsafe = {"docstatus": 1, "document_type": "Report"}
-	revenue = {"docstatus": 1, "is_return": 0}
+	revenue = {**INSP, "docstatus": 1, "is_return": 0}
 	gm_step = {"for_inspection": 1, "docstatus": 0, "inspection_approval_status": "GM Approval"}
 	tiles = [
 		tile(_("Certificates issued"), count("Inspection Certificate", {**issued, "issue_date": between(ctx)}),
@@ -227,11 +244,12 @@ def _management(ctx):
 			 color="red", icon="alert", previous=count("Inspection Certificate",
 													  {**unsafe, "issue_date": between(ctx, True)})),
 		tile(_("Revenue (before VAT)"), total("Sales Invoice", "base_net_total", {**revenue, "posting_date": between(ctx)}),
-			 "Sales Invoice", {"docstatus": 1, "posting_date": ["between", [str(ctx.start), str(ctx.end)]]},
+			 "Sales Invoice", {**INSP_ROUTE, "docstatus": 1, "posting_date": ["between", [str(ctx.start), str(ctx.end)]]},
 			 color="blue", icon="money", currency=ctx.currency,
 			 previous=total("Sales Invoice", "base_net_total", {**revenue, "posting_date": between(ctx, True)})),
-		tile(_("Receivables"), total("Sales Invoice", "outstanding_amount", {"docstatus": 1, "outstanding_amount": (">", 0)}),
-			 "Sales Invoice", {"docstatus": 1, "outstanding_amount": [">", 0]}, color="orange", icon="wallet",
+		tile(_("Receivables"), total("Sales Invoice", "outstanding_amount", {**INSP, "docstatus": 1,
+																			"outstanding_amount": (">", 0)}),
+			 "Sales Invoice", {**INSP_ROUTE, "docstatus": 1, "outstanding_amount": [">", 0]}, color="orange", icon="wallet",
 			 currency=ctx.currency),
 		tile(_("Purchase requests for my approval"), count("Material Request", gm_step),
 			 "Material Request", gm_step, color="purple", icon="cart"),
@@ -249,16 +267,16 @@ def _management(ctx):
 			 {"name": _("Certificates"), "values": [safe.get(k, 0) for k in keys]},
 			 {"name": _("Unsafe reports"), "values": [bad.get(k, 0) for k in keys]}]}},
 		{"title": _("Revenue by month (before VAT)"), "type": "line", "colors": [COLORS["blue"]], "currency": ctx.currency,
-		 "links": [month_routes("Sales Invoice", "posting_date", keys, {"docstatus": 1})],
+		 "links": [month_routes("Sales Invoice", "posting_date", keys, {**INSP_ROUTE, "docstatus": 1})],
 		 "data": {"labels": labels, "datasets": [{"name": _("Revenue"), "values": [income.get(k, 0) for k in keys]}]}},
 	]
 	top = frappe.db.sql(
 		"""select customer_name, sum(base_net_total) from `tabSales Invoice`
-		where docstatus=1 and is_return=0 and posting_date between %s and %s
+		where docstatus=1 and is_return=0 and ifnull(inspection_request, '') != '' and posting_date between %s and %s
 		group by customer_name order by 2 desc limit 5""", (ctx.start, ctx.end))
 	lists = [{"title": _("Top clients this period"), "empty": _("No invoices in this period"), "items": [
 		item(name, badge=frappe.utils.fmt_money(value, currency=ctx.currency), color="blue",
-			 route=["List", "Sales Invoice", {"customer_name": name}]) for name, value in top]}]
+			 route=["List", "Sales Invoice", {**INSP_ROUTE, "customer_name": name}]) for name, value in top]}]
 	return {"key": "management", "title": _("Company overview"), "tiles": tiles, "charts": charts, "lists": lists}
 
 
@@ -266,7 +284,8 @@ PIPELINE = ("Draft", "Technical Review", "Service Order", "Quoted", "Ordered", "
 
 
 def _sales(ctx):
-	open_quotes = {"docstatus": 1, "status": ("in", ("Open", "Replied"))}
+	open_quotes = {**INSP, "docstatus": 1, "status": ("in", ("Open", "Replied"))}
+	won = {**INSP, "docstatus": 1}
 	tiles = [
 		tile(_("New requests"), count("Inspection Request", {"status": "Draft", "docstatus": 0}),
 			 "Inspection Request", {"status": "Draft", "docstatus": 0}, color="blue", icon="inbox"),
@@ -275,12 +294,12 @@ def _sales(ctx):
 		tile(_("Waiting for a quotation"), count("Inspection Request", {"status": "Service Order"}),
 			 "Inspection Request", {"status": "Service Order"}, color="orange", icon="file"),
 		tile(_("Quotations awaiting the client"), total("Quotation", "base_net_total", open_quotes),
-			 "Quotation", {"docstatus": 1, "status": ["in", ["Open", "Replied"]]}, color="purple", icon="send",
+			 "Quotation", {**INSP_ROUTE, "docstatus": 1, "status": ["in", ["Open", "Replied"]]}, color="purple", icon="send",
 			 currency=ctx.currency, hint=_("{0} quotations").format(count("Quotation", open_quotes))),
-		tile(_("Orders won"), total("Sales Order", "base_net_total", {"docstatus": 1, "transaction_date": between(ctx)}),
-			 "Sales Order", {"docstatus": 1, "transaction_date": ["between", [str(ctx.start), str(ctx.end)]]},
+		tile(_("Orders won"), total("Sales Order", "base_net_total", {**won, "transaction_date": between(ctx)}),
+			 "Sales Order", {**INSP_ROUTE, "docstatus": 1, "transaction_date": ["between", [str(ctx.start), str(ctx.end)]]},
 			 color="green", icon="trophy", currency=ctx.currency,
-			 previous=total("Sales Order", "base_net_total", {"docstatus": 1, "transaction_date": between(ctx, True)})),
+			 previous=total("Sales Order", "base_net_total", {**won, "transaction_date": between(ctx, True)})),
 	]
 	sources = grouped("Inspection Request", "request_source", {"docstatus": ("<", 2)})
 	names = sorted(sources, key=lambda k: -sources[k])
@@ -379,31 +398,32 @@ def _inspector(ctx):
 
 
 def _accounts(ctx):
-	unpaid = {"docstatus": 1, "outstanding_amount": (">", 0)}
+	unpaid = {**INSP, "docstatus": 1, "outstanding_amount": (">", 0)}
 	overdue = {**unpaid, "due_date": ("<", ctx.today)}
-	received = {"docstatus": 1, "payment_type": "Receive"}
+	payments = inspection_payments()
+	received = {"docstatus": 1, "payment_type": "Receive", "name": ("in", payments)}
+	received_route = {"docstatus": 1, "payment_type": "Receive", "name": ["in", payments]}
 	tiles = [
 		tile(_("Certified, not invoiced"), count("Inspection Request", {"status": "Certified"}),
 			 "Inspection Request", {"status": "Certified"}, color="orange", icon="file"),
 		tile(_("Unpaid invoices"), total("Sales Invoice", "outstanding_amount", unpaid), "Sales Invoice",
-			 {"docstatus": 1, "outstanding_amount": [">", 0]}, color="blue", icon="wallet", currency=ctx.currency,
+			 {**INSP_ROUTE, "docstatus": 1, "outstanding_amount": [">", 0]}, color="blue", icon="wallet", currency=ctx.currency,
 			 hint=_("{0} invoices").format(count("Sales Invoice", unpaid))),
 		tile(_("Overdue"), total("Sales Invoice", "outstanding_amount", overdue), "Sales Invoice",
-			 {"docstatus": 1, "outstanding_amount": [">", 0], "due_date": ["<", str(ctx.today)]}, color="red",
+			 {**INSP_ROUTE, "docstatus": 1, "outstanding_amount": [">", 0], "due_date": ["<", str(ctx.today)]}, color="red",
 			 icon="alert", currency=ctx.currency, hint=_("{0} invoices").format(count("Sales Invoice", overdue))),
 		tile(_("Collected"), total("Payment Entry", "base_received_amount", {**received, "posting_date": between(ctx)}),
-			 "Payment Entry", {"docstatus": 1, "payment_type": "Receive",
-							   "posting_date": ["between", [str(ctx.start), str(ctx.end)]]}, color="green",
+			 "Payment Entry", {**received_route, "posting_date": ["between", [str(ctx.start), str(ctx.end)]]}, color="green",
 			 icon="money", currency=ctx.currency,
 			 previous=total("Payment Entry", "base_received_amount", {**received, "posting_date": between(ctx, True)})),
 	]
 	labels, keys = months()
-	billed = monthly("Sales Invoice", "posting_date", value="base_grand_total", filters={"docstatus": 1, "is_return": 0})
+	billed = monthly("Sales Invoice", "posting_date", value="base_grand_total", filters={**INSP, "docstatus": 1, "is_return": 0})
 	paid = monthly("Payment Entry", "posting_date", value="base_received_amount", filters=received)
 	charts = [{"title": _("Invoiced and collected by month"), "type": "bar", "currency": ctx.currency,
 			   "colors": [COLORS["blue"], COLORS["teal"]],
-			   "links": [month_routes("Sales Invoice", "posting_date", keys, {"docstatus": 1}),
-						 month_routes("Payment Entry", "posting_date", keys, {"docstatus": 1, "payment_type": "Receive"})],
+			   "links": [month_routes("Sales Invoice", "posting_date", keys, {**INSP_ROUTE, "docstatus": 1}),
+						 month_routes("Payment Entry", "posting_date", keys, received_route)],
 			   "data": {"labels": labels, "datasets": [
 				   {"name": _("Invoiced"), "values": [billed.get(k, 0) for k in keys]},
 				   {"name": _("Collected"), "values": [paid.get(k, 0) for k in keys]}]}}]
@@ -439,11 +459,13 @@ def _quality(ctx):
 			 "Capability Review", {}, color="red" if not review_due or getdate(review_due) < ctx.today else "teal",
 			 icon="shield", hint=_("valid until") if review_due else _("record the first review")),
 	]
-	statuses = grouped("Supplier", "approval_status", {"disabled": 0})
-	order = ("Approved", "Conditional", "Pending", "Not Approved")
+	# only suppliers evaluated for inspection work; the company's other suppliers are never evaluated (Pending)
+	statuses = grouped("Supplier", "approval_status", {"disabled": 0, "last_evaluation": ("is", "set")})
+	order = ("Approved", "Conditional", "Not Approved")
 	charts = [{"title": _("Suppliers by approval"), "type": "donut",
-			   "colors": [COLORS["green"], COLORS["yellow"], COLORS["gray"], COLORS["red"]],
-			   "links": [[["List", "Supplier", {"approval_status": s, "disabled": 0}] for s in order]],
+			   "colors": [COLORS["green"], COLORS["yellow"], COLORS["red"]],
+			   "links": [[["List", "Supplier", {"approval_status": s, "disabled": 0, "last_evaluation": ["is", "set"]}]
+						  for s in order]],
 			   "data": {"labels": [_(s) for s in order], "datasets": [{"values": [statuses.get(s, 0) for s in order]}]}}]
 	return {"key": "quality", "title": _("Quality"), "tiles": tiles, "charts": charts}
 
