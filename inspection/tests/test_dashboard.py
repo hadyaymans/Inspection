@@ -4,7 +4,7 @@ and staff land on the Inspection workspace. Everything rolls back after each tes
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from inspection.dashboard import get_dashboard, install_block
+from inspection.dashboard_page import get_dashboard, install_block
 from inspection.tests.test_phase1 import make_user
 from inspection.tests.test_phase2 import as_user
 

@@ -49,6 +49,6 @@ def set_home_workspace(doc, method=None):
 	"""Staff with an inspection role land on the Inspection workspace (its dashboard), unless they chose a page."""
 	if doc.user_type != "System User" or doc.default_workspace or doc.name in ("Administrator", "Guest"):
 		return
-	from inspection.dashboard import set_home_workspace as apply
+	from inspection.dashboard_page import set_home_workspace as apply
 
 	apply(doc.name)

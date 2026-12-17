@@ -1,4 +1,4 @@
-"""Home dashboard of the Inspection app: KPI tiles, charts, pipeline, activity and to-do lists by role.
+"""Data of the Desk page `inspection-dashboard`: KPI tiles, charts, pipeline, activity and to-do lists by role.
 
 `get_dashboard` returns only the sections the current user's roles call for. A tile carries the list it opens
 (doctype + filters) and every chart point carries its own, so each number leads to the documents behind it.

@@ -459,7 +459,7 @@ def after_migrate():
 
 def make_home_dashboard():
 	"""The Odoo-style dashboard at the top of the Inspection workspace, and Inspection as staff's first page."""
-	from inspection.dashboard import install_block, set_home_workspace
+	from inspection.dashboard_page import install_block, set_home_workspace
 
 	install_block()
 	set_home_workspace()

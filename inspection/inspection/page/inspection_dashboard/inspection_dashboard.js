@@ -1,4 +1,4 @@
-// Inspection dashboard (Desk page). Data: inspection.dashboard.get_dashboard. Every number, bar, point,
+// Inspection dashboard (Desk page). Data: inspection.dashboard_page.get_dashboard. Every number, bar, point,
 // slice, stage and row opens the documents behind it.
 const IDASH_KEY = "inspection-dashboard-period";
 
@@ -125,7 +125,7 @@ class InspectionDashboard {
 		period = period || localStorage.getItem(IDASH_KEY) || "month";
 		localStorage.setItem(IDASH_KEY, period);
 		frappe
-			.call({ method: "inspection.dashboard.get_dashboard", args: { period } })
+			.call({ method: "inspection.dashboard_page.get_dashboard", args: { period } })
 			.then((r) => this.render(r.message));
 	}
 
