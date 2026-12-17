@@ -1044,8 +1044,8 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "label": "Complaint",
-   "link_to": "Complaint",
+   "label": "Inspection Complaint",
+   "link_to": "Inspection Complaint",
    "link_type": "DocType",
    "idx": 74,
    "icon": null
@@ -1930,7 +1930,7 @@
    "idx": 127
   }
  ],
- "modified": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

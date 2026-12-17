@@ -148,7 +148,7 @@ class TestPhase7(IntegrationTestCase):
 
 	# ---------------------------------------------------------------- management review
 	def test_management_review_gathers_data_and_follows_up(self):
-		as_user(QM, insert, {"doctype": "Complaint", "customer": self.customer, "subject": "P7 late report",
+		as_user(QM, insert, {"doctype": "Inspection Complaint", "customer": self.customer, "subject": "P7 late report",
 							 "contact_email": "p7-client@example.com", "description": "late"})
 		first = self.review(add_months(today(), -13))
 		topics = [r.topic for r in first.inputs]

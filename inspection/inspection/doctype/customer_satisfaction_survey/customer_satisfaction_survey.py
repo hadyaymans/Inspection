@@ -65,7 +65,7 @@ def make_complaint(name):
 	low = [f"- {r.question}: {r.score}/5 {r.remark or ''}" for r in survey.answers if cint(r.score) <= 2]
 	email = frappe.db.get_value("Customer", survey.customer, "email_id")
 	doc = frappe.get_doc({
-		"doctype": "Complaint",
+		"doctype": "Inspection Complaint",
 		"case_type": "Complaint",
 		"customer": survey.customer,
 		"contact_person": survey.contact_person,

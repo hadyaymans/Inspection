@@ -622,9 +622,9 @@
   },
   {
    "hidden": 0,
-   "label": "Complaint",
+   "label": "Inspection Complaint",
    "link_count": 0,
-   "link_to": "Complaint",
+   "link_to": "Inspection Complaint",
    "link_type": "DocType",
    "type": "Link",
    "is_query_report": 0
@@ -1079,7 +1079,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection",

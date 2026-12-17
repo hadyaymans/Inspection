@@ -45,7 +45,7 @@
    "fieldname": "complaint",
    "fieldtype": "Link",
    "label": "Complaint",
-   "options": "Complaint",
+   "options": "Inspection Complaint",
    "depends_on": "eval:doc.source=='Complaint'"
   },
   {

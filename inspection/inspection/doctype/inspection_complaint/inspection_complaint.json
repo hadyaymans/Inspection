@@ -224,7 +224,7 @@
  "modified": "2026-12-14 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
- "name": "Complaint",
+ "name": "Inspection Complaint",
  "owner": "Administrator",
  "sort_field": "modified",
  "sort_order": "DESC",

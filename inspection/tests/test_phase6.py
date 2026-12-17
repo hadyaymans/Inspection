@@ -204,7 +204,7 @@ class TestPhase6(IntegrationTestCase):
 	def test_complaint_to_effective_corrective_action(self):
 		job = self.job(self.ordered_request())
 		complaint = as_user(QM, insert, {
-			"doctype": "Complaint", "customer": self.customer, "contact_person": "P6 Plant manager",
+			"doctype": "Inspection Complaint", "customer": self.customer, "contact_person": "P6 Plant manager",
 			"contact_email": "p6-client@example.com", "channel": "E-mail", "job_order": job.name,
 			"subject": "Certificate arrived late", "description": "The crane certificate came a week after the visit.",
 		})
@@ -255,7 +255,7 @@ class TestPhase6(IntegrationTestCase):
 		complaint.reload()
 		as_user(QM, complaint.close)
 		self.assertEqual(complaint.status, "Closed")
-		mails = frappe.get_all("Email Queue", {"reference_doctype": "Complaint", "reference_name": complaint.name},
+		mails = frappe.get_all("Email Queue", {"reference_doctype": "Inspection Complaint", "reference_name": complaint.name},
 							   pluck="name")
 		self.assertEqual(len(mails), 3)  # received, reply, closed
 
@@ -292,7 +292,7 @@ class TestPhase6(IntegrationTestCase):
 		self.assertEqual((survey.average_score, survey.result), (44.0, "Dissatisfied"))
 		self.assertTrue(frappe.db.exists("Notification Log", {"for_user": QM, "document_name": survey.name}))
 		name = call(QM, "customer_satisfaction_survey.customer_satisfaction_survey.make_complaint", survey.name)
-		self.assertEqual(frappe.db.get_value("Complaint", name, "contact_email"), "p2-client@example.com")
+		self.assertEqual(frappe.db.get_value("Inspection Complaint", name, "contact_email"), "p2-client@example.com")
 		survey.answers[0].score = 7
 		with self.refused(survey, frappe.ValidationError):
 			as_user(ADMIN, survey.save)

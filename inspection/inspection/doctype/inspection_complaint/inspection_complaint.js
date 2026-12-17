@@ -1,4 +1,4 @@
-frappe.ui.form.on("Complaint", {
+frappe.ui.form.on("Inspection Complaint", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 		const step = (label, method, then) =>

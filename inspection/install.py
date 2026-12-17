@@ -308,7 +308,7 @@ RECORD_TYPES = [
 	("Inspection requests, quotations and contracts", "Inspection Request", "Sales Manager", "System", 10, "The record date", "Delete electronically"),
 	("Controlled documents (obsolete versions)", "Quality Document", "Quality Manager", "System archive", 5, "The document being withdrawn", "Delete electronically"),
 	("Document change requests", "Document Change Request", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
-	("Complaints and appeals", "Complaint", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
+	("Complaints and appeals", "Inspection Complaint", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
 	("Customer satisfaction surveys", "Customer Satisfaction Survey", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
 	("Nonconformity reports", "Nonconformity Report", "Quality Manager", "System", 5, "The record date", "Delete electronically"),
 	("Corrective and preventive actions", "Corrective Action", "Quality Manager", "System", 5, "The record date", "Delete electronically"),

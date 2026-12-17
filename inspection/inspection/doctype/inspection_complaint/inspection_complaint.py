@@ -1,4 +1,4 @@
-"""Complaint / appeal (ISO/IEC 17020 7.5, 7.6).
+"""Inspection Complaint: complaint / appeal (ISO/IEC 17020 7.5, 7.6).
 
 Open -> Acknowledged (e-mail to the client) -> Under Investigation (an investigator is named) -> Responded
 (findings + response e-mailed) -> Closed (only once the client is satisfied, and any nonconformity raised from
@@ -16,7 +16,7 @@ from frappe.utils import today
 STEPS = ("Open", "Acknowledged", "Under Investigation", "Responded", "Closed")
 
 
-class Complaint(Document):
+class InspectionComplaint(Document):
 	def validate(self):
 		self.add_job_inspectors()
 		self.check_investigator()

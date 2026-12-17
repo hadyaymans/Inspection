@@ -1,4 +1,5 @@
 [pre_model_sync]
+inspection.patches.rename_complaint_doctype
 
 [post_model_sync]
 inspection.patches.delegation_document_types

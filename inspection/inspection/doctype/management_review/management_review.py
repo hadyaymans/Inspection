@@ -136,10 +136,10 @@ def gather(start, end, previous=None):
 	rows.append((_("Feedback from customers and personnel"), "8.5.2 h",
 				 _("{0} satisfaction surveys, average {1}%, {2} dissatisfied.").format(len(surveys), avg, unhappy)))
 
-	received = count("Complaint", {"received_on": period})
-	justified = count("Complaint", {"received_on": period, "justified": "Justified"})
-	still_open = count("Complaint", {"status": ("!=", "Closed")})
-	appeals = count("Complaint", {"received_on": period, "case_type": "Appeal"})
+	received = count("Inspection Complaint", {"received_on": period})
+	justified = count("Inspection Complaint", {"received_on": period, "justified": "Justified"})
+	still_open = count("Inspection Complaint", {"status": ("!=", "Closed")})
+	appeals = count("Inspection Complaint", {"received_on": period, "case_type": "Appeal"})
 	rows.append((_("Complaints and appeals"), "8.5.2 j",
 				 _("{0} received ({1} appeals), {2} justified; {3} not yet closed.").format(
 					 received, appeals, justified, still_open)))
