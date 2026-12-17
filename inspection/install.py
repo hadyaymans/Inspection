@@ -191,7 +191,10 @@ def make_phase2_records():
 
 
 def make_phase4_records():
-	"""Purchase request: technical review by the Technical Manager, then the General Manager's approval."""
+	"""Purchase request: technical review by the Technical Manager, then the General Manager's approval.
+
+	The approval is not a Workflow, because a Workflow would hold every Material Request on the site. It applies
+	only to inspection requests (For Inspection) and lives in doctype_triggers/stock/material_request."""
 	for role, rights in {
 		"Technical Manager": ("read", "write", "create"),
 		"General Manager": ("read", "write", "submit"),
@@ -204,26 +207,6 @@ def make_phase4_records():
 	give_permission("Asset Category", "Technical Manager", ("read",))  # the Asset form reads it on open (test equipment)
 	for role in ("Inspector", "Senior Inspection Engineer"):  # they log faults and checks on test equipment
 		give_permission("Asset", role, ("read",))
-	make_workflow(
-		"Purchase Request Approval",
-		"Material Request",
-		states=[
-			("Draft", 0, "Purchase User", ""),
-			("Technical Review", 0, "Technical Manager", "Warning"),
-			("GM Approval", 0, "General Manager", "Info"),
-			("Approved", 1, "General Manager", "Success"),
-			("Rejected", 0, "General Manager", "Danger"),
-		],
-		transitions=[
-			("Draft", "Send for Technical Review", "Technical Review", "Purchase User", 1),
-			("Draft", "Send for Technical Review", "Technical Review", "Technical Manager", 1),
-			("Technical Review", "Technically Approve", "GM Approval", "Technical Manager", 1),
-			("Technical Review", "Send Back", "Draft", "Technical Manager", 1),
-			("GM Approval", "Approve", "Approved", "General Manager", 1),
-			("GM Approval", "Reject", "Rejected", "General Manager", 1),
-			("Rejected", "Send Back", "Draft", "General Manager", 1),
-		],
-	)
 
 
 INSPECTOR_APPRAISAL = "Inspector Appraisal"

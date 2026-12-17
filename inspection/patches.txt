@@ -9,3 +9,4 @@ inspection.patches.project_code_to_tables
 inspection.patches.inspection_cost_backfill
 inspection.patches.lead_inspector_name
 inspection.patches.child_table_totals
+inspection.patches.purchase_request_approval_to_fields

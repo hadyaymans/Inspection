@@ -216,6 +216,7 @@ def _management(ctx):
 	issued = {"docstatus": 1, "document_type": "Certificate"}
 	unsafe = {"docstatus": 1, "document_type": "Report"}
 	revenue = {"docstatus": 1, "is_return": 0}
+	gm_step = {"for_inspection": 1, "docstatus": 0, "inspection_approval_status": "GM Approval"}
 	tiles = [
 		tile(_("Certificates issued"), count("Inspection Certificate", {**issued, "issue_date": between(ctx)}),
 			 "Inspection Certificate", {**issued, "issue_date": ["between", [str(ctx.start), str(ctx.end)]]},
@@ -232,8 +233,8 @@ def _management(ctx):
 		tile(_("Receivables"), total("Sales Invoice", "outstanding_amount", {"docstatus": 1, "outstanding_amount": (">", 0)}),
 			 "Sales Invoice", {"docstatus": 1, "outstanding_amount": [">", 0]}, color="orange", icon="wallet",
 			 currency=ctx.currency),
-		tile(_("Purchase requests for my approval"), count("Material Request", {"workflow_state": "GM Approval"}),
-			 "Material Request", {"workflow_state": "GM Approval"}, color="purple", icon="cart"),
+		tile(_("Purchase requests for my approval"), count("Material Request", gm_step),
+			 "Material Request", gm_step, color="purple", icon="cart"),
 		tile(_("Capability exceptions to approve"), count("Capability Exception", {"docstatus": 0}),
 			 "Capability Exception", {"docstatus": 0}, color="teal", icon="shield"),
 	]
@@ -448,22 +449,25 @@ def _quality(ctx):
 
 
 def _purchasing(ctx):
-	in_flow = {"docstatus": 0, "workflow_state": ("in", ("Technical Review", "GM Approval"))}
-	to_order = {"docstatus": 1, "status": ("in", ("Pending", "Partially Ordered"))}
-	to_receive = {"docstatus": 1, "per_received": ("<", 100), "status": ("not in", ("Closed", "Completed"))}
+	# only inspection purchases (For Inspection); the company's other purchasing is not counted here
+	ours = {"for_inspection": 1}
+	in_flow = {**ours, "docstatus": 0, "inspection_approval_status": ("in", ("Technical Review", "GM Approval"))}
+	to_order = {**ours, "docstatus": 1, "status": ("in", ("Pending", "Partially Ordered"))}
+	to_receive = {**ours, "docstatus": 1, "per_received": ("<", 100), "status": ("not in", ("Closed", "Completed"))}
 	tiles = [
 		tile(_("Purchase requests in approval"), count("Material Request", in_flow), "Material Request",
-			 {"docstatus": 0, "workflow_state": ["in", ["Technical Review", "GM Approval"]]}, color="orange",
-			 icon="clipboard"),
+			 {**ours, "docstatus": 0, "inspection_approval_status": ["in", ["Technical Review", "GM Approval"]]},
+			 color="orange", icon="clipboard"),
 		tile(_("Approved, not ordered"), count("Material Request", to_order), "Material Request",
-			 {"docstatus": 1, "status": ["in", ["Pending", "Partially Ordered"]]}, color="blue", icon="cart"),
+			 {**ours, "docstatus": 1, "status": ["in", ["Pending", "Partially Ordered"]]}, color="blue", icon="cart"),
 		tile(_("Orders to receive"), count("Purchase Order", to_receive), "Purchase Order",
-			 {"docstatus": 1, "per_received": ["<", 100]}, color="teal", icon="truck"),
-		tile(_("Spent this period"), total("Purchase Order", "base_net_total", {"docstatus": 1,
+			 {**ours, "docstatus": 1, "per_received": ["<", 100]}, color="teal", icon="truck"),
+		tile(_("Spent this period"), total("Purchase Order", "base_net_total", {**ours, "docstatus": 1,
 																				 "transaction_date": between(ctx)}),
-			 "Purchase Order", {"docstatus": 1, "transaction_date": ["between", [str(ctx.start), str(ctx.end)]]},
+			 "Purchase Order", {**ours, "docstatus": 1, "transaction_date": ["between", [str(ctx.start), str(ctx.end)]]},
 			 color="purple", icon="money", currency=ctx.currency,
-			 previous=total("Purchase Order", "base_net_total", {"docstatus": 1, "transaction_date": between(ctx, True)})),
+			 previous=total("Purchase Order", "base_net_total", {**ours, "docstatus": 1,
+																 "transaction_date": between(ctx, True)})),
 	]
 	return {"key": "purchasing", "title": _("Purchasing"), "tiles": tiles}
 

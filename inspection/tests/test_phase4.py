@@ -22,6 +22,13 @@ def act(doc, user, action):
 		frappe.set_user("Administrator")
 
 
+def step(mr, user, action):
+	"""An inspection purchase request's approval button, pressed by that user."""
+	from inspection.doctype_triggers.stock.material_request.material_request import apply_action
+
+	return as_user(user, apply_action, mr.name, action)
+
+
 def log(user, **values):
 	"""An Equipment Service Log entered and submitted by that user."""
 	def run():
@@ -151,39 +158,145 @@ class TestPhase4(IntegrationTestCase):
 			as_user(QM, insert, {"doctype": "Supplier Evaluation", "supplier": self.supplier,
 								 "criteria": [{"criterion": "Quality", "weight": 50, "score": 90}]})
 
-	def purchase_request(self):
-		mr = as_user(PURCHASER, insert, {
+	def material_request(self, for_inspection=1):
+		return as_user(PURCHASER, insert, {
 			"doctype": "Material Request", "material_request_type": "Purchase", "company": self.company,
-			"schedule_date": add_days(today(), 14),
+			"schedule_date": add_days(today(), 14), "for_inspection": for_inspection,
 			"items": [{"item_code": "P2-SVC", "qty": 1, "schedule_date": add_days(today(), 14)}],
 		})
-		act(mr, PURCHASER, "Send for Technical Review")
-		act(mr, TM, "Technically Approve")
+
+	def purchase_request(self):
+		"""An inspection purchase request waiting for the General Manager."""
+		mr = self.material_request()
+		step(mr, PURCHASER, "Send for Technical Review")
+		step(mr, TM, "Technically Approve")
 		return mr
 
-	def purchase_order(self, mr, supplier):
-		"""Built directly (not through ERPNext's mapper, which would refuse an unapproved request on its own)."""
+	def purchase_order(self, mr, supplier, **values):
+		"""Built directly (not through ERPNext's mapper, which would refuse an unapproved request on its own).
+		For Inspection is not set here: the system sets it from the purchase request."""
 		mr = frappe.get_doc("Material Request", mr.name)
 		return frappe.get_doc({
 			"doctype": "Purchase Order", "supplier": supplier, "company": self.company,
-			"schedule_date": add_days(today(), 14),
+			"schedule_date": add_days(today(), 14), **values,
 			"items": [{"item_code": row.item_code, "qty": row.qty, "rate": 4800, "schedule_date": add_days(today(), 14),
 					   "material_request": mr.name, "material_request_item": row.name} for row in mr.items],
 		})
 
 	def test_purchase_request_needs_the_general_managers_approval(self):
 		mr = self.purchase_request()
-		with self.assertRaises(frappe.ValidationError):  # the Technical Manager cannot also approve it
-			act(mr, TM, "Approve")
+		with self.assertRaises(frappe.PermissionError):  # the Technical Manager cannot also approve it
+			step(mr, TM, "Approve")
+		with self.assertRaises(frappe.ValidationError):  # nor can the purchaser submit it around the approval
+			as_user(PURCHASER, frappe.get_doc("Material Request", mr.name).submit)
 		evaluate(self.supplier, 90)
 		with self.assertRaises(frappe.ValidationError):  # not approved yet: no purchase order
 			self.purchase_order(mr, self.supplier).insert()
-		act(mr, GM, "Approve")
+		step(mr, GM, "Approve")
+		self.assertEqual(frappe.db.get_value("Material Request", mr.name, ["docstatus", "inspection_approval_status"]),
+						 (1, "Approved"))
+
+	def test_rejected_request_goes_back_to_draft_only_through_the_general_manager(self):
+		mr = self.purchase_request()
+		step(mr, GM, "Reject")
+		with self.assertRaises(frappe.PermissionError):
+			step(mr, TM, "Send Back")
+		step(mr, GM, "Send Back")
+		self.assertEqual(frappe.db.get_value("Material Request", mr.name, "inspection_approval_status"), "Draft")
+
+	def test_inspection_request_is_locked_once_it_leaves_draft(self):
+		mr = self.material_request()
+		self.assertEqual(mr.inspection_approval_status, "Draft")
+		mr.inspection_approval_status = "Approved"  # a step sent by the client
+		with self.assertRaises(frappe.ValidationError):
+			as_user(PURCHASER, mr.save)
+		with self.assertRaises(frappe.ValidationError):  # Purchase User may submit a Material Request, not this one
+			as_user(PURCHASER, frappe.get_doc("Material Request", mr.name).submit)
+		step(mr, PURCHASER, "Send for Technical Review")
+		for change in ({"for_inspection": 0}, {"title": "P4 changed after review"}):
+			doc = frappe.get_doc("Material Request", mr.name)
+			doc.update(change)
+			with self.assertRaises(frappe.ValidationError):
+				as_user(PURCHASER, doc.save)
+		with self.assertRaises(frappe.PermissionError):  # not the Purchase User's step
+			step(mr, PURCHASER, "Technically Approve")
+		step(mr, TM, "Send Back")
+		doc = frappe.get_doc("Material Request", mr.name)
+		doc.for_inspection = 0  # back in Draft it may be changed, and becomes an ordinary request
+		as_user(PURCHASER, doc.save)
+		self.assertEqual(doc.inspection_approval_status, "")
+		as_user(PURCHASER, doc.submit)
+		self.assertEqual(doc.docstatus, 1)
+
+	def test_for_inspection_carries_from_request_to_order_to_receipt(self):
+		from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
+		from erpnext.stock.doctype.material_request.material_request import make_purchase_order
+
+		from inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt import validate as receipt_validate
+
+		mr = self.purchase_request()
+		step(mr, GM, "Approve")
+		self.assertEqual(make_purchase_order(mr.name).for_inspection, 1)
+		evaluate(self.supplier, 90)
+		po = self.purchase_order(mr, self.supplier, for_inspection=0).insert()  # unticked: set again
+		self.assertEqual(po.for_inspection, 1)
+		po.submit()
+		receipt = make_purchase_receipt(po.name)
+		self.assertEqual(receipt.for_inspection, 1)
+		receipt.for_inspection = 0  # unticked: set again from the order
+		receipt_validate(receipt)
+		self.assertEqual(receipt.for_inspection, 1)
+
+	# ---------------------------------------------------------------- the company's other purchasing is untouched
+	def test_ordinary_material_request_saves_and_submits_as_in_erpnext(self):
+		mr = self.material_request(for_inspection=0)
+		self.assertFalse(mr.inspection_approval_status)
+		mr.title = "P4 office paper"
+		as_user(PURCHASER, mr.save)
+		as_user(PURCHASER, mr.submit)  # no approval needed
 		self.assertEqual(frappe.db.get_value("Material Request", mr.name, "docstatus"), 1)
+		from inspection.doctype_triggers.stock.material_request.material_request import allowed_actions
+
+		self.assertEqual(allowed_actions(mr, user=GM), [])  # no approval buttons either
+
+	def test_ordinary_purchase_order_has_no_inspection_rules(self):
+		po = frappe.get_doc({  # unapproved supplier, no purchase request
+			"doctype": "Purchase Order", "supplier": self.supplier, "company": self.company,
+			"schedule_date": add_days(today(), 14),
+			"items": [{"item_code": "P2-SVC", "qty": 1, "rate": 100, "schedule_date": add_days(today(), 14)}],
+		}).insert()
+		self.assertEqual(po.for_inspection, 0)
+		ordinary = self.material_request(for_inspection=0)
+		as_user(PURCHASER, ordinary.submit)
+		self.assertEqual(self.purchase_order(ordinary, self.supplier).insert().for_inspection, 0)
+
+	def test_inspection_purchase_order_without_a_request_is_refused(self):
+		evaluate(self.supplier, 90)
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc({
+				"doctype": "Purchase Order", "supplier": self.supplier, "company": self.company,
+				"schedule_date": add_days(today(), 14), "for_inspection": 1,
+				"items": [{"item_code": "P2-SVC", "qty": 1, "rate": 100, "schedule_date": add_days(today(), 14)}],
+			}).insert()
+
+	def test_old_workflow_requests_move_to_the_new_fields(self):
+		from inspection.patches.purchase_request_approval_to_fields import WORKFLOW, execute
+
+		if not frappe.db.exists("Workflow", WORKFLOW):
+			self.skipTest("this site never had the old workflow")
+		waiting = self.material_request(for_inspection=0)
+		other = self.material_request(for_inspection=0)
+		frappe.db.set_value("Material Request", waiting.name, "workflow_state", "GM Approval")
+		frappe.db.set_value("Workflow", WORKFLOW, "is_active", 1)
+		execute()
+		self.assertEqual(frappe.db.get_value("Material Request", waiting.name,
+											 ["for_inspection", "inspection_approval_status"]), (1, "GM Approval"))
+		self.assertEqual(frappe.db.get_value("Material Request", other.name, "for_inspection"), 0)
+		self.assertEqual(frappe.db.get_value("Workflow", WORKFLOW, "is_active"), 0)
 
 	def test_no_purchase_order_to_an_unapproved_supplier(self):
 		mr = self.purchase_request()
-		act(mr, GM, "Approve")
+		step(mr, GM, "Approve")
 		with self.assertRaises(frappe.ValidationError):  # Pending
 			self.purchase_order(mr, self.supplier).insert()
 		evaluate(self.supplier, 50)
@@ -196,7 +309,9 @@ class TestPhase4(IntegrationTestCase):
 	def test_receipt_is_evaluated_before_submit(self):
 		from inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt import before_submit
 
-		receipt = frappe._dict(is_return=0, receipt_evaluation="", receipt_evaluation_notes="")
+		receipt = frappe._dict(is_return=0, for_inspection=0, receipt_evaluation="", receipt_evaluation_notes="")
+		before_submit(receipt)  # an ordinary receipt needs no evaluation
+		receipt.for_inspection = 1
 		with self.assertRaises(frappe.ValidationError):
 			before_submit(receipt)
 		receipt.receipt_evaluation = "Rejected"

@@ -27,6 +27,7 @@ doctype_js = {
 	"Address": "doctype_triggers/contacts/address/address.js",
 	"Asset": "doctype_triggers/assets/asset/asset.js",
 	"Customer": "doctype_triggers/selling/customer/customer.js",
+	"Material Request": "doctype_triggers/stock/material_request/material_request.js",
 }
 
 # Client portal (phase 3): clients land on /client after signing in
@@ -79,7 +80,14 @@ doc_events = {
 		"on_cancel": "inspection.doctype_triggers.selling.sales_order.sales_order.on_cancel",
 	},
 	"Purchase Order": {"validate": "inspection.doctype_triggers.buying.purchase_order.purchase_order.validate"},
-	"Purchase Receipt": {"before_submit": "inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt.before_submit"},
+	"Purchase Receipt": {
+		"validate": "inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt.validate",
+		"before_submit": "inspection.doctype_triggers.buying.purchase_receipt.purchase_receipt.before_submit",
+	},
+	"Material Request": {
+		"validate": "inspection.doctype_triggers.stock.material_request.material_request.validate",
+		"before_submit": "inspection.doctype_triggers.stock.material_request.material_request.before_submit",
+	},
 	"Sales Invoice": {
 		"validate": "inspection.doctype_triggers.accounting.sales_invoice.sales_invoice.validate",
 		"on_submit": "inspection.doctype_triggers.accounting.sales_invoice.sales_invoice.on_submit",

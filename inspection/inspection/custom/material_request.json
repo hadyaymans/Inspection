@@ -1,0 +1,41 @@
+{
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "Material Request-for_inspection",
+   "dt": "Material Request",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "for_inspection",
+   "label": "For Inspection",
+   "fieldtype": "Check",
+   "insert_after": "material_request_type",
+   "default": "0",
+   "in_standard_filter": 1,
+   "description": "An inspection purchase: the Technical Manager reviews it and the General Manager approves it before it is submitted."
+  },
+  {
+   "doctype": "Custom Field",
+   "name": "Material Request-inspection_approval_status",
+   "dt": "Material Request",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "inspection_approval_status",
+   "label": "Inspection Approval",
+   "fieldtype": "Select",
+   "insert_after": "for_inspection",
+   "options": "\nDraft\nTechnical Review\nGM Approval\nApproved\nRejected",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.for_inspection",
+   "in_list_view": 0,
+   "in_standard_filter": 1,
+   "description": "Changed only by the approval buttons."
+  }
+ ],
+ "doctype": "Material Request",
+ "sync_on_migrate": 1,
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}

@@ -1,0 +1,23 @@
+{
+ "custom_fields": [
+  {
+   "doctype": "Custom Field",
+   "name": "Purchase Order-for_inspection",
+   "dt": "Purchase Order",
+   "module": "Inspection",
+   "is_system_generated": 0,
+   "fieldname": "for_inspection",
+   "label": "For Inspection",
+   "fieldtype": "Check",
+   "insert_after": "supplier",
+   "default": "0",
+   "in_standard_filter": 1,
+   "description": "Goes only to an approved supplier, from an approved inspection purchase request. Set by the system when a linked purchase request is for inspection."
+  }
+ ],
+ "doctype": "Purchase Order",
+ "sync_on_migrate": 1,
+ "property_setters": [],
+ "custom_perms": [],
+ "links": []
+}
