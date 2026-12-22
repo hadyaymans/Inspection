@@ -6,7 +6,10 @@ one dialog schedules every piece of equipment, and the invoice is raised, withou
 
 import json
 
+import erpnext
 import frappe
+from erpnext.accounts.party import get_party_account_currency
+from erpnext.setup.utils import get_exchange_rate
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, add_to_date, cint, flt, get_datetime, getdate, today
@@ -103,6 +106,50 @@ def set_status(name, status, **values):
 	frappe.db.set_value("Inspection Request", name, {"status": status, **values})
 
 
+def get_customer_currency(customer, company):
+	"""Currency to quote the customer in.
+
+	A foreign receivable account binds the customer's invoices to its currency, so it comes first. ERPNext falls
+	back to the company's default receivable account, so an account in the company currency says nothing and the
+	Billing Currency decides; else the company currency.
+	"""
+	company_currency = erpnext.get_company_currency(company)
+	account_currency = get_party_account_currency("Customer", customer, company)
+	if account_currency and account_currency != company_currency:
+		return account_currency
+	return frappe.db.get_value("Customer", customer, "default_currency") or company_currency
+
+
+def get_selling_price_list(customer, *currencies):
+	"""First selling price list in the first of currencies that has one.
+
+	For each currency: the customer's price list, the customer group's, then Selling Settings' default, if in that
+	currency; else any enabled selling price list in it. None if no currency has one.
+	"""
+	customer_list, group = frappe.db.get_value("Customer", customer, ["default_price_list", "customer_group"])
+	preferred = [
+		customer_list,
+		frappe.db.get_value("Customer Group", group, "default_price_list"),
+		frappe.db.get_single_value("Selling Settings", "selling_price_list"),
+	]
+	for currency in currencies:
+		for price_list in filter(None, preferred):
+			if frappe.db.get_value("Price List", {"name": price_list, "enabled": 1, "selling": 1}, "currency") == currency:
+				return price_list
+		price_list = frappe.db.get_value("Price List", {"selling": 1, "enabled": 1, "currency": currency})
+		if price_list:
+			return price_list
+	return None
+
+
+def get_quotation_company(vat_template):
+	return (
+		frappe.db.get_value("Sales Taxes and Charges Template", vat_template, "company")
+		or frappe.defaults.get_user_default("Company")
+		or frappe.db.get_single_value("Global Defaults", "default_company")
+	)
+
+
 @frappe.whitelist()
 def make_quotation(source_name):
 	"""Quotation for an approved service order: numbered, versioned by amendment, valid N days, VAT applied."""
@@ -118,9 +165,28 @@ def make_quotation(source_name):
 	settings = frappe.get_cached_doc("Inspection Settings")
 	if not settings.vat_template:
 		frappe.throw(_("Set the VAT template in Inspection Settings."))
+	company = get_quotation_company(settings.vat_template)
+	company_currency = erpnext.get_company_currency(company)
+	currency = get_customer_currency(request.customer, company)
+	conversion_rate = 1
+	if currency != company_currency:
+		conversion_rate = get_exchange_rate(currency, company_currency, today(), "for_selling")
+		if not conversion_rate:
+			frappe.throw(
+				_(
+					"There is no exchange rate from {0} to {1} for today. Add a Currency Exchange record, or enable "
+					"automatic rates in Currency Exchange Settings, then create the quotation again."
+				).format(currency, company_currency),
+				title=_("Exchange Rate Missing"),
+			)
 	quotation = frappe.new_doc("Quotation")
+	# preset before set_missing_values: ERPNext fills the customer's details only where still empty
 	quotation.update(
 		{
+			"company": company,
+			"currency": currency,
+			"conversion_rate": conversion_rate,
+			"selling_price_list": get_selling_price_list(request.customer, currency, company_currency),
 			"quotation_to": "Customer",
 			"party_name": request.customer,
 			"contact_person": request.contact_person,
@@ -140,7 +206,7 @@ def make_quotation(source_name):
 			{
 				"item_code": row.service_item,
 				"qty": row.qty or 1,
-				"rate": flt(row.rate),
+				"rate": flt(row.rate),  # already in the customer's currency: no conversion
 				"description": " / ".join(
 					filter(None, [row.equipment_type, row.client_equipment, row.inspection_type, row.description])
 				),
