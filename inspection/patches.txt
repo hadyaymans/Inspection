@@ -10,3 +10,4 @@ inspection.patches.inspection_cost_backfill
 inspection.patches.lead_inspector_name
 inspection.patches.child_table_totals
 inspection.patches.purchase_request_approval_to_fields
+inspection.patches.competency_types_to_table

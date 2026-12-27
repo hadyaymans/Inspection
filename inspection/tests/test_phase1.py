@@ -288,6 +288,10 @@ class TestPhase1(IntegrationTestCase):
 
 	# --- inspectors --------------------------------------------------------
 	def competency(self, employee, **values):
+		if isinstance(values.get("inspection_type"), str):
+			values["inspection_type"] = [
+				{"inspection_type": t.strip()} for t in values["inspection_type"].split(",")
+			]
 		return insert(
 			{
 				"doctype": "Inspector Competency",
@@ -357,13 +361,10 @@ class TestPhase1(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):  # no competency covers INI
 			self.authorization(emp, scope=[row])
 
-		self.competency(emp, inspection_type="INI", expiry_date=add_months(today(), 8))
+		ini = self.competency(emp, inspection_type="INI", expiry_date=add_months(today(), 8))
 		auth = self.authorization(emp, scope=[{**row, "inspection_type": "PER, INI, PER"}])
 		self.assertEqual(auth.scope[0].inspection_type, "PER, INI")
-		self.assertEqual(
-			auth.scope[0].competency,
-			frappe.db.get_value("Inspector Competency", {"employee": emp, "inspection_type": "INI"}),
-		)
+		self.assertEqual(auth.scope[0].competency, ini.name)
 		act(auth, REVIEWER, "Prepare")
 		act(auth, GM, "Approve")
 		frappe.set_user("Administrator")
@@ -379,7 +380,7 @@ class TestPhase1(IntegrationTestCase):
 
 		emp = self.employee()
 		competency = self.competency(emp, inspection_type="PER,INI, PER")
-		self.assertEqual(competency.inspection_type, "PER, INI")
+		self.assertEqual([r.inspection_type for r in competency.inspection_type], ["PER", "INI"])
 		with self.assertRaises(frappe.ValidationError):
 			self.competency(emp, inspection_type="PER, NOPE")
 

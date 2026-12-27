@@ -6,7 +6,10 @@ from frappe.utils import add_months, getdate, today
 
 class InspectorCompetency(Document):
 	def validate(self):
-		self.inspection_type = clean_types(self.inspection_type)
+		# the same type picked twice is kept once
+		self.inspection_type = list({row.inspection_type: row for row in self.inspection_type}.values())
+		for idx, row in enumerate(self.inspection_type, 1):
+			row.idx = idx
 		if getdate(self.expiry_date) < getdate(self.issue_date):
 			frappe.throw(_("Expiry date cannot be before the issue date."))
 
@@ -22,6 +25,14 @@ def _covers(value, wanted):
 def split_types(value):
 	"""The inspection types of a record ("INI, PER") as a list; empty means any type."""
 	return list(dict.fromkeys(t.strip() for t in (value or "").split(",") if t.strip()))
+
+
+def competency_types(competency):
+	"""The inspection types picked on a competency, as split_types reads them."""
+	return ", ".join(frappe.get_all(
+		"Competency Inspection Type", {"parent": competency, "parenttype": "Inspector Competency"},
+		pluck="inspection_type", order_by="idx",
+	))
 
 
 def covers_type(value, wanted):
@@ -45,13 +56,13 @@ def find_competency(employee, equipment_type, inspection_method=None, inspection
 	for c in frappe.get_all(
 		"Inspector Competency",
 		filters={"employee": employee, "issue_date": ("<=", on_date), "expiry_date": (">=", on_date)},
-		fields=["name", "equipment_type", "inspection_method", "inspection_type", "expiry_date"],
+		fields=["name", "equipment_type", "inspection_method", "expiry_date"],
 		order_by="expiry_date desc",
 	):
 		if (
 			_covers(c.equipment_type, equipment_type)
 			and _covers(c.inspection_method, inspection_method)
-			and covers_type(c.inspection_type, inspection_type)
+			and covers_type(competency_types(c.name), inspection_type)
 		):
 			return c
 	return None

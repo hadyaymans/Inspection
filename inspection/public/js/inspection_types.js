@@ -1,5 +1,5 @@
 // Inspection Types takes several values, picked from a list: a child table cannot hold a multi-select field.
-// Used by Inspector Authorization and Qualification (scope rows) and Inspector Competency (the form itself).
+// Used by the scope rows of Inspector Authorization and Qualification.
 frappe.provide("inspection");
 
 inspection.type_picker = function (frm) {
@@ -7,13 +7,9 @@ inspection.type_picker = function (frm) {
 	$(frm.wrapper)[0].addEventListener("click", (event) => {
 		const field = event.target.closest('[data-fieldname="inspection_type"]');
 		if (!field || frm.doc.docstatus !== 0 || !frm.perm[0]?.write) return;
-		const grid_row = field.closest(".grid-row");
-		let doc = frm.doc;
-		if (grid_row) {
-			// the column header has the same data-fieldname but no row name
-			const row_name = grid_row.getAttribute("data-name");
-			doc = (frm.doc.scope || []).find((r) => r.name === row_name);
-		}
+		// the column header has the same data-fieldname but no row name
+		const row_name = field.closest(".grid-row")?.getAttribute("data-name");
+		const doc = (frm.doc.scope || []).find((r) => r.name === row_name);
 		if (doc) pick_inspection_types(frm, doc);
 	}, true);
 };
