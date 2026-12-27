@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import date_diff, getdate, today
 
-from inspection.inspection.doctype.inspector_authorization.inspector_authorization import on_leave
+from inspection.inspection.doctype.inspector_authorization.inspector_authorization import on_leave, split_types
 from inspection.inspection.doctype.inspector_competency.inspector_competency import find_competency
 
 
@@ -18,7 +18,7 @@ def execute(filters=None):
 		{"fieldname": "inspector_category", "label": _("Category"), "fieldtype": "Link", "options": "Inspector Category", "width": 90},
 		{"fieldname": "equipment_type", "label": _("Equipment Type"), "fieldtype": "Link", "options": "Equipment Type", "width": 130},
 		{"fieldname": "inspection_method", "label": _("Method"), "fieldtype": "Link", "options": "Inspection Method", "width": 110},
-		{"fieldname": "inspection_type", "label": _("Type"), "fieldtype": "Link", "options": "Inspection Type", "width": 80},
+		{"fieldname": "inspection_type", "label": _("Type"), "fieldtype": "Data", "width": 120},
 		{"fieldname": "authorization", "label": _("Authorization"), "fieldtype": "Link", "options": "Inspector Authorization", "width": 140},
 		{"fieldname": "valid_to", "label": _("Authorized Until"), "fieldtype": "Date", "width": 110},
 		{"fieldname": "competency", "label": _("Competency"), "fieldtype": "Link", "options": "Inspector Competency", "width": 140},
@@ -43,7 +43,12 @@ def execute(filters=None):
 		as_dict=True,
 	)
 	for r in rows:
-		competency = find_competency(r.employee, r.equipment_type, r.inspection_method, r.inspection_type, on_date)
+		found = [
+			find_competency(r.employee, r.equipment_type, r.inspection_method, t, on_date)
+			for t in split_types(r.inspection_type) or [None]
+		]
+		# every type must still be covered; show the competency that expires first
+		competency = min(found, key=lambda c: getdate(c.expiry_date)) if all(found) else None
 		r.competency = competency.name if competency else None
 		r.competency_expiry = competency.expiry_date if competency else None
 		ends = [d for d in (r.valid_to, r.competency_expiry) if d]

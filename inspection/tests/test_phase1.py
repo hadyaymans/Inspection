@@ -350,6 +350,67 @@ class TestPhase1(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			self.authorization(emp, scope=[{"equipment_type": "P1-OHC", "inspection_type": "PER"}])
 
+	def test_scope_row_takes_several_inspection_types(self):
+		emp = self.employee()
+		self.competency(emp, inspection_type="PER")
+		row = {"equipment_type": "P1-OHC", "inspection_type": "PER, INI"}
+		with self.assertRaises(frappe.ValidationError):  # no competency covers INI
+			self.authorization(emp, scope=[row])
+
+		self.competency(emp, inspection_type="INI", expiry_date=add_months(today(), 8))
+		auth = self.authorization(emp, scope=[{**row, "inspection_type": "PER, INI, PER"}])
+		self.assertEqual(auth.scope[0].inspection_type, "PER, INI")
+		self.assertEqual(
+			auth.scope[0].competency,
+			frappe.db.get_value("Inspector Competency", {"employee": emp, "inspection_type": "INI"}),
+		)
+		act(auth, REVIEWER, "Prepare")
+		act(auth, GM, "Approve")
+		frappe.set_user("Administrator")
+		self.assertTrue(is_authorized(emp, "P1-OHC", inspection_type="PER"))
+		self.assertTrue(is_authorized(emp, "P1-OHC", inspection_type="INI"))
+		self.assertFalse(is_authorized(emp, "P1-OHC", inspection_type="TYP"))
+
+	def test_competency_and_qualification_take_several_types(self):
+		from inspection.inspection.doctype.inspector_qualification.inspector_qualification import (
+			find_qualification,
+			qualify,
+		)
+
+		emp = self.employee()
+		competency = self.competency(emp, inspection_type="PER,INI, PER")
+		self.assertEqual(competency.inspection_type, "PER, INI")
+		with self.assertRaises(frappe.ValidationError):
+			self.competency(emp, inspection_type="PER, NOPE")
+
+		qualify(emp, "P1-OHC")
+		name = find_qualification(emp, "P1-OHC")
+		frappe.db.set_value("Qualification Scope", {"parent": name}, "inspection_type", "PER, INI")
+		self.assertEqual(find_qualification(emp, "P1-OHC", inspection_type="INI"), name)
+		self.assertIsNone(find_qualification(emp, "P1-OHC", inspection_type="TYP"))
+
+	def test_pick_list_follows_the_inspection_type(self):
+		from inspection.inspection.doctype.inspector_authorization.inspector_authorization import (
+			authorized_for_equipment,
+			inspector_query,
+		)
+
+		emp = self.employee()
+		self.competency(emp)
+		auth = self.authorization(emp, scope=[{"equipment_type": "P1-OHC", "inspection_type": "PER, INI"}])
+		act(auth, REVIEWER, "Prepare")
+		act(auth, GM, "Approve")
+		frappe.set_user("Administrator")
+
+		def listed(inspection_type):
+			rows = [{"equipment_type": "P1-OHC", "inspection_type": inspection_type}]
+			return emp in [r[0] for r in inspector_query("Employee", emp, "name", 0, 50, {"equipment": rows})]
+
+		self.assertTrue(listed("PER"))
+		self.assertTrue(listed("INI"))
+		self.assertFalse(listed("TYP"))
+		self.assertTrue(authorized_for_equipment(emp, "P1-OHC", today()))
+
 	def test_inspector_cannot_edit_masters(self):
 		make_user("p1-inspector@example.com", "Inspector")
 		frappe.set_user("p1-inspector@example.com")

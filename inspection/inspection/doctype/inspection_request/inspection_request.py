@@ -358,6 +358,9 @@ def get_schedule_defaults(request):
 	lead_days = frappe.get_cached_doc("Inspection Settings").min_scheduling_lead_days or 0
 	start = add_to_date(getdate(add_days(today(), max(lead_days, 1))), hours=9)
 	types = {r["client_equipment"]: r for r in progress["rows"]}
+	methods = dict(frappe.get_all(
+		"Inspection Request Item", {"parent": request}, ["client_equipment", "inspection_method"], as_list=True
+	))
 	return {
 		"start": str(start),
 		"end": str(add_to_date(start, hours=4)),
@@ -365,6 +368,8 @@ def get_schedule_defaults(request):
 			{
 				"client_equipment": name,
 				"equipment_type": types[name]["equipment_type"],
+				"inspection_type": types[name]["inspection_type"],
+				"inspection_method": methods.get(name),
 				"serial_no": frappe.db.get_value("Client Equipment", name, "serial_no"),
 			}
 			for name in progress["unscheduled"]

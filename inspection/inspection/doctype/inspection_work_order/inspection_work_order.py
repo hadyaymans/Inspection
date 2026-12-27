@@ -108,7 +108,7 @@ class InspectionWorkOrder(Document):
 				frappe.throw(_("{0} is on approved leave ({1}) during this job.").format(label, leave))
 			conflict = has_conflict(inspector.employee, self.customer, on_date)
 			if conflict:
-				others = suggest_replacements(self.customer, on_date, {r.equipment_type for r in self.equipment},
+				others = suggest_replacements(self.customer, on_date, [r.as_dict() for r in self.equipment],
 											  exclude=[i.employee for i in self.inspectors])
 				hint = (_(" Available instead: {0}.").format(", ".join(others)) if others
 						else _(" No other authorized inspector is free that day."))

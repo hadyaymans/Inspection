@@ -4,8 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import getdate, today
 
-from inspection.inspection.doctype.inspector_authorization.inspector_authorization import is_authorized
-from inspection.inspection.doctype.inspector_competency.inspector_competency import find_competency
+from inspection.inspection.doctype.inspector_authorization.inspector_authorization import authorized_for_equipment
+from inspection.inspection.doctype.inspector_competency.inspector_competency import ANY, find_competency
 from inspection.inspection.doctype.inspector_qualification.inspector_qualification import find_qualification
 
 
@@ -28,11 +28,12 @@ def execute(filters=None):
 	for p in people:
 		row = {"employee": p.name, "employee_name": p.employee_name, "inspector_category": p.inspector_category}
 		for t in types:
-			if is_authorized(p.name, t, on_date=on_date):
+			# the matrix is per equipment type: authorized or competent for any method and inspection type counts
+			if authorized_for_equipment(p.name, t, on_date):
 				mark = "A"
-			elif find_competency(p.name, t, on_date=on_date):
+			elif find_competency(p.name, t, ANY, ANY, on_date):
 				mark = "C"
-			elif find_qualification(p.name, t):
+			elif find_qualification(p.name, t, ANY, ANY):
 				mark = "Q"
 			else:
 				continue

@@ -29,15 +29,14 @@
   },
   {
    "fieldname": "inspection_type",
-   "fieldtype": "Link",
-   "label": "Inspection Type",
-   "options": "Inspection Type",
+   "fieldtype": "Data",
+   "label": "Inspection Types",
    "in_list_view": 1,
    "columns": 3
   }
  ],
  "links": [],
- "modified": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-27 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Qualification Scope",

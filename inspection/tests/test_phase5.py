@@ -23,7 +23,7 @@ SUPERVISOR = "p5-supervisor@example.com"
 
 def query(date=None, equipment_types=("P2-CRN",)):
 	return [r[0] for r in inspector_query("Employee", "", "name", 0, 50,
-										  {"date": date or today(), "equipment_types": list(equipment_types)})]
+										  {"date": date or today(), "equipment": [{"equipment_type": e} for e in equipment_types]})]
 
 
 class TestPhase5(IntegrationTestCase):

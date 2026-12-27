@@ -1,5 +1,6 @@
 frappe.ui.form.on("Inspector Qualification", {
 	setup(frm) {
+		inspection.type_picker(frm);
 		frm.set_query("supervisor", () => ({ filters: { status: "Active" } }));
 		frm.set_query("training_event", "orientation", () => ({ filters: { event_status: "Completed" } }));
 	},

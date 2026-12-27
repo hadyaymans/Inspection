@@ -1,12 +1,13 @@
 frappe.ui.form.on("Inspection Work Order", {
 	setup(frm) {
 		frm.set_query("client_equipment", "equipment", () => ({ filters: { customer: frm.doc.customer } }));
-		// only inspectors authorized for this equipment on the job date and not on leave (BR-P5)
+		// only inspectors authorized for this equipment and inspection type on the job date and not on leave (BR-P5)
 		frm.set_query("employee", "inspectors", () => ({
 			query: "inspection.inspection.doctype.inspector_authorization.inspector_authorization.inspector_query",
 			filters: {
 				date: frm.doc.scheduled_start,
-				equipment_types: (frm.doc.equipment || []).map((r) => r.equipment_type).filter(Boolean),
+				equipment: (frm.doc.equipment || []).map(({ client_equipment, equipment_type, inspection_method, inspection_type }) =>
+					({ client_equipment, equipment_type, inspection_method, inspection_type })),
 				customer: frm.doc.customer,
 			},
 		}));

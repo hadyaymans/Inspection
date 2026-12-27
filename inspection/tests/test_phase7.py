@@ -251,7 +251,7 @@ class TestPhase7(IntegrationTestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, f"Available instead: P2 Assistant"):
 			self.job(request)
 		listed = [r[0] for r in inspector_query("Employee", "", "name", 0, 50, {
-			"date": str(getdate(self.start)), "equipment_types": ["P2-CRN"], "customer": self.customer})]
+			"date": str(getdate(self.start)), "equipment": [{"equipment_type": "P2-CRN"}], "customer": self.customer})]
 		self.assertNotIn(self.lead, listed)
 		self.assertIn(self.assistant, listed)
 		job = self.job(request, inspectors=[{"employee": self.assistant, "team_role": "Lead"}])

@@ -20,7 +20,7 @@ after_install = "inspection.install.after_install"
 after_migrate = "inspection.install.after_migrate"
 
 # Phase 7: unread policies and the yearly declaration are asked for after login
-app_include_js = ["/assets/inspection/js/login_prompts.js", "/assets/inspection/js/employee_link.js"]
+app_include_js = ["/assets/inspection/js/login_prompts.js", "/assets/inspection/js/employee_link.js", "/assets/inspection/js/inspection_types.js"]
 extend_bootinfo = "inspection.inspection.doctype.policy_acknowledgement.policy_acknowledgement.extend_bootinfo"
 
 doctype_js = {

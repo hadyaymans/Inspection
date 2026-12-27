@@ -6,12 +6,37 @@ from frappe.utils import add_months, getdate, today
 
 class InspectorCompetency(Document):
 	def validate(self):
+		self.inspection_type = clean_types(self.inspection_type)
 		if getdate(self.expiry_date) < getdate(self.issue_date):
 			frappe.throw(_("Expiry date cannot be before the issue date."))
 
 
+# pass as the wanted method or type to ask "for any of them", e.g. in the competency matrix
+ANY = "*"
+
+
 def _covers(value, wanted):
-	return not value or value == wanted
+	return wanted == ANY or not value or value == wanted
+
+
+def split_types(value):
+	"""The inspection types of a record ("INI, PER") as a list; empty means any type."""
+	return list(dict.fromkeys(t.strip() for t in (value or "").split(",") if t.strip()))
+
+
+def covers_type(value, wanted):
+	types = split_types(value)
+	return wanted == ANY or not types or wanted in types
+
+
+def clean_types(value, row=None):
+	"""The picked types without repeats, refusing codes that are not an Inspection Type."""
+	types = split_types(value)
+	unknown = [t for t in types if not frappe.db.exists("Inspection Type", t)]
+	if unknown:
+		prefix = _("Row {0}: ").format(row) if row else ""
+		frappe.throw(prefix + _("unknown inspection type {0}.").format(", ".join(unknown)))
+	return ", ".join(types)
 
 
 def find_competency(employee, equipment_type, inspection_method=None, inspection_type=None, on_date=None):
@@ -26,7 +51,7 @@ def find_competency(employee, equipment_type, inspection_method=None, inspection
 		if (
 			_covers(c.equipment_type, equipment_type)
 			and _covers(c.inspection_method, inspection_method)
-			and _covers(c.inspection_type, inspection_type)
+			and covers_type(c.inspection_type, inspection_type)
 		):
 			return c
 	return None

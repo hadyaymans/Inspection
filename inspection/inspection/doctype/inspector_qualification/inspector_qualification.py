@@ -9,7 +9,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint, flt, getdate
 
-from inspection.inspection.doctype.inspector_competency.inspector_competency import _covers
+from inspection.inspection.doctype.inspector_competency.inspector_competency import _covers, clean_types, covers_type
 
 DEFAULT_PASS_SCORE = 76
 
@@ -20,6 +20,8 @@ def pass_score():
 
 class InspectorQualification(Document):
 	def validate(self):
+		for row in self.scope:
+			row.inspection_type = clean_types(row.inspection_type, row.idx)
 		if self.supervisor == self.employee:
 			frappe.throw(_("The supervisor cannot qualify themselves."))
 		for row in self.orientation:
@@ -91,7 +93,7 @@ def find_qualification(employee, equipment_type, inspection_method=None, inspect
 	for r in rows:
 		if (
 			_covers(r.inspection_method, inspection_method)
-			and _covers(r.inspection_type, inspection_type)
+			and covers_type(r.inspection_type, inspection_type)
 			and level(r.inspector_category) >= level(category)
 		):
 			return r.name
