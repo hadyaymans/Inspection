@@ -4,7 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import get_first_day, getdate
 
 
-MONTH_FIELDS = ("manufacture_date", "installation_date", "operation_start_date")
+MONTH_FIELDS = ("manufacture_date",)
 
 
 class ClientEquipment(Document):

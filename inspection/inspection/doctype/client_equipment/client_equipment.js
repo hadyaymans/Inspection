@@ -1,5 +1,5 @@
 // Stored as the first day of the month; shown and typed as MM-YYYY.
-const MONTH_FIELDS = ["manufacture_date", "installation_date", "operation_start_date"];
+const MONTH_FIELDS = ["manufacture_date"];
 const to_month = (value) => (value ? moment(value, "YYYY-MM-DD").format("MM-YYYY") : "");
 
 function month_only(control) {
