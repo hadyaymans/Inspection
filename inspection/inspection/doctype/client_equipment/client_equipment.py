@@ -1,11 +1,23 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate
+from frappe.utils import get_first_day, getdate
+
+
+MONTH_FIELDS = ("manufacture_date", "installation_date", "operation_start_date")
 
 
 class ClientEquipment(Document):
+	def get_formatted(self, fieldname, *args, **kwargs):
+		"""Print shows month and year only, like the form."""
+		if fieldname in MONTH_FIELDS and self.get(fieldname):
+			return getdate(self.get(fieldname)).strftime("%m-%Y")
+		return super().get_formatted(fieldname, *args, **kwargs)
+
 	def validate(self):
+		for fieldname in MONTH_FIELDS:
+			if self.get(fieldname):
+				self.set(fieldname, get_first_day(self.get(fieldname)))
 		if self.site_address and not frappe.db.exists(
 			"Dynamic Link",
 			{"parenttype": "Address", "parent": self.site_address, "link_doctype": "Customer", "link_name": self.customer},

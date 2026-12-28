@@ -94,17 +94,20 @@
   {
    "fieldname": "manufacture_date",
    "fieldtype": "Date",
-   "label": "Manufacture Date"
+   "label": "Manufacture Date",
+   "options": "{\"view\": \"months\", \"minView\": \"months\", \"dateFormat\": \"mm-yyyy\", \"todayButton\": false}"
   },
   {
    "fieldname": "installation_date",
    "fieldtype": "Date",
-   "label": "Installation Date"
+   "label": "Installation Date",
+   "options": "{\"view\": \"months\", \"minView\": \"months\", \"dateFormat\": \"mm-yyyy\", \"todayButton\": false}"
   },
   {
    "fieldname": "operation_start_date",
    "fieldtype": "Date",
-   "label": "Operation Start Date"
+   "label": "Operation Start Date",
+   "options": "{\"view\": \"months\", \"minView\": \"months\", \"dateFormat\": \"mm-yyyy\", \"todayButton\": false}"
   },
   {
    "fieldname": "cb2",
@@ -155,7 +158,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-12 20:00:00.000000",
+ "modified": "2026-12-28 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Client Equipment",
