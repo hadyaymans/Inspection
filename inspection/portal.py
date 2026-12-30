@@ -6,12 +6,15 @@ customer from the browser, so a client cannot reach another client's data whatev
 """
 
 import io
+import os
 
 import frappe
 from frappe import _
 from frappe.utils import add_days, cint, date_diff, getdate, today
 
 CLIENT_ROLE = "Inspection Client"
+LPO_TYPES = {".pdf": b"%PDF", ".png": b"\x89PNG", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff"}
+LPO_MAX_BYTES = 10 * 1024 * 1024
 
 
 # ------------------------------------------------------------------ who is asking
@@ -105,16 +108,29 @@ def equipment(customer):
 
 
 def requests(customer):
-	from inspection.inspection.doctype.inspection_request.inspection_request import STAGE_OF_STATUS
+	from inspection.inspection.doctype.inspection_request.inspection_request import (
+		STAGE_OF_STATUS,
+		submitted_quotation,
+	)
 
 	rows = frappe.get_all(
 		"Inspection Request",
 		filters={"customer": customer},
 		fields=["name", "request_date", "request_kind", "request_source", "status", "requested_start", "po_no",
-				"address"],
+				"address", "docstatus", "sales_order", "lpo_status", "client_po_no", "lpo_return_reason"],
 		order_by="creation desc",
 	)
 	for row in rows:
+		row.quotation = row.docstatus == 1 and submitted_quotation(row.name)
+		row.quotation_total = row.valid_till = None
+		row.can_send_lpo = False
+		if row.quotation:
+			q = frappe.db.get_value(
+				"Quotation", row.quotation, ["grand_total", "currency", "valid_till", "status"], as_dict=True
+			)
+			row.quotation_total = frappe.utils.fmt_money(q.grand_total, currency=q.currency)
+			row.valid_till = q.valid_till
+			row.can_send_lpo = _takes_lpo(row, q.valid_till, q.status)
 		row.stage = STAGE_OF_STATUS.get(row.status, row.status)
 		row.items = frappe.get_all(
 			"Inspection Request Item",
@@ -353,22 +369,104 @@ def submit_request(kind, items, address=None, requested_start=None, notes=None):
 	)
 	request.flags.ignore_permissions = True
 	request.insert()
+	_tell_sales(request.name, _("{0} asked for a {1} on the portal ({2})").format(
+		request.customer_name or customer, _(kind).lower(), request.name
+	))
+	return request.name
+
+
+# ------------------------------------------------------------------ quotation and LPO
+def _takes_lpo(request, valid_till, quotation_status):
+	"""A quotation the client declined (Lost) or one past its validity takes no purchase order."""
+	return (request.status == "Quoted" and not request.sales_order and quotation_status != "Lost"
+			and not (valid_till and getdate(valid_till) < getdate(today())))
+
+
+def _own_request(name, customer):
+	request = frappe.db.get_value(
+		"Inspection Request", name,
+		["name", "customer", "customer_name", "docstatus", "status", "sales_order"], as_dict=True,
+	)
+	if not request or request.customer != customer or request.docstatus != 1:
+		frappe.throw(_("Request {0} was not found.").format(name), frappe.PermissionError)
+	return request
+
+
+@frappe.whitelist()
+def download_quotation(request):
+	from inspection.inspection.doctype.inspection_request.inspection_request import submitted_quotation
+
+	name = _own_request(request, require_customer()).name
+	quotation = submitted_quotation(name)
+	if not quotation:
+		frappe.throw(_("There is no quotation for this request yet."))
+	frappe.flags.ignore_print_permissions = True
+	_send(frappe.attach_print("Quotation", quotation)["fcontent"], f"{quotation}.pdf", "application/pdf")
+
+
+@frappe.whitelist(methods=["POST"])
+def submit_lpo(request, po_no, po_date):
+	"""The client sends their purchase order. It waits for Sales: no Sales Order is made from the portal."""
+	from inspection.inspection.doctype.inspection_request.inspection_request import submitted_quotation
+
+	customer = require_customer()
+	request = _own_request(request, customer)
+	quotation = submitted_quotation(request.name)
+	if not quotation or not _takes_lpo(
+		request, *frappe.db.get_value("Quotation", quotation, ["valid_till", "status"])
+	):
+		frappe.throw(_("A purchase order cannot be sent for this request now. Please contact us."))
+	po_no = (po_no or "").strip()
+	if not po_no or len(po_no) > 140 or not po_date:
+		frappe.throw(_("Enter the customer's purchase order (LPO) number and date."))
+	po_date = getdate(po_date)
+	upload = frappe.request.files.get("file")
+	if not upload or not upload.filename:
+		frappe.throw(_("Attach a copy of the purchase order."))
+	extension = os.path.splitext(upload.filename)[1].lower()
+	content = upload.stream.read(LPO_MAX_BYTES + 1)
+	if len(content) > LPO_MAX_BYTES:
+		frappe.throw(_("The file is larger than 10 MB."))
+	if extension not in LPO_TYPES or not content.startswith(LPO_TYPES[extension]):
+		frappe.throw(_("Send the purchase order as a PDF, PNG or JPG file."))
+	if extension == ".pdf":
+		_check_pdf_opens(content)
+	file = frappe.get_doc({
+		"doctype": "File",
+		"file_name": f"LPO-{request.name}{extension}",
+		"content": content,
+		"is_private": 1,
+		"attached_to_doctype": "Inspection Request",
+		"attached_to_name": request.name,
+	}).insert(ignore_permissions=True)
+	frappe.db.set_value("Inspection Request", request.name, {
+		"lpo_status": "Pending Review", "client_po_no": po_no, "client_po_date": po_date,
+		"client_po_file": file.file_url, "lpo_return_reason": None,
+	})
+	_tell_sales(request.name, _("{0} sent purchase order {1} on the portal ({2})").format(
+		request.customer_name or customer, frappe.utils.escape_html(po_no), request.name
+	))
+	return request.name
+
+
+def _check_pdf_opens(content):
+	"""Frappe parses every PDF it saves; a damaged one would end in a server error."""
+	from frappe.utils.pdf import pdf_contains_js
+
+	try:
+		pdf_contains_js(content)
+	except Exception:
+		frappe.throw(_("This PDF file is damaged and cannot be opened. Please send another copy."))
+
+
+def _tell_sales(request, subject):
 	from inspection.inspection.doctype.inspection_work_order.inspection_work_order import _users_with_role
 
-	for sales_user in _users_with_role("Sales User"):
-		frappe.get_doc(
-			{
-				"doctype": "Notification Log",
-				"for_user": sales_user,
-				"type": "Alert",
-				"document_type": "Inspection Request",
-				"document_name": request.name,
-				"subject": _("{0} asked for a {1} on the portal ({2})").format(
-					request.customer_name or customer, _(kind).lower(), request.name
-				),
-			}
-		).insert(ignore_permissions=True)
-	return request.name
+	for user in _users_with_role("Sales User"):
+		frappe.get_doc({
+			"doctype": "Notification Log", "for_user": user, "type": "Alert",
+			"document_type": "Inspection Request", "document_name": request, "subject": subject,
+		}).insert(ignore_permissions=True)
 
 
 # ------------------------------------------------------------------ reminders

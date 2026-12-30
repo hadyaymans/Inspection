@@ -27,7 +27,7 @@ def get_context(context):
 	args = frappe.form_dict
 	context.tab = args.get("tab") if args.get("tab") in TABS else "certificates"
 	context.args = frappe._dict({k: (args.get(k) or "") for k in
-								 ("search", "status", "expiring", "project", "kind", "days", "equipment", "done")})
+								 ("search", "status", "expiring", "project", "kind", "days", "equipment", "done", "lpo")})
 	context.customer_name = frappe.db.get_value("Customer", context.customer, "customer_name")
 	context.projects = frappe.get_all(
 		"Customer Project", filters={"parent": context.customer, "parenttype": "Customer", "is_active": 1},

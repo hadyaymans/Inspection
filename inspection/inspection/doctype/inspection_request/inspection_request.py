@@ -298,6 +298,12 @@ def get_progress(name):
 		"status": request.status,
 		"quotation": quotation,
 		"sales_order": request.sales_order,
+		"lpo": {
+			"status": request.lpo_status,
+			"po_no": request.client_po_no,
+			"po_date": request.client_po_date,
+			"po_file": request.client_po_file,
+		},
 		"po_no": request.po_no,
 		"sales_invoice": request.sales_invoice,
 		"jobs": jobs,
@@ -349,6 +355,22 @@ def accept_quotation(request, po_no, po_date, po_file=None):
 			}
 		).insert()
 	return order.name
+
+
+@frappe.whitelist(methods=["POST"])
+def return_lpo(request, reason):
+	"""Sales sends the client's uploaded LPO back: the client sees the reason on the portal and sends it again."""
+	doc = frappe.get_doc("Inspection Request", request)
+	doc.check_permission("read")
+	frappe.has_permission("Sales Order", "create", throw=True)
+	if doc.lpo_status != "Pending Review":
+		frappe.throw(_("There is no purchase order from the client waiting for review."))
+	if not (reason or "").strip():
+		frappe.throw(_("Write why the purchase order is returned."))
+	doc.db_set({"lpo_status": "Returned", "lpo_return_reason": reason.strip()})
+	doc.add_comment("Info", _("LPO {0} returned to the client: {1}").format(
+		frappe.utils.escape_html(doc.client_po_no), frappe.utils.escape_html(reason.strip())
+	))
 
 
 @frappe.whitelist()

@@ -32,6 +32,8 @@
 .cp .stages i.done { background: #16a34a; }
 .cp .form-row { display: grid; grid-template-columns: 2fr 1fr 2fr 40px; gap: 8px; margin-bottom: 8px; }
 .cp label.l { display: block; font-size: 12px; color: #6b7280; margin: 10px 0 4px; }
+.cp .returned { color: #b91c1c; }
+.cp details summary { cursor: pointer; margin-top: 6px; font-weight: 600; }
 .cp textarea { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px; }
 </style>
 {% endblock %}
@@ -130,9 +132,10 @@
 {% elif tab == "requests" %}
 	{% if args.done %}<div class="ok-box">Request <b>{{ args.done }}</b> was sent. We will contact you. / تم إرسال الطلب وسنتواصل معكم.</div>{% endif %}
 	{% set stages = ["Request", "Service Order", "Quoted", "Ordered", "Scheduled", "Certified", "Invoiced"] %}
+	{% if args.lpo %}<div class="ok-box">The purchase order for <b>{{ args.lpo }}</b> was sent. We will review it. / تم إرسال أمر الشراء وسنقوم بمراجعته.</div>{% endif %}
 	{% if requests %}
 	<table>
-		<tr><th>Request</th><th>Date</th><th>Kind</th><th>Equipment</th><th>Status</th><th>Progress</th></tr>
+		<tr><th>Request</th><th>Date</th><th>Kind</th><th>Equipment</th><th>Status</th><th>Progress</th><th>Quotation &amp; LPO / عرض السعر وأمر الشراء</th></tr>
 		{% for r in requests %}
 		<tr>
 			<td><b>{{ r.name }}</b><div class="muted">{{ r.request_source }}</div></td>
@@ -143,6 +146,28 @@
 			<td>{% if r.status == "Cancelled" %}<span class="muted">Cancelled</span>{% else %}
 				<div class="stages" title="{{ r.stage }}">{% for s in stages %}<i class="{{ 'done' if loop.index0 <= stages.index(r.stage) }}"></i>{% endfor %}</div>
 				<div class="muted">{{ r.stage }}</div>{% endif %}</td>
+			<td>
+				{% if r.quotation %}
+					<a class="btn-s" href="/api/method/inspection.portal.download_quotation?request={{ r.name }}">Quotation PDF / عرض السعر</a>
+					<div class="muted">{{ r.quotation_total }}{% if r.valid_till %} · valid until {{ frappe.format(r.valid_till, {"fieldtype": "Date"}) }}{% endif %}</div>
+				{% endif %}
+				{% if r.po_no %}<div>LPO <b>{{ r.po_no }}</b> — received / تم الاستلام</div>
+				{% elif r.lpo_status == "Pending Review" %}<div>LPO <b>{{ r.client_po_no }}</b> — under review / قيد المراجعة</div>
+				{% elif r.lpo_status == "Returned" %}<div class="returned">LPO {{ r.client_po_no }} returned / أُعيد: {{ r.lpo_return_reason }}</div>
+				{% endif %}
+				{% if r.can_send_lpo %}
+				<details {{ 'open' if r.lpo_status == "Returned" }}>
+					<summary>{{ "Replace the LPO / استبدال أمر الشراء" if r.lpo_status == "Pending Review" else "Send your LPO / إرسال أمر الشراء" }}</summary>
+					<form class="lpo" onsubmit="return cpLpo(event)">
+						<input type="hidden" name="request" value="{{ r.name }}">
+						<label class="l">LPO number / رقم أمر الشراء</label><input name="po_no" class="btn-s" required maxlength="140">
+						<label class="l">LPO date / التاريخ</label><input type="date" name="po_date" class="btn-s" required>
+						<label class="l">Copy (PDF, PNG, JPG) / صورة أمر الشراء</label><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required>
+						<div style="margin-top:10px"><button class="btn-s btn-p">Send / إرسال</button> <span class="muted msg"></span></div>
+					</form>
+				</details>
+				{% endif %}
+			</td>
 		</tr>
 		{% endfor %}
 	</table>
@@ -256,6 +281,24 @@ function cpSend(e) {
 			let text = d._server_messages ? JSON.parse(JSON.parse(d._server_messages)[0]).message : (d.exception || "Error");
 			msg.textContent = text.replace(/<[^>]+>/g, ""); document.getElementById("cp-submit").disabled = false;
 		});
+	return false;
+}
+function cpError(d) {
+	const text = d._server_messages ? JSON.parse(JSON.parse(d._server_messages)[0]).message : (d.exception || "Error");
+	return text.replace(/<[^>]+>/g, "");
+}
+function cpLpo(e) {
+	e.preventDefault();
+	const f = e.target, button = f.querySelector("button"), msg = f.querySelector(".msg");
+	button.disabled = true;
+	fetch("/api/method/inspection.portal.submit_lpo", { method: "POST", body: new FormData(f),
+		headers: { "X-Frappe-CSRF-Token": "{{ csrf_token or '' }}", "Accept": "application/json" } })
+		.then(r => r.json().then(d => ({ ok: r.ok, d })))
+		.then(({ ok, d }) => {
+			if (ok) { window.location = "/client?tab=requests&lpo=" + encodeURIComponent(d.message); return; }
+			msg.textContent = cpError(d); button.disabled = false;
+		})
+		.catch(() => { msg.textContent = "Could not send the file. / تعذر إرسال الملف."; button.disabled = false; });
 	return false;
 }
 {% if tab == "new" %}cpLine("{{ args.equipment or '' }}");{% endif %}

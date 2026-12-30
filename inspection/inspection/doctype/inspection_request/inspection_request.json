@@ -40,6 +40,16 @@
   "cb3",
   "po_no",
   "sales_invoice",
+  "lpo_section",
+  "lpo_status",
+  "client_po_no",
+  "client_po_date",
+  "client_po_file",
+  "lpo_return_reason",
+  "cb_lpo",
+  "lpo_source",
+  "lpo_confirmed_by",
+  "lpo_confirmed_on",
   "amended_from"
  ],
  "fields": [
@@ -271,10 +281,92 @@
    "read_only": 1,
    "no_copy": 1,
    "print_hide": 1
+  },
+  {
+   "fieldname": "lpo_section",
+   "fieldtype": "Section Break",
+   "label": "Customer LPO",
+   "depends_on": "lpo_status"
+  },
+  {
+   "fieldname": "lpo_status",
+   "fieldtype": "Select",
+   "label": "LPO Status",
+   "options": "\nPending Review\nReturned\nAccepted",
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "client_po_no",
+   "fieldtype": "Data",
+   "label": "LPO No. Sent by Client",
+   "depends_on": "client_po_no",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "client_po_date",
+   "fieldtype": "Date",
+   "label": "LPO Date Sent by Client",
+   "depends_on": "client_po_no",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "client_po_file",
+   "fieldtype": "Attach",
+   "label": "LPO Copy Sent by Client",
+   "depends_on": "client_po_file",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lpo_return_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Returning",
+   "depends_on": "eval:doc.lpo_status=='Returned'",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_lpo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lpo_source",
+   "fieldtype": "Select",
+   "label": "LPO Source",
+   "options": "\nPortal\nManual",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lpo_confirmed_by",
+   "fieldtype": "Link",
+   "label": "LPO Confirmed By",
+   "options": "User",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lpo_confirmed_on",
+   "fieldtype": "Datetime",
+   "label": "LPO Confirmed On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
   }
  ],
  "links": [],
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-30 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Inspection",
  "name": "Inspection Request",

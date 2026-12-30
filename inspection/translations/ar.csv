@@ -180,3 +180,25 @@ Add at least one piece of equipment to schedule.,أضف معدة واحدة عل
 {0} is not on this request.,{0} ليست ضمن هذا الطلب.
 Sales Invoice {0} already exists for this request.,فاتورة المبيعات {0} موجودة بالفعل لهذا الطلب.
 You cannot do {0} on {1} now.,لا يمكنك تنفيذ {0} على {1} الآن.
+Customer LPO,أمر شراء العميل
+LPO Status,حالة أمر الشراء
+Pending Review,بانتظار المراجعة
+Returned,مُعاد للعميل
+Accepted,مقبول
+LPO No. Sent by Client,رقم أمر الشراء المرسل من العميل
+LPO Date Sent by Client,تاريخ أمر الشراء المرسل من العميل
+LPO Copy Sent by Client,نسخة أمر الشراء المرسلة من العميل
+Reason for Returning,سبب الإعادة
+LPO Source,مصدر أمر الشراء
+Portal,البوابة
+Manual,يدوي
+LPO Confirmed By,أكد أمر الشراء
+LPO Confirmed On,وقت تأكيد أمر الشراء
+Next: Review Client LPO,التالي: مراجعة أمر شراء العميل
+The client sent their purchase order on the portal. Review it.,أرسل العميل أمر الشراء من البوابة. يرجى مراجعته.
+Sent by the client on the portal. Check it against the copy:,أرسله العميل من البوابة. راجع البيانات على النسخة:
+Open LPO Copy,فتح نسخة أمر الشراء
+Return to Client,إعادة إلى العميل
+There is no purchase order from the client waiting for review.,لا يوجد أمر شراء من العميل بانتظار المراجعة.
+Write why the purchase order is returned.,اكتب سبب إعادة أمر الشراء.
+This PDF file is damaged and cannot be opened. Please send another copy.,ملف الـ PDF تالف ولا يمكن فتحه. برجاء إرسال نسخة أخرى.

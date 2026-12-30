@@ -115,7 +115,11 @@ frappe.ui.form.on("Inspection Request", {
 		} else if (p.quotation && !p.quotation.docstatus) {
 			step(__("Next: Finish the Quotation"), () => frappe.set_route("Form", "Quotation", p.quotation.name));
 		} else if (p.quotation && !p.sales_order && has("Sales User", "Sales Manager")) {
-			step(__("Next: Client Accepted"), () => frm.events.accept_dialog(frm));
+			const uploaded = p.lpo.status === "Pending Review";
+			step(uploaded ? __("Next: Review Client LPO") : __("Next: Client Accepted"), () => frm.events.accept_dialog(frm));
+			if (uploaded) {
+				frm.dashboard.set_headline(__("The client sent their purchase order on the portal. Review it."), "orange");
+			}
 		} else if (p.sales_order && p.unscheduled.length && has("Technical Manager", "General Manager")) {
 			step(__("Next: Schedule"), () => frm.events.schedule_dialog(frm));
 		} else if (p.status === "Certified" && !p.sales_invoice && has("Accounts User", "Accounts Manager", "Sales User", "Sales Manager")) {
@@ -128,12 +132,16 @@ frappe.ui.form.on("Inspection Request", {
 
 	// ------------------------------------------------------------------ dialogs
 	accept_dialog(frm) {
+		const lpo = frm.__progress.lpo;
+		const uploaded = lpo.status === "Pending Review";
 		const d = new frappe.ui.Dialog({
 			title: __("Client accepted the quotation"),
 			fields: [
-				{ fieldname: "po_no", fieldtype: "Data", label: __("Customer LPO No."), reqd: 1 },
-				{ fieldname: "po_date", fieldtype: "Date", label: __("LPO Date"), reqd: 1, default: frappe.datetime.get_today() },
-				{ fieldname: "po_file", fieldtype: "Attach", label: __("LPO Copy") },
+				...(uploaded ? [{ fieldtype: "HTML", options: `<p>${__("Sent by the client on the portal. Check it against the copy:")}
+					<a href="${encodeURI(lpo.po_file)}" target="_blank" rel="noopener">${__("Open LPO Copy")}</a></p>` }] : []),
+				{ fieldname: "po_no", fieldtype: "Data", label: __("Customer LPO No."), reqd: 1, default: uploaded ? lpo.po_no : "" },
+				{ fieldname: "po_date", fieldtype: "Date", label: __("LPO Date"), reqd: 1, default: uploaded ? lpo.po_date : frappe.datetime.get_today() },
+				{ fieldname: "po_file", fieldtype: "Attach", label: __("LPO Copy"), default: uploaded ? lpo.po_file : "" },
 				{ fieldtype: "HTML", options: `<p class="text-muted small">${__("The Sales Order is created and submitted automatically.")}</p>` },
 			],
 			primary_action_label: __("Confirm"),
@@ -149,6 +157,16 @@ frappe.ui.form.on("Inspection Request", {
 				});
 			},
 		});
+		if (uploaded) {
+			d.set_secondary_action_label(__("Return to Client"));
+			d.set_secondary_action(() => {
+				d.hide();
+				frappe.prompt({ fieldname: "reason", fieldtype: "Small Text", label: __("Reason for Returning"), reqd: 1 },
+					({ reason }) => frappe.xcall(IR_METHOD + "return_lpo", { request: frm.doc.name, reason })
+						.then(() => frm.reload_doc()),
+					__("Return to Client"));
+			});
+		}
 		d.show();
 	},
 
